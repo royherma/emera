@@ -2445,6 +2445,35 @@
       "answer": "approve",
       "at": "2026-11-28T02:22:36.066Z",
       "text": "Roy 9:21 AM Bangkok in terminal: approve all, fix bugs as found"
+    },
+    {
+      "id": "stripe-old-sandbox-webhook",
+      "kind": "approve",
+      "when": "now, 1 tap",
+      "title": "Switch off the leftover Stripe test webhook",
+      "why": "Stripe emails about failed deliveries come from the old Techguyver Labs LLC sandbox (acct_1TqRrs2cbiVEsA2f). Staging moved to the Emera account on Nov 13 (0a8c716), so that endpoint signs with a secret staging no longer has: 400 every time. The Emera endpoint delivers fine (200, checked Nov 29 2:27 AM Bangkok). If skipped: more warning emails, nothing breaks.",
+      "list": [
+        "Disable we_1UbJ8G2cbiVEsA2fe9gR905Y on the sandbox (kept, can be switched back on)",
+        "Nothing changes on the Emera account, staging or production"
+      ],
+      "links": [
+        [
+          "Sandbox webhooks",
+          "https://dashboard.stripe.com/b/acct_1TqRrs2cbiVEsA2f?destination=%2Fwebhooks"
+        ]
+      ],
+      "options": [
+        {
+          "id": "approve",
+          "label": "disable it",
+          "primary": true
+        },
+        {
+          "id": "keep",
+          "label": "keep"
+        }
+      ],
+      "pick": "disable it"
     }
   ],
   "reviewDone": [

@@ -2,6 +2,10 @@
 
 Every milestone that closes adds its learnings here, and anything stale gets corrected or struck in the same commit. One entry per trap: what bit us, how to spot it, the fix. Newest first. Each entry is dated and says where it was learned.
 
+## 2026-11-29 - Stripe: moving accounts leaves the old webhook behind
+
+- **Bit us:** staging moved from the LLC sandbox to the Emera account (`0a8c716`, 2026-11-13) and the sandbox kept its webhook on the same URL (`we_1UbJ8G2cbiVEsA2fe9gR905Y`). Checkouts opened before the move expired a day later, were signed with the old secret, and got 400 `bad_signature` 16 times. **Spot it:** the account id in Stripe's email is not `STRIPE_ACCOUNT_ID`; `GET /v1/webhook_endpoints` on both test keys lists the same URL twice. **Fix:** disable the old account's endpoint in the same step as the switch; never copy its secret into the worker.
+
 ## 2026-11-13 - Fund: which Stripe account
 
 - **A new Stripe account turns on Managed Payments by default**, and then every Checkout fails with "the product tax code is missing" (our API shows `stripe_error` 502). We sell sponsorships ourselves, so checkout sends `managed_payments[enabled]=false`. Spot it: the Stripe request log in Workbench for the failed `POST /v1/checkout/sessions`.
