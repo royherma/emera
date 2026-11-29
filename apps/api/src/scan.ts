@@ -196,8 +196,11 @@ async function videoShots(env: Env, m: Pick<Due, 'id' | 'r2_key' | 'bytes' | 'po
   return shots.length ? shots : fallback;
 }
 
+const OUT_OF_SEARCHES = 'out_of_searches' as const;
+
 async function lensCall(env: Env, origin: string, key: string): Promise<unknown> {
   const res = await fetch(`https://serpapi.com/search.json?engine=google_lens&type=exact_matches&url=${encodeURIComponent(`${origin}/media/${key}`)}&api_key=${encodeURIComponent(env.SERP_API_KEY!)}`);
+  if (res.status === 429) return OUT_OF_SEARCHES;
   if (!res.ok && res.status !== 400 && res.status !== 404) throw new Error(`serpapi ${res.status}`);
   return res.json();
 }
@@ -263,6 +266,10 @@ export async function runScan(env: Env, now = Date.now()) {
         }
         try {
           const json = await lensCall(env, origin, shot.key);
+          if (json === OUT_OF_SEARCHES) {
+            budgetHit = true;
+            break;
+          }
           answered++;
           for (const c of parseLens(json)) if (!found.has(c.url)) found.set(c.url, { c, at: shot.at });
         } catch (e) {
@@ -270,7 +277,7 @@ export async function runScan(env: Env, now = Date.now()) {
         }
       }
       if (budgetHit) {
-        console.log('scan: monthly SerpAPI budget reached', limitOf(env));
+        console.log('scan: SerpAPI budget reached (monthly limit or account out of searches)', limitOf(env));
         stats.stoppedByBudget = true;
       }
       if (!answered) {

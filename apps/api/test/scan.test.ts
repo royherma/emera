@@ -223,6 +223,18 @@ describe('scanner', () => {
     expect(lensCalls).toHaveLength(0);
   });
 
+  it('stops the whole batch when SerpApi is out of searches', async () => {
+    await creator('creator');
+    await creator('creator');
+    fakeLens({ error: 'Your account has run out of searches.' }, 429);
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const stats = await runScan(env);
+    expect(stats.stoppedByBudget).toBe(true);
+    expect(stats.failed).toBe(0);
+    expect(lensCalls).toHaveLength(1);
+    console.info(`out of searches: ${lensCalls.length} Lens call, stoppedByBudget=${stats.stoppedByBudget}, failed=${stats.failed}`);
+  });
+
   it('retries in an hour when Lens errors', async () => {
     fakeLens({ error: 'boom' }, 500);
     vi.spyOn(console, 'error').mockImplementation(() => {});
