@@ -1,3 +1,5 @@
+import { isKnownRoute } from "./appRoutes.js";
+
 const EMAIL = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
 
 const json = (body, status = 200) =>
@@ -210,12 +212,26 @@ function app(request, env, url) {
   return new Response("Not found", { status: 404 });
 }
 
+async function appPage(request, env, url) {
+  if (isKnownRoute(url.pathname)) return app(request, env, url);
+  const plain = new Request(request);
+  plain.headers.delete("if-none-match");
+  plain.headers.delete("if-modified-since");
+  const res = await app(plain, env, url);
+  if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const out = new Response(res.body, { status: 404, headers: res.headers });
+  out.headers.delete("etag");
+  out.headers.delete("last-modified");
+  out.headers.set("x-robots-tag", "noindex");
+  return out;
+}
+
 async function page(request, env, ctx, url) {
   const plain = new Request(request);
   plain.headers.delete("if-none-match");
   plain.headers.delete("if-modified-since");
   let res = await env.ASSETS.fetch(plain);
-  if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) return app(request, env, url);
+  if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) return appPage(request, env, url);
   const isDoc = request.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html");
   if (isDoc) res = fundRewrite(res, env, url);
   if (!isDoc || !env.DB) return res;
