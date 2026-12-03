@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { screenCss, screens, sprite, usedWork } from "./screens.mjs";
 import { pages, writePages } from "./pages.mjs";
 import { footer, footerCss, starButton } from "./footer.mjs";
+import { funnelCss, funnelHtml, funnelScript } from "./funnel.mjs";
 import { tagAll } from "./tag.mjs";
 import { writeFund } from "./fund.mjs";
 import { writeProtect } from "./protect.mjs";
@@ -34,6 +35,9 @@ const vars = {
   sprite,
   screenCss,
   footerCss,
+  funnelCss,
+  funnelHtml: funnelHtml({ source: "home", barTitle: "Protect what you create", barSub: "Free for every creator", barBtn: "Get protected", modalBtn: "Get protected" }),
+  funnelScript,
   star: starButton(GITHUB_URL),
   footer: footer({ pages, mark: `<svg viewBox="${readFileSync(join(root, "../../brand/logo/final/mark-lit-symbol.svg"), "utf8").match(/viewBox="([^"]+)"/)[1]}" aria-hidden="true"><use href="#mark"/></svg>`, github: GITHUB_URL, year: new Date().getFullYear() }),
   ld: JSON.stringify([

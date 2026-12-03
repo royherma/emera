@@ -75,6 +75,33 @@ export function screenProps(o) {
   };
 }
 
+const CTA_PLACEMENT = /^(nav|hero|inline|sticky|modal|exit|bottom|tool|protect)$/;
+const CTA_ACTION = /^(click|modal_open|dismiss|submit)$/;
+
+async function eventApi(request, env) {
+  const visitor = cookie(request, "em_v");
+  if (request.method !== "POST" || !visitor || !env.DB) return new Response(null, { status: 204 });
+  const s = seen(request);
+  if (s.bot) return new Response(null, { status: 204 });
+  let body;
+  try {
+    body = JSON.parse((await request.text()).slice(0, 1000));
+  } catch {
+    return new Response(null, { status: 204 });
+  }
+  const placement = pick(body.placement, CTA_PLACEMENT);
+  const action = pick(body.action, CTA_ACTION);
+  if (!placement || !action) return new Response(null, { status: 204 });
+  const path = clip(body.path, 200) || "/";
+  await env.DB.prepare(
+    "INSERT INTO cta_events (created_at, visitor, path, placement, action, tester) VALUES (?, ?, ?, ?, ?, ?)"
+  )
+    .bind(new Date().toISOString(), visitor, path, placement, action, s.tester)
+    .run()
+    .catch((e) => console.log("[event]", String(e)));
+  return new Response(null, { status: 204 });
+}
+
 async function seenApi(request, env) {
   const visitor = cookie(request, "em_v");
   if (request.method !== "POST" || !visitor || !env.DB) return new Response(null, { status: 204 });
@@ -256,11 +283,20 @@ async function signup(request, env) {
   if (!email || !EMAIL.test(email)) return json({ ok: false, error: "invalid_email" }, 400);
   const source = clip(body.source, 80) || "site";
   const referrer = clip(body.referrer, 500) || clip(request.headers.get("referer"), 500);
+  const landingPath = clip(body.path, 200) || (() => {
+    try {
+      const u = new URL(request.headers.get("referer") || "");
+      return /^https?:$/.test(u.protocol) && /(^|\.)emera\.social$/i.test(u.hostname) ? u.pathname.slice(0, 200) : null;
+    } catch {
+      return null;
+    }
+  })();
+  const placement = pick(body.placement, CTA_PLACEMENT) || null;
   const s = seen(request);
   const res = await env.DB.prepare(
-    "INSERT OR IGNORE INTO early_access (email, created_at, source, referrer, visitor, country, city, ua, tester) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    "INSERT OR IGNORE INTO early_access (email, created_at, source, referrer, visitor, country, city, ua, tester, landing_path, placement) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   )
-    .bind(email, new Date().toISOString(), source, referrer, cookie(request, "em_v"), s.country, s.city, s.ua, s.tester)
+    .bind(email, new Date().toISOString(), source, referrer, cookie(request, "em_v"), s.country, s.city, s.ua, s.tester, landingPath, placement)
     .run();
   const added = (res.meta?.changes ?? 0) > 0;
   return json({ ok: true, already: !added });
@@ -535,6 +571,7 @@ export default {
     if (pathname === "/edit") return login(request, env, url);
     if (pathname === "/api/stars") return stars(ctx);
     if (pathname === "/api/seen") return seenApi(request, env);
+    if (pathname === "/api/event") return eventApi(request, env);
     if (pathname === "/api/copy" || pathname.startsWith("/api/copy/")) return copyApi(request, env, url);
     if (pathname === "/api/tools/who-hosts") return whoHosts(request, ctx, url);
     if (pathname.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);

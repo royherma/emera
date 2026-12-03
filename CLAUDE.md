@@ -63,6 +63,7 @@ Every screen, flow and feature starts from: what is the fewest steps and words a
 - **Taking part is one tap from where you read** (Roy, 2026-11-13). The comment box sits open on the post itself, never behind a "view all comments" screen; the same goes for any way to join in.
 - **Media is not one click to save.** No download menu, right-click save or drag on photos and videos, in the app and on public pages. Video sound on/off is remembered across the app and visits.
 - **Delete before you add.** A new field, setting, step or screen needs a reason Roy would agree with; "nice to have" is not one.
+- **One goal per landing page, measured end to end (Roy, 2026-12-03).** Every public landing page uses `apps/site/scripts/funnel.mjs` to funnel visitors into one clear 1-field email sign-up (inline CTA right after the short answer on `/answers/*` and `/compare/*`, instant modal on nav/CTA clicks + once-per-session desktop exit intent, and a dismissible mobile sticky bar that hides whenever an inline form is visible so two CTAs never compete). Every click (`cta_events`), started sign-up (`early_access.landing_path`, `placement`), and created account is attributed per landing page in `/admin` (`Landing pages` + `CTA placements`) and `#emera-events`. Review `/admin` to prune placements people dismiss and sharpen copy on high-traffic, low-converting pages.
 - Before shipping a flow, count the taps from landing page to first post and write the number in the commit. Lower is the goal.
 
 ## Copy rules

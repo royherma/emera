@@ -177,7 +177,41 @@ h2.t{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.1 var(--disp);letter-spacing:-.035em;
 .ft li a{color:rgba(241,231,216,.85);text-decoration:none}
 .ft a:hover{color:#ffc24a}
 .ft .base{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,235,210,.12);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem;color:rgba(241,231,216,.5)}
-@media (max-width:900px){.ft .cols{grid-template-columns:1fr 1fr}.ft .brandcol{grid-column:1/-1}}</style>
+@media (max-width:900px){.ft .cols{grid-template-columns:1fr 1fr}.ft .brandcol{grid-column:1/-1}}
+.em-inline{margin:24px 0 8px;padding:20px clamp(18px,3vw,26px);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sun2) 18%,var(--card)),color-mix(in srgb,var(--sun) 10%,var(--card)));border:1px solid color-mix(in srgb,var(--sun) 34%,var(--line));display:grid;gap:12px}
+.em-inline-h{font:700 clamp(1.12rem,2.2vw,1.35rem)/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink)}
+.em-inline-p{color:var(--ink2);font-size:.96rem;margin-top:2px}
+.em-inline .em-f{display:flex;gap:8px;padding:5px;border-radius:999px;background:var(--bg);border:1px solid var(--line);max-width:520px}
+.em-inline .em-f:focus-within{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-inline .em-f input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:10px 14px;font:inherit;font-size:.98rem;color:var(--ink);outline:none}
+.em-inline .em-f button{border:0;border-radius:999px;padding:11px 20px;font:700 .95rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-inline .em-f button:disabled{opacity:.6;cursor:wait}
+.em-inline .note{margin-top:0;padding-left:6px;font-size:.88rem;min-height:0}
+.em-inline .note:empty{display:none}
+@media (max-width:560px){.em-inline .em-f{flex-direction:column;border-radius:18px;padding:6px}.em-inline .em-f button{width:100%}}
+.em-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;align-items:center;gap:10px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 32px -18px rgba(30,15,0,.35);transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.em-bar.on{transform:none}
+.em-bar-t{flex:1;min-width:0;font-size:.88rem;line-height:1.25;color:var(--ink)}
+.em-bar-t b{display:block;font:700 .92rem/1.2 var(--disp);letter-spacing:-.02em}
+.em-bar-t span{color:var(--ink2);font-size:.8rem}
+.em-bar-go{flex:none;border:0;border-radius:999px;padding:10px 16px;font:700 .88rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-bar-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink3);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+@media (max-width:768px){.em-bar{display:flex}}
+.em-mbg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(12,10,9,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.em-mbg[hidden]{display:none!important}
+.em-m{position:relative;width:100%;max-width:460px;padding:28px 24px 24px;border-radius:26px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 36px 80px -24px rgba(0,0,0,.55)}
+.em-mx{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink2);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+.em-m .em-ey{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sunink)}
+.em-m h2{margin:8px 0 0;font:800 clamp(1.45rem,4vw,1.9rem)/1.08 var(--disp);letter-spacing:-.04em;color:var(--ink)}
+.em-m .em-mp{margin-top:8px;color:var(--ink2);font-size:.98rem}
+.em-m .em-mf{display:grid;gap:10px;margin-top:18px}
+.em-m .em-mf input[type=email]{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 16px;font:inherit;font-size:1rem;color:var(--ink);outline:none}
+.em-m .em-mf input[type=email]:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-m .em-mf button{width:100%;border:0;border-radius:999px;padding:14px 20px;font:700 1rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer}
+.em-m .em-mf button:disabled{opacity:.6;cursor:wait}
+.em-m .note{margin-top:8px;padding-left:2px;font-size:.9rem;min-height:0}
+.em-m .note:empty{display:none}
+.em-m .em-fine{margin-top:10px;font-size:.82rem;color:var(--ink3)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Someone reposted my reel or TikTok. Can you get it removed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us the link to the copy and your original. We file the copyright notice with the app that hosts it and check it every day until it is gone, then you get a Removed receipt."}},{"@type":"Question","name":"Do I need to register my work first?","acceptedAnswer":{"@type":"Answer","text":"No. You own the copyright the moment you make something, and that is enough for a takedown. In the US, registering with the Copyright Office matters if you want to sue for damages, and we help you do it."}},{"@type":"Question","name":"What about a fake account using my name or face?","acceptedAnswer":{"@type":"Answer","text":"We report it to the app under its impersonation rules with your proof. Pro also watches for new accounts using your name or face."}},{"@type":"Question","name":"Can I get paid when someone made money with my work?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. We send the claim for what they owe you, and partner copyright lawyers in the US go to court when needed. No win, no fee, you keep up to 80%."}},{"@type":"Question","name":"Where do you look for copies?","acceptedAnswer":{"@type":"Answer","text":"Anywhere Google can see, including shops selling prints and shirts, plus every copy you or your followers report from inside the apps."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in and turn on free protection: we check your 10 newest posts every month and file the takedowns. If we recover money, it is split 50/50. Creator ($10 a month) checks up to 100 posts every week and you keep 80%."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Someone stole your work. We take it down","description":"Reposted reels, songs used without permission, copied photos and art, your design on a shirt, a fake account using your face. Emera Protect files the takedown, follows it until it is gone and, when they made money, goes after it. For every kind of creator. Free to report, $10 a month for weekly scans.","url":"https://emera.social/protect/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Emera","item":"https://emera.social/"},{"@type":"ListItem","position":2,"name":"Emera Protect","item":"https://emera.social/protect/"}]}</script>
@@ -223,14 +257,14 @@ h2.t{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.1 var(--disp);letter-spacing:-.035em;
 <ellipse cx="566" cy="328" rx="34" ry="22" transform="rotate(-38 566 328)" fill="#ffd25a" opacity=".85" filter="url(#emss)"/><g transform="translate(560 334) scale(1.85) translate(-566 -336)">
 <path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="#ff8a2b" opacity=".55" filter="url(#emsb)"/><path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="url(#emsfl)"/><path d="M562 330C556 312 566 292 580 276C588 266 594 254 596 242C610 262 616 284 610 302C606 318 594 328 580 332C572 334 566 334 562 330Z" fill="url(#emsco)"/></g></symbol>
 </defs></svg><div class="wrap">
-<nav class="nav"><a data-e="ac010164" class="mk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="https://emera.social/?ref=protect-nav">Create your account</a></div></nav>
+<nav class="nav"><a data-e="ac010164" class="mk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="https://emera.social/?ref=protect-nav" data-open-signup="nav" data-next="/protect?optin=1">Create your account</a></div></nav>
 <main>
 <div class="hero">
 <div>
 <div data-e="f5a31749" class="eyebrow">Emera Protect</div>
 <h1 data-e="51bad3a3">Someone stole your work. We take it down</h1>
 <p data-e="da4a89b5" class="lead">Your reel reposted on another account. Your song used without permission. Your art sold as a print. Your design on someone else's shirt. A fake account using your face. We find it, file the takedown and follow it until it is gone. For video creators, musicians, photographers, artists, designers and makers.</p>
-<div class="cta"><a data-e="39bf8dd6" class="pill" href="https://emera.social/sign-in?next=%2Fprotect%3Foptin%3D1&ref=protect-free">Get free protection</a><a data-e="45c21617" class="ghost" href="#plans">Plans from $10</a></div>
+<div class="cta"><a data-e="39bf8dd6" class="pill" href="https://emera.social/sign-in?next=%2Fprotect%3Foptin%3D1&ref=protect-free" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a><a data-e="45c21617" class="ghost" href="#plans">Plans from $10</a></div>
 </div>
 <div class="hm" role="img" aria-label="A reel by @techguyver, the same reel re-uploaded on TikTok by another account with 1.2 million views and a Take it down button, then a Removed receipt. Below it, a fake account using your face, a design on a T-shirt shop and a song in a brand's ad with a claim sent for $2,400.">
 <div class="hm-card" aria-hidden="true">
@@ -278,9 +312,9 @@ h2.t{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.1 var(--disp);letter-spacing:-.035em;
 <h2 data-e="c5b07ef8" class="t" id="h-plans">Pick how much you want covered</h2>
 <p data-e="772c492b" class="sub">Start free. Move up as you post more.</p>
 <div class="tiers">
-<div class="tier"><h3 data-e="372f3d00">Free</h3><div data-e="6e0ff531" class="for">Sign in and turn it on</div><div data-e="c83695fa" class="price">$0</div><ul><li data-e="3d9e4d1d">Your 10 newest posts checked every month</li><li data-e="d8fcc9b4">One tap takedowns for every copy</li><li data-e="946211db">Copies your followers spot come straight to you</li><li data-e="b72e823e">Money recovery: no win, no fee, 50/50 split</li></ul><a data-e="39bf8dd6-2" class="ghost" href="https://emera.social/sign-in?next=%2Fprotect%3Foptin%3D1&ref=protect-free">Get free protection</a></div>
-<div class="tier"><h3 data-e="5badb621">Creator</h3><div data-e="2ad699b2" class="for">Your work, watched every week</div><div data-e="c1ad48f8" class="price">$10<small> / month</small></div><ul><li data-e="96cbdc5c">Up to 100 posts watched</li><li data-e="90a3a2c4">Videos, music, photos, art and designs</li><li data-e="e4183d19">Reposts and copies found across TikTok, Instagram, YouTube and the web</li><li data-e="9244b512">Unlimited takedowns</li><li data-e="8058565f">Weekly scans</li><li data-e="455304bc">Money recovery: you keep 80%</li></ul><a data-e="7a28cb20" class="pill" data-buy="creator" href="https://emera.social/?ref=protect-creator&plan=creator">Get Creator</a></div>
-<div class="tier pro"><span data-e="6934826c" class="badge">Most coverage</span><h3 data-e="decd40fa">Pro</h3><div data-e="42911cba" class="for">For creators who post a lot</div><div data-e="11d75185" class="price">$100<small> / month</small></div><ul><li data-e="e595bd33">Unlimited posts watched</li><li data-e="67227af6">Every new post checked daily</li><li data-e="2092ffab">Videos checked across the whole clip</li><li data-e="9d15393d">Fake accounts using your name or face</li><li data-e="10c6b9d3">Automatic filing</li><li data-e="2cd4079e">Priority help and a monthly report</li><li data-e="455304bc-2">Money recovery: you keep 80%</li></ul><a data-e="efcfe57f" class="pill" data-buy="pro" href="https://emera.social/?ref=protect-pro&plan=pro">Get Pro</a></div>
+<div class="tier"><h3 data-e="372f3d00">Free</h3><div data-e="6e0ff531" class="for">Sign in and turn it on</div><div data-e="c83695fa" class="price">$0</div><ul><li data-e="3d9e4d1d">Your 10 newest posts checked every month</li><li data-e="d8fcc9b4">One tap takedowns for every copy</li><li data-e="946211db">Copies your followers spot come straight to you</li><li data-e="b72e823e">Money recovery: no win, no fee, 50/50 split</li></ul><a data-e="39bf8dd6-2" class="ghost" href="https://emera.social/sign-in?next=%2Fprotect%3Foptin%3D1&ref=protect-free" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a></div>
+<div class="tier"><h3 data-e="5badb621">Creator</h3><div data-e="2ad699b2" class="for">Your work, watched every week</div><div data-e="c1ad48f8" class="price">$10<small> / month</small></div><ul><li data-e="96cbdc5c">Up to 100 posts watched</li><li data-e="90a3a2c4">Videos, music, photos, art and designs</li><li data-e="e4183d19">Reposts and copies found across TikTok, Instagram, YouTube and the web</li><li data-e="9244b512">Unlimited takedowns</li><li data-e="8058565f">Weekly scans</li><li data-e="455304bc">Money recovery: you keep 80%</li></ul><a data-e="7a28cb20" class="pill" data-buy="creator" data-cta="protect" href="https://emera.social/?ref=protect-creator&plan=creator">Get Creator</a></div>
+<div class="tier pro"><span data-e="6934826c" class="badge">Most coverage</span><h3 data-e="decd40fa">Pro</h3><div data-e="42911cba" class="for">For creators who post a lot</div><div data-e="11d75185" class="price">$100<small> / month</small></div><ul><li data-e="e595bd33">Unlimited posts watched</li><li data-e="67227af6">Every new post checked daily</li><li data-e="2092ffab">Videos checked across the whole clip</li><li data-e="9d15393d">Fake accounts using your name or face</li><li data-e="10c6b9d3">Automatic filing</li><li data-e="2cd4079e">Priority help and a monthly report</li><li data-e="455304bc-2">Money recovery: you keep 80%</li></ul><a data-e="efcfe57f" class="pill" data-buy="pro" data-cta="protect" href="https://emera.social/?ref=protect-pro&plan=pro">Get Pro</a></div>
 <div class="tier"><h3 data-e="d8aecdb7">Enterprise</h3><div data-e="b9a22f53" class="for">Agencies, labels and brands with many creators</div><div data-e="7df0b07a" class="price">Custom</div><ul><li data-e="763d1aa3">Everyone you represent in one place</li><li data-e="dd632fbb">Plans built around your list</li><li data-e="455304bc-3">Money recovery: you keep 80%</li></ul><a data-e="7a6396a4" class="ghost" href="#talk">Talk to us</a></div>
 </div>
 </section>
@@ -327,7 +361,143 @@ h2.t{font:700 clamp(1.6rem,3.2vw,2.3rem)/1.1 var(--disp);letter-spacing:-.035em;
 <nav aria-label="Compare"><h3><a data-e="f71297ec" href="/compare/">Compare</a></h3><ul><li><a data-e="a01a0e21" href="/compare/instagram-alternative-for-artists/">For artists</a></li><li><a data-e="2e77ea38" href="/compare/open-source-instagram-alternative/">Open source options</a></li><li><a data-e="c5003494" href="/compare/emera-vs-cara/">Emera vs Cara</a></li><li><a data-e="f3724b8f" href="/compare/emera-vs-bluesky/">Emera vs Bluesky</a></li><li><a data-e="6cf8b5c6" href="/compare/pixsy-alternative/">Pixsy alternative</a></li><li><a data-e="a43ca5bc" href="/compare/red-points-alternative/">Red Points alternative</a></li><li><a data-e="738e1754" href="/compare/rulta-alternative/">Rulta alternative</a></li><li><a data-e="7023dd2d" href="/compare/meta-content-protection-vs-emera/">Meta Content Protection</a></li><li><a data-e="d0e7aa2b" href="/compare/dmca-com-alternative/">DMCA.com alternative</a></li><li><a data-e="16742e4c" href="/compare/loti-alternative/">Loti alternative</a></li></ul></nav>
 <nav aria-label="Free tools"><h3><a data-e="68d706ca" href="/tools/">Free tools</a></h3><ul><li><a data-e="48f755e5" href="/tools/takedown-notice/">Takedown notice</a></li><li><a data-e="db7982a6" href="/tools/case-worth/">What your case is worth</a></li><li><a data-e="e72cb166" href="/tools/who-hosts/">Who hosts this site</a></li><li><a data-e="afd57b58" href="/tools/ai-opt-out/">Stop AI training</a></li></ul></nav>
 <nav aria-label="Legal"><h3 data-e="cafcd805">Legal</h3><ul><li><a data-e="6cd59962" href="/privacy/">Privacy</a></li><li><a data-e="5511bc9b" href="/terms/">Terms</a></li><li><a data-e="0e0de0b0" href="/credits/">Image credits</a></li></ul></nav>
-</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><script>(function(){var f=document.querySelector("[data-ent]");if(!f)return;var n=document.querySelector("[data-note]"),b=f.querySelector("button");
+</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><div class="em-bar" data-em-bar role="region" aria-label="Quick sign-up">
+<div class="em-bar-t"><b data-e="f0853cbd">Protect what you create</b><span data-e="1c40473a">Free account, 10 seconds</span></div>
+<button data-e="43cad9d6" class="em-bar-go" type="button" data-open-signup="sticky" data-next="/protect?optin=1">Get started</button>
+<button data-e="9caf7a54" class="em-bar-x" type="button" data-em-bar-x aria-label="Dismiss">&times;</button>
+</div>
+<div class="em-mbg" data-em-modal hidden role="dialog" aria-modal="true" aria-labelledby="em-mh">
+<div class="em-m">
+<button data-e="9caf7a54-2" class="em-mx" type="button" data-em-mx aria-label="Close">&times;</button>
+<div data-e="62d42cca" class="em-ey">Emera</div>
+<h2 data-e="5a5b21db" id="em-mh">Turn on free Emera Protect</h2>
+<p data-e="09a341b0" class="em-mp">Enter your email once. We send a sign-in link and open Protect right away.</p>
+<form class="em-mf" data-signup data-placement="modal" data-source="protect" data-next="/protect?optin=1" novalidate>
+<input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button data-e="0fa6f8e1" type="submit">Get free protection</button>
+</form>
+<p class="note" data-note role="status" aria-live="polite"></p>
+<p data-e="6cae163d" class="em-fine">Free forever for 10 posts. Open source, no ads, no card needed.</p>
+</div>
+</div><script>(function(){
+var EMAIL=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+var q=new URLSearchParams(location.search);
+var pageSource=q.get("utm_source")||q.get("ref")||"site";
+var defaultNext=/^protect/.test(q.get("ref")||"")||q.get("plan")||location.pathname.indexOf("/protect")===0?"/protect":"";
+function track(placement,action){
+  try{
+    var d=JSON.stringify({path:location.pathname,placement:placement,action:action});
+    if(navigator.sendBeacon)navigator.sendBeacon("/api/event",new Blob([d],{type:"application/json"}));
+    else fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},body:d,keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+var modal=document.querySelector("[data-em-modal]");
+var mForm=modal&&modal.querySelector("[data-signup]");
+var bar=document.querySelector("[data-em-bar]");
+var dismissed=false,signedUp=false,exitShown=false,loadedAt=Date.now(),lastTrigger="modal";
+try{dismissed=sessionStorage.getItem("em_cta_dismissed")==="1";signedUp=sessionStorage.getItem("em_signed_up")==="1"}catch(e){}
+function openModal(placement,nextOverride){
+  if(!modal||!mForm)return;
+  lastTrigger=placement||"modal";
+  mForm.setAttribute("data-placement",lastTrigger==="exit"?"exit":lastTrigger==="sticky"?"sticky":"modal");
+  if(nextOverride)mForm.setAttribute("data-next",nextOverride);
+  modal.hidden=false;
+  track(lastTrigger,"modal_open");
+  setTimeout(function(){var i=mForm.querySelector("input[type=email]");if(i)i.focus()},30);
+}
+function closeModal(record){
+  if(!modal||modal.hidden)return;
+  modal.hidden=true;
+  if(record){dismissed=true;try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}track(lastTrigger,"dismiss")}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-open-signup]");
+  if(t){
+    e.preventDefault();
+    var p=t.getAttribute("data-open-signup")||"nav";
+    track(p,"click");
+    openModal(p,t.getAttribute("data-next")||"");
+    return;
+  }
+  var c=e.target.closest("[data-cta]");
+  if(c)track(c.getAttribute("data-cta")||"nav","click");
+});
+if(modal){
+  modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest("[data-em-mx]"))closeModal(true)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closeModal(true)});
+}
+if(bar){
+  var bx=bar.querySelector("[data-em-bar-x]");
+  if(bx)bx.addEventListener("click",function(){
+    dismissed=true;bar.classList.remove("on");
+    try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}
+    track("sticky","dismiss");
+  });
+  var visibleForms=0;
+  var inlineForms=[].slice.call(document.querySelectorAll("[data-signup]")).filter(function(f){return !modal||!modal.contains(f)});
+  function syncBar(){
+    if(dismissed||signedUp||visibleForms>0||window.scrollY<220){bar.classList.remove("on");return}
+    bar.classList.add("on");
+  }
+  if("IntersectionObserver" in window&&inlineForms.length){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){en.target.__emVis=en.isIntersecting});
+      visibleForms=inlineForms.filter(function(f){return f.__emVis}).length;
+      syncBar();
+    },{threshold:.15});
+    inlineForms.forEach(function(f){io.observe(f)});
+  }
+  window.addEventListener("scroll",syncBar,{passive:true});
+  syncBar();
+}
+if(modal&&!dismissed&&!signedUp&&window.matchMedia&&window.matchMedia("(pointer: fine)").matches){
+  document.addEventListener("mouseout",function(e){
+    if(exitShown||dismissed||signedUp||!modal.hidden)return;
+    if(e.clientY>4||e.relatedTarget)return;
+    if(Date.now()-loadedAt<8000)return;
+    var active=document.activeElement;
+    if(active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA"))return;
+    exitShown=true;
+    openModal("exit","");
+  });
+}
+document.querySelectorAll("[data-signup]").forEach(function(form){
+  var note=form.parentElement.querySelector("[data-note]");
+  var btn=form.querySelector("button[type=submit],button");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=form.email.value.trim();
+    if(note){note.className="note";note.textContent=""}
+    if(!EMAIL.test(em)){
+      if(note){note.textContent="That email does not look right. Check it and try again.";note.classList.add("err")}
+      form.email.focus();
+      return;
+    }
+    var placement=form.getAttribute("data-placement")||"bottom";
+    var src=form.getAttribute("data-source")||pageSource;
+    var nextPath=form.getAttribute("data-next")||defaultNext;
+    if(btn)btn.disabled=true;
+    track(placement,"submit");
+    fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,website:form.website?form.website.value:"",source:src,placement:placement,path:location.pathname,referrer:document.referrer||null})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.ok){
+          signedUp=true;try{sessionStorage.setItem("em_signed_up","1")}catch(e){}
+          if(note){note.textContent="Opening Emera...";note.classList.add("ok")}
+          location.href="/sign-in?email="+encodeURIComponent(em)+(nextPath?"&next="+encodeURIComponent(nextPath):"");
+        }else{
+          if(note){note.textContent=(x.j&&x.j.error==="invalid_email")?"That email does not look right. Check it and try again.":"Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+          if(btn)btn.disabled=false;
+        }
+      })
+      .catch(function(){
+        if(note){note.textContent="Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+        if(btn)btn.disabled=false;
+      });
+  });
+});
+})()</script><script>(function(){var f=document.querySelector("[data-ent]");if(!f)return;var n=document.querySelector("[data-note]"),b=f.querySelector("button");
 function err(t,el){n.textContent=t;n.classList.add("err");if(el)el.focus()}
 f.addEventListener("submit",function(e){e.preventDefault();n.className="note";if(f.website.value)return;
 var nm=f.name.value.trim(),em=f.email.value.trim(),co=f.company.value.trim();

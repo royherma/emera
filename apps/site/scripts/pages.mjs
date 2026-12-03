@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { footer, footerCss, starButton } from "./footer.mjs";
+import { funnelCss, funnelHtml, funnelScript, inlineCta } from "./funnel.mjs";
 import { costs, costsBody, costsCss, costsShort } from "./costs.mjs";
 import { brandBody, brandCss, hasBrandKit } from "./brandbook.mjs";
 
@@ -107,16 +108,17 @@ ${themeBoot}
 <style>${css}
 ${footerCss}
 ${costsCss}
+${funnelCss}
 ${extraCss}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>`;
 
-const nav = () => `<nav class="nav"><a class="mk" href="/">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(ctx.github)}<a class="pill" href="/#join">Create your account</a></div></nav>`;
+const nav = () => `<nav class="nav"><a class="mk" href="/">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(ctx.github)}<a class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>`;
 
 const joinBox = (source, c) => `<section class="join" id="join">
 <h2>${esc(c?.h || "Get protected today")}</h2>
 <p>${esc(c?.p || "Add your reels and photos and we start looking for copies.")}</p>
-<form class="signup" data-signup data-source="${esc(source)}" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get free protection</button></form>
+<form class="signup" data-signup data-placement="bottom" data-source="${esc(source)}" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get free protection</button></form>
 <p class="note" data-note role="status" aria-live="polite"></p>
 </section>`;
 
@@ -148,6 +150,7 @@ function page(p) {
 ${crumbs}
 <h1>${esc(p.q)}</h1>
 <div class="short"><b>Short answer</b>${esc(p.short)}</div>
+${inlineCta({ source: `${p.kind}-${p.slug}`, h: p.cta?.h, p: p.cta?.p })}
 <div class="body">
 ${p.table ? `<h2>Side by side</h2>${table(p.table)}` : ""}
 ${p.they_win?.length ? `<h2>Where the others are the better pick</h2><ul>${p.they_win.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
@@ -159,7 +162,7 @@ ${p.sources?.length ? `<h2>Sources</h2><ol class="src">${p.sources.map((s) => `<
 </div>
 ${joinBox(`${p.kind}-${p.slug}`, p.cta)}
 </main>
-</div>${foot()}${signupJs}</body></html>`;
+</div>${foot()}${funnelHtml({ source: `${p.kind}-${p.slug}`, modalTitle: p.cta?.h || "Create your free Emera account", modalSub: p.cta?.p || "Enter your email once. We send a sign-in link straight to your inbox." })}${funnelScript}</body></html>`;
 }
 
 function hub(kind, name, path, intro) {
@@ -174,7 +177,7 @@ function hub(kind, name, path, intro) {
 <h1>${esc(name)}</h1><p class="short">${esc(intro)}</p>
 <div class="rel">${list.map((p) => `<a href="${p.path}">${esc(p.q)}</a>`).join("")}</div>
 ${joinBox(`${kind}-hub`)}</main>
-</div>${foot()}${signupJs}</body></html>`;
+</div>${foot()}${funnelHtml({ source: `${kind}-hub` })}${funnelScript}</body></html>`;
 }
 
 function plain({ slug, title, description, short, updated, body }) {
@@ -186,7 +189,7 @@ function plain({ slug, title, description, short, updated, body }) {
 <h1>${esc(title)}</h1>${updated ? `<p class="updated">Updated ${esc(updated)}</p>` : ""}
 ${short ? `<div class="short">${esc(short)}</div>` : ""}
 <div class="body">${body}</div></main>
-</div>${foot()}</body></html>`;
+</div>${foot()}${funnelHtml({ source: slug })}${funnelScript}</body></html>`;
 }
 
 function brandPage() {
@@ -198,7 +201,7 @@ function brandPage() {
 <body>${markSprite}<div class="bw">${nav()}
 <main><div class="crumbs"><a href="/">${esc(brand.name)}</a></div>
 ${brandBody()}</main>
-</div>${foot()}</body></html>`;
+</div>${foot()}${funnelHtml({ source: "brand" })}${funnelScript}</body></html>`;
 }
 
 export function writePages(today, { credits = "", github = "" } = {}) {

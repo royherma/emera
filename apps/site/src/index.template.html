@@ -244,6 +244,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
 .close h2{font-size:clamp(2.4rem,6.4vw,5.4rem)}
 .close .lead{margin-top:16px}
 {{footerCss}}
+{{funnelCss}}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -282,7 +283,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
       <div class="navr">
         <button class="theme" type="button" onclick="__emeraTheme()" aria-label="Switch between day and night"><span class="d"><svg class="ic" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span><span class="n"><svg class="ic" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span></button>
         {{star}}
-        <a class="pill" href="/sign-in">Open Emera</a>
+        <a class="pill" href="/sign-in" data-cta="nav">Open Emera</a>
       </div>
     </nav>
     <div class="hero-grid">
@@ -290,7 +291,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
         <div class="eyebrow"><b></b>Emera Protect</div>
         <h1>We protect what you create</h1>
         <p class="sub">The open source social network for creators and real people. Reposted reels, copied photos and art, fake accounts using your face: we find them and get them taken down.</p>
-        <form class="signup" data-signup novalidate>
+        <form class="signup" data-signup data-placement="hero" novalidate>
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Get protected</button>
@@ -410,7 +411,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
     <div class="wrap"><div class="inner reveal">
       <h2>Get protected today</h2>
       <p class="lead">Add your reels and photos and we start looking for copies.</p>
-      <form class="signup" data-signup novalidate>
+      <form class="signup" data-signup data-placement="bottom" novalidate>
         <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Get protected</button>
@@ -421,34 +422,10 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
 </main>
 
 {{footer}}
-
+{{funnelHtml}}
+{{funnelScript}}
 <script>
 (function(){
-  var params=new URLSearchParams(location.search);
-  var source=params.get("utm_source")||params.get("ref")||"site";
-  var next=/^protect/.test(params.get("ref")||"")||params.get("plan")||location.pathname.indexOf("/protect")===0?"&next=%2Fprotect":"";
-  var msgs={invalid_email:"That email does not look right. Check it and try again.",fail:"Something went wrong on our side. Try again in a moment."};
-  document.querySelectorAll("[data-signup]").forEach(function(form){
-    var note=form.parentElement.querySelector("[data-note]");
-    var btn=form.querySelector("button");
-    form.addEventListener("submit",function(e){
-      e.preventDefault();
-      var email=form.email.value.trim();
-      note.className="note";
-      if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)){note.textContent=msgs.invalid_email;note.classList.add("err");form.email.focus();return}
-      btn.disabled=true;
-      fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,website:form.website.value,source:source,referrer:document.referrer||null})})
-        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-        .then(function(x){
-          if(x.ok&&x.j.ok){
-            note.textContent="Opening Emera...";note.classList.add("ok");
-            location.href="/sign-in?email="+encodeURIComponent(email)+next;
-          }else{note.textContent=msgs[x.j&&x.j.error]||msgs.fail;note.classList.add("err")}
-        })
-        .catch(function(){note.textContent=msgs.fail;note.classList.add("err")})
-        .then(function(){btn.disabled=false});
-    });
-  });
   var els=document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});

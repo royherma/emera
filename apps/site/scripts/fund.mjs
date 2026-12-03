@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { footer, footerCss, starButton } from "./footer.mjs";
+import { funnelCss, funnelHtml, funnelScript } from "./funnel.mjs";
 import { pages } from "./pages.mjs";
 import { screenCss, screens, sprite } from "./screens.mjs";
 
@@ -188,11 +189,12 @@ ${themeBoot}
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>${css}
 ${screenCss}
-${footerCss}</style>
+${footerCss}
+${funnelCss}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>${sprite}<div class="wrap">
-<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/#join">Create your account</a></div></nav>
+<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>
 <main data-api="">
 <div class="eyebrow">${esc(brand.name)} fund</div>
 <h1>The creators people watch get half of every sponsor dollar</h1>
@@ -230,7 +232,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 </ul></details>
 </div>
 </div>
-<div class="cta"><a class="ghost" href="/#join">Create your account and start posting</a></div>
+<div class="cta"><a class="ghost" href="/#join" data-open-signup="inline">Create your account and start posting</a></div>
 </section>
 
 <section aria-labelledby="h-deal">
@@ -279,7 +281,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 
 <p class="fine">The full rules, every number and how they change are public in <a href="${esc(github)}/blob/main/docs/mission/funding-rules.md" rel="noopener">funding-rules.md</a>. Payouts go out every quarter through Stripe once a balance reaches $10.</p>
 </main>
-</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${script}</body></html>`;
+</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: "fund" })}${funnelScript}${script}</body></html>`;
 }
 
 export function writeFund(today, { github }) {

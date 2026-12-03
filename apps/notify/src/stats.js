@@ -17,9 +17,10 @@ async function all(db, sql, ...args) {
 
 export async function load(env, { visitDays = 30 } = {}) {
   const since = new Date(Date.now() - visitDays * DAY).toISOString();
-  const [early, visits, users, posts, media, reports, flags, likes, comments, follows, sponsors, checkouts] = await Promise.all([
+  const [early, visits, events, users, posts, media, reports, flags, likes, comments, follows, sponsors, checkouts] = await Promise.all([
     all(env.SITE_DB, "SELECT * FROM early_access ORDER BY id"),
     all(env.SITE_DB, "SELECT * FROM visits WHERE created_at >= ? AND bot = 0 ORDER BY id LIMIT 50000", since),
+    all(env.SITE_DB, "SELECT * FROM cta_events WHERE created_at >= ? ORDER BY id LIMIT 50000", since),
     all(env.API_DB, "SELECT id, email, handle, display_name, invited_by, created_at, protect_opt_in_at FROM users ORDER BY created_at"),
     all(env.API_DB, "SELECT id, user_id, caption, created_at FROM posts ORDER BY created_at"),
     all(env.API_DB, "SELECT post_id, kind, COUNT(*) AS n FROM media WHERE post_id IS NOT NULL GROUP BY post_id, kind"),
@@ -39,6 +40,7 @@ export async function load(env, { visitDays = 30 } = {}) {
   const own = new Set(String(env.OWN_VISITORS || "").split(",").filter(Boolean));
   const visitsKept = visits.filter((v) => !isBotVisit(v));
   for (const v of visitsKept) v.test = !!v.tester || own.has(v.visitor);
+  for (const ev of events) ev.test = !!ev.tester || own.has(ev.visitor);
   for (const p of posts) {
     const u = byId.get(p.user_id);
     p.handle = u?.handle || null;
@@ -50,7 +52,7 @@ export async function load(env, { visitDays = 30 } = {}) {
     r.handle = u?.handle || null;
     r.test = !!u?.test;
   }
-  return { early, visits: visitsKept, users, posts, reports, flags, likes: likes[0]?.n ?? 0, comments: comments[0]?.n ?? 0, follows: follows[0]?.n ?? 0, sponsors, checkouts };
+  return { early, visits: visitsKept, events, users, posts, reports, flags, likes: likes[0]?.n ?? 0, comments: comments[0]?.n ?? 0, follows: follows[0]?.n ?? 0, sponsors, checkouts };
 }
 
 function sessions(visits) {
@@ -80,6 +82,7 @@ function series(days, rows) {
 }
 
 const lastDays = (n) => Array.from({ length: n }, (_, i) => bkkDay(Date.now() - (n - 1 - i) * DAY));
+const normPath = (p) => String(p || "/").replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
 
 export function adminView(d) {
   const real = (xs) => xs.filter((x) => !x.test);
@@ -90,6 +93,50 @@ export function adminView(d) {
   const posters = new Set(real(d.posts).map((p) => p.user_id));
   const since30 = Date.now() - 30 * DAY;
   const users30 = real(d.users).filter((u) => u.created_at >= since30);
+  const earlyReal = real(d.early);
+  const early30 = earlyReal.filter((e) => toMs(e.created_at) >= since30);
+  const events30 = real(d.events || []).filter((e) => toMs(e.created_at) >= since30);
+  const firstPageByVisitor = new Map(people.map((s) => [s.visitor, normPath(s.pages[0])]));
+  const earlyByEmail = new Map(earlyReal.map((e) => [String(e.email || "").toLowerCase(), e]));
+  const pageMap = new Map();
+  const pageRow = (p) => {
+    let r = pageMap.get(p);
+    if (!r) pageMap.set(p, (r = { path: p, visitors: 0, clicks: 0, started: 0, accounts: 0 }));
+    return r;
+  };
+  for (const s of people) pageRow(normPath(s.pages[0])).visitors++;
+  for (const ev of events30) {
+    if (ev.action === "click" || ev.action === "modal_open") pageRow(normPath(ev.path)).clicks++;
+  }
+  for (const e of early30) {
+    const p = normPath(e.landing_path || firstPageByVisitor.get(e.visitor) || "/");
+    pageRow(p).started++;
+  }
+  for (const u of users30) {
+    const e = earlyByEmail.get(String(u.email || "").toLowerCase());
+    const p = e ? normPath(e.landing_path || firstPageByVisitor.get(e.visitor) || "/") : "(direct / app)";
+    pageRow(p).accounts++;
+  }
+  const pages = [...pageMap.values()]
+    .map((r) => ({ ...r, conv: r.visitors ? Math.round((1000 * r.accounts) / r.visitors) / 10 : 0, startConv: r.visitors ? Math.round((1000 * r.started) / r.visitors) / 10 : 0 }))
+    .sort((a, b) => b.accounts - a.accounts || b.started - a.started || b.visitors - a.visitors)
+    .slice(0, 50);
+  const placeMap = new Map();
+  const placeRow = (k) => {
+    let r = placeMap.get(k);
+    if (!r) placeMap.set(k, (r = { placement: k, clicks: 0, dismisses: 0, started: 0, accounts: 0 }));
+    return r;
+  };
+  for (const ev of events30) {
+    if (ev.action === "click" || ev.action === "modal_open") placeRow(ev.placement).clicks++;
+    else if (ev.action === "dismiss") placeRow(ev.placement).dismisses++;
+  }
+  for (const e of early30) placeRow(e.placement || e.source || "unknown").started++;
+  for (const u of users30) {
+    const e = earlyByEmail.get(String(u.email || "").toLowerCase());
+    if (e) placeRow(e.placement || e.source || "unknown").accounts++;
+  }
+  const placements = [...placeMap.values()].sort((a, b) => b.accounts - a.accounts || b.started - a.started || b.clicks - a.clicks);
   const sourceCounts = {};
   for (const s of people) sourceCounts[s.source] = (sourceCounts[s.source] || 0) + 1;
   const postsBy = {};
@@ -98,7 +145,7 @@ export function adminView(d) {
     at: Date.now(),
     totals: {
       visitors30: people.length,
-      early: real(d.early).length, earlyTest: d.early.length - real(d.early).length,
+      early: earlyReal.length, earlyTest: d.early.length - earlyReal.length,
       accounts: real(d.users).length, accountsTest: d.users.length - real(d.users).length,
       posts: real(d.posts).length, postsTest: d.posts.length - real(d.posts).length,
       likes: d.likes, comments: d.comments, follows: d.follows,
@@ -106,7 +153,7 @@ export function adminView(d) {
     },
     funnel: [
       ["Visited", people.length],
-      ["Started sign-up", real(d.early).filter((e) => toMs(e.created_at) >= since30).length],
+      ["Started sign-up", early30.length],
       ["Made an account", users30.length],
       ["Protection on", users30.filter((u) => u.protect_opt_in_at != null).length],
       ["Posted", users30.filter((u) => posters.has(u.id)).length],
@@ -114,16 +161,18 @@ export function adminView(d) {
     days,
     daily: {
       visitors: series(days, [...visitorDays.values()]),
-      early: series(days, real(d.early).map((e) => toMs(e.created_at))),
+      early: series(days, earlyReal.map((e) => toMs(e.created_at))),
       accounts: series(days, real(d.users).map((u) => u.created_at)),
       posts: series(days, real(d.posts).map((p) => p.created_at)),
     },
     sources: Object.entries(sourceCounts).sort((a, b) => b[1] - a[1]).slice(0, 8),
+    pages,
+    placements,
     visitors: people.sort((a, b) => b.last - a.last).slice(0, 60),
     accounts: [...d.users].reverse().slice(0, 300).map((u) => ({
       handle: u.handle, name: u.display_name, email: u.email, at: u.created_at, test: u.test, posts: postsBy[u.id] || 0,
     })),
-    early: [...d.early].reverse().slice(0, 300).map((e) => ({ email: e.email, at: toMs(e.created_at), source: e.source, referrer: e.referrer, place: place(e), device: device(e.ua), test: e.test })),
+    early: [...d.early].reverse().slice(0, 300).map((e) => ({ email: e.email, at: toMs(e.created_at), source: e.source, path: e.landing_path || null, placement: e.placement || null, referrer: e.referrer, place: place(e), device: device(e.ua), test: e.test })),
     posts: [...d.posts].reverse().slice(0, 60).map((p) => ({ id: p.id, handle: p.handle, caption: (p.caption || "").slice(0, 140), media: p.media, at: p.created_at, test: p.test })),
     reports: [...d.reports].reverse().slice(0, 60).map((r) => ({ id: r.id, post_id: r.post_id, copy_url: r.copy_url, note: r.note, status: r.status, handle: r.handle, at: r.created_at, test: r.test })),
     flags: [...d.flags].reverse().slice(0, 60).map((f) => ({ target: `${f.target_type} ${f.target_id}`, reason: f.reason, note: f.note, status: f.status, handle: f.handle, at: f.created_at, test: f.test })),
@@ -165,11 +214,24 @@ export function summaryLines(d, now = Date.now()) {
   const todayStart = Date.parse(`${bkkDay(now)}T00:00:00+07:00`);
   const from = todayStart - DAY;
   const inDay = (ms) => ms >= from && ms < todayStart;
-  const visitors = new Set(d.visits.filter((v) => !v.test && inDay(toMs(v.created_at))).map((v) => v.visitor)).size;
+  const dayVisits = d.visits.filter((v) => !v.test && inDay(toMs(v.created_at)));
+  const visitors = new Set(dayVisits.map((v) => v.visitor)).size;
+  const byPage = new Map();
+  const seenV = new Set();
+  for (const v of dayVisits) {
+    if (seenV.has(v.visitor)) continue;
+    seenV.add(v.visitor);
+    const p = normPath(v.path);
+    byPage.set(p, (byPage.get(p) || 0) + 1);
+  }
+  const topPage = [...byPage.entries()].sort((a, b) => b[1] - a[1])[0] || null;
   const real = (xs) => xs.filter((x) => !x.test);
+  const ctaClicks = real(d.events || []).filter((e) => inDay(toMs(e.created_at)) && (e.action === "click" || e.action === "modal_open")).length;
   return {
     day: bkkDay(from),
     visitors,
+    ctaClicks,
+    topPage,
     early: real(d.early).filter((e) => inDay(toMs(e.created_at))).length,
     accounts: real(d.users).filter((u) => inDay(u.created_at)).length,
     posts: real(d.posts).filter((p) => inDay(p.created_at)).length,

@@ -77,6 +77,7 @@ button.b.dng:hover{border-color:var(--bad);color:var(--bad)}
 pre.notice{white-space:pre-wrap;font:11.5px/1.4 ui-monospace,Menlo,monospace;margin:6px 0;max-height:240px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 #p-overview{grid-template-rows:auto auto 1fr}
 #p-overview .g{grid-template-columns:1fr 1.5fr 1.4fr 1fr;height:265px}
+#p-overview .g.bot{grid-template-columns:1.35fr .75fr 1.1fr;height:auto}
 #p-protect{grid-template-rows:auto 1.5fr 1fr}
 #p-protect .r1{grid-template-columns:2fr 1fr}#p-protect .r2{grid-template-columns:1fr 1.4fr 1.2fr}
 #p-takedowns{grid-template-rows:auto 1fr}#p-takedowns .g{grid-template-columns:1.1fr 1.4fr}
@@ -110,7 +111,11 @@ label.tg{display:flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointe
 <div class="card"><h2>Per day <span>Bangkok days, last 30</span></h2><div class="pad"><div class="chart" id="chart"></div></div></div>
 <div class="card"><h2>Where visitors came from <span>30 days</span></h2><div class="tbl" id="t-sources"></div></div>
 </div>
-<div class="card"><h2>Latest activity <span>everything new across the site, newest first</span></h2><div class="tbl" id="t-activity"></div></div>
+<div class="g bot">
+<div class="card"><h2>Landing pages <span>30d · visits → CTA → started → accounts</span></h2><div class="tbl" id="t-pages"></div></div>
+<div class="card"><h2>CTA placements <span>30d</span></h2><div class="tbl" id="t-placements"></div></div>
+<div class="card"><h2>Latest activity <span>newest first</span></h2><div class="tbl" id="t-activity"></div></div>
+</div>
 </section>
 <section class="panel" id="p-protect">
 <div class="tiles c6" id="ptiles"></div>
@@ -187,6 +192,18 @@ el.querySelector("tbody").innerHTML=list.map(function(x){return'<tr class="'+(x.
 function col(h,v,o){o=o||{};o.h=h;o.v=v;return o}
 
 mount("t-sources",{cols:[col("Source",function(x){return x[0]}),col("Visits",function(x){return x[1]},{n:1})],sort:[1,-1],empty:"Visits and where they came from show up here once someone opens emera.social."});
+mount("t-pages",{cols:[
+col("Page",function(x){return x.path},{r:function(x){return x.path.indexOf("/")===0?link(x.path,x.path):esc(x.path)}}),
+col("Visitors",function(x){return x.visitors},{n:1}),
+col("CTA",function(x){return x.clicks},{n:1}),
+col("Started",function(x){return x.started},{n:1}),
+col("Accounts",function(x){return x.accounts},{n:1}),
+col("Conv",function(x){return x.conv},{n:1,r:function(x){return x.accounts?x.conv+"%":x.started?'<span class="muted">'+x.startConv+"% start</span>":'<span class="muted">0%</span>'}})],sort:[1,-1],empty:"Landing page conversions show up here as visitors arrive."});
+mount("t-placements",{cols:[
+col("Placement",function(x){return x.placement},{r:function(x){return'<span class="tag">'+esc(x.placement)+"</span>"}}),
+col("Clicks",function(x){return x.clicks},{n:1}),
+col("Started",function(x){return x.started},{n:1}),
+col("Accounts",function(x){return x.accounts},{n:1})],sort:[2,-1],empty:"CTA clicks and sign-ups by placement (hero, inline, sticky, modal, exit) show up here."});
 mount("t-activity",{cols:[
 col("When",function(x){return x.at},{r:function(x){return bkk(x.at)}}),col("What",function(x){return x.kind},{r:function(x){return'<span class="tag">'+esc(x.kind)+"</span>"}}),
 col("Who",function(x){return x.who||""}),col("Detail",function(x){return x.detail||""})],sort:[0,-1],empty:"New accounts, posts, sign-ups, reports and flags show up here."});
@@ -227,7 +244,7 @@ col("Name",function(x){return x.name||""}),col("Email",function(x){return x.emai
 col("Joined",function(x){return x.at},{r:function(x){return bkk(x.at)}}),col("Posts",function(x){return x.posts},{n:1})],sort:[3,-1],empty:"New accounts show up here."});
 mount("t-early",{cols:[
 col("Email",function(x){return x.email},{r:function(x){return esc(x.email)+test(x)}}),
-col("When",function(x){return x.at},{r:function(x){return bkk(x.at)}}),col("Place",function(x){return x.place||""}),col("Device",function(x){return x.device||""}),col("Form",function(x){return x.source||""})],sort:[1,-1],empty:"People who typed their email on the landing page show up here."});
+col("When",function(x){return x.at},{r:function(x){return bkk(x.at)}}),col("Page",function(x){return x.path||""}),col("CTA",function(x){return x.placement||x.source||""}),col("Place",function(x){return x.place||""}),col("Device",function(x){return x.device||""})],sort:[1,-1],empty:"People who typed their email on the landing page show up here."});
 mount("t-visitors",{cols:[
 col("Place",function(x){return x.place||"somewhere"}),col("Source",function(x){return x.source||""}),col("Device",function(x){return x.device||""}),
 col("Pages",function(x){return x.pages.length},{n:1,r:function(x){return'<span title="'+esc(x.pages.join(" "))+'">'+x.pages.length+"</span>"}}),
@@ -297,6 +314,8 @@ var names={visitors:"visitors",early:"started sign-up",accounts:"accounts",posts
 document.getElementById("chart").innerHTML=Object.keys(names).map(function(k){var s=d.daily[k],mx=Math.max(1,Math.max.apply(null,s));
 return'<div class="sm">'+names[k]+'</div><div class="spark">'+s.map(function(v,i){return'<i class="'+(v?"":"z")+'" style="height:'+(v?Math.max(8,100*v/mx):4)+'%" title="'+d.days[i]+": "+v+'"></i>'}).join("")+'</div><div><b>'+sum(s)+'</b></div>'}).join("")+'<div class="days"><span>'+d.days[0]+'</span><span>today</span></div>';
 setRows("t-sources",d.sources);
+setRows("t-pages",d.pages||[]);
+setRows("t-placements",d.placements||[]);
 setRows("t-activity",d.accounts.map(function(x){return{at:x.at,test:x.test,kind:"account",who:x.handle?"@"+x.handle:x.email,detail:x.name||x.email}})
 .concat(d.early.map(function(x){return{at:x.at,test:x.test,kind:"sign-up started",who:x.email,detail:x.place||""}}))
 .concat(d.posts.map(function(x){return{at:x.at,test:x.test,kind:"post",who:"@"+x.handle,detail:x.caption}}))

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { footer, footerCss, starButton } from "./footer.mjs";
+import { funnelCss, funnelHtml, funnelScript } from "./funnel.mjs";
 import { pages } from "./pages.mjs";
 import { sprite } from "./screens.mjs";
 
@@ -170,18 +171,19 @@ function html(github) {
 <style>${css}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.pstats>div{border-top:1.5px solid currentColor;padding-top:14px}.pstats b{display:block;font:800 clamp(2rem,4vw,3rem)/1 Sora,sans-serif;letter-spacing:-.04em}.pstats p{margin-top:8px;opacity:.8;font-size:.98rem}@media (max-width:760px){.pstats{grid-template-columns:1fr}}
 ${HM_CSS}
-${footerCss}</style>
+${footerCss}
+${funnelCss}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>${sprite}<div class="wrap">
-<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="${plan("nav")}">Create your account</a></div></nav>
+<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="${plan("nav")}" data-open-signup="nav" data-next="/protect?optin=1">Create your account</a></div></nav>
 <main>
 <div class="hero">
 <div>
 <div class="eyebrow">${esc(brand.name)} Protect</div>
 <h1>Someone stole your work. We take it down</h1>
 <p class="lead">Your reel reposted on another account. Your song used without permission. Your art sold as a print. Your design on someone else's shirt. A fake account using your face. We find it, file the takedown and follow it until it is gone. For video creators, musicians, photographers, artists, designers and makers.</p>
-<div class="cta"><a class="pill" href="${FREE}">Get free protection</a><a class="ghost" href="#plans">Plans from $10</a></div>
+<div class="cta"><a class="pill" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a><a class="ghost" href="#plans">Plans from $10</a></div>
 </div>
 ${HM}
 </div>
@@ -209,9 +211,9 @@ ${HM}
 <h2 class="t" id="h-plans">Pick how much you want covered</h2>
 <p class="sub">Start free. Move up as you post more.</p>
 <div class="tiers">
-<div class="tier"><h3>Free</h3><div class="for">Sign in and turn it on</div><div class="price">$0</div><ul><li>Your 10 newest posts checked every month</li><li>One tap takedowns for every copy</li><li>Copies your followers spot come straight to you</li><li>Money recovery: no win, no fee, 50/50 split</li></ul><a class="ghost" href="${FREE}">Get free protection</a></div>
-<div class="tier"><h3>Creator</h3><div class="for">Your work, watched every week</div><div class="price">$10<small> / month</small></div><ul><li>Up to 100 posts watched</li><li>Videos, music, photos, art and designs</li><li>Reposts and copies found across TikTok, Instagram, YouTube and the web</li><li>Unlimited takedowns</li><li>Weekly scans</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="creator" href="${plan("creator", "creator")}">Get Creator</a></div>
-<div class="tier pro"><span class="badge">Most coverage</span><h3>Pro</h3><div class="for">For creators who post a lot</div><div class="price">$100<small> / month</small></div><ul><li>Unlimited posts watched</li><li>Every new post checked daily</li><li>Videos checked across the whole clip</li><li>Fake accounts using your name or face</li><li>Automatic filing</li><li>Priority help and a monthly report</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="pro" href="${plan("pro", "pro")}">Get Pro</a></div>
+<div class="tier"><h3>Free</h3><div class="for">Sign in and turn it on</div><div class="price">$0</div><ul><li>Your 10 newest posts checked every month</li><li>One tap takedowns for every copy</li><li>Copies your followers spot come straight to you</li><li>Money recovery: no win, no fee, 50/50 split</li></ul><a class="ghost" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a></div>
+<div class="tier"><h3>Creator</h3><div class="for">Your work, watched every week</div><div class="price">$10<small> / month</small></div><ul><li>Up to 100 posts watched</li><li>Videos, music, photos, art and designs</li><li>Reposts and copies found across TikTok, Instagram, YouTube and the web</li><li>Unlimited takedowns</li><li>Weekly scans</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="creator" data-cta="protect" href="${plan("creator", "creator")}">Get Creator</a></div>
+<div class="tier pro"><span class="badge">Most coverage</span><h3>Pro</h3><div class="for">For creators who post a lot</div><div class="price">$100<small> / month</small></div><ul><li>Unlimited posts watched</li><li>Every new post checked daily</li><li>Videos checked across the whole clip</li><li>Fake accounts using your name or face</li><li>Automatic filing</li><li>Priority help and a monthly report</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="pro" data-cta="protect" href="${plan("pro", "pro")}">Get Pro</a></div>
 <div class="tier"><h3>Enterprise</h3><div class="for">Agencies, labels and brands with many creators</div><div class="price">Custom</div><ul><li>Everyone you represent in one place</li><li>Plans built around your list</li><li>Money recovery: you keep 80%</li></ul><a class="ghost" href="#talk">Talk to us</a></div>
 </div>
 </section>
@@ -251,7 +253,7 @@ ${FAQS.map((f) => `<details class="step" style="margin:10px 0"><summary><h3 styl
 
 <p class="fine">Plans bill monthly and you can stop any time. Every takedown follows the rules of the place the copy lives, and you can see each step we took. Emera is open source and run as a nonprofit: the code that finds copies and writes the notices is <a href="https://github.com/royherma/emera?ref=protect#protect">public</a>, so you can run it yourself or let us run it and file for you.</p>
 </main>
-</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${script}${caseScript}${buy}</body></html>`;
+</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: "protect", next: "/protect?optin=1", modalTitle: "Turn on free Emera Protect", modalSub: "Enter your email once. We send a sign-in link and open Protect right away." })}${funnelScript}${script}${caseScript}${buy}</body></html>`;
 }
 
 export function writeProtect(today, { github }) {

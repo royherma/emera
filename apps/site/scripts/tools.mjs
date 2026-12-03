@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { footer, footerCss, starButton } from "./footer.mjs";
+import { funnelCss, funnelHtml, funnelScript } from "./funnel.mjs";
 import { pages } from "./pages.mjs";
 import { sprite } from "./screens.mjs";
 
@@ -204,11 +205,12 @@ function shell({ path, title, ogTitle, desc, h1, lead, crumbs, body, how, faqs, 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>${css}
-${footerCss}</style>
+${footerCss}
+${funnelCss}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body${preset ? ` data-preset="${preset}"` : ""}>${sprite}<div class="wrap">
-<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/protect/?ref=tool-nav">Emera Protect</a></div></nav>
+<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/protect/?ref=tool-nav" data-open-signup="nav" data-next="/protect?optin=1">Create your account</a></div></nav>
 <main>
 <div class="eyebrow">Free tool</div>
 <h1>${esc(h1)}</h1>
@@ -217,10 +219,10 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 ${body}
 <section aria-labelledby="h-how"><h2 class="t" id="h-how">How it works</h2><div class="steps">${how.map(([h, p]) => `<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}</div></section>
 <section aria-labelledby="h-faq"><h2 class="t" id="h-faq">Questions</h2><div class="faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div></section>
-<div class="cta"><div><h2>${esc(cta.h)}</h2><p>${esc(cta.p)}</p></div><a class="pill" href="${cta.href}">${esc(cta.label)}</a></div>
+<div class="cta"><div><h2>${esc(cta.h)}</h2><p>${esc(cta.p)}</p></div><a class="pill" href="${cta.href}" data-open-signup="tool" data-next="/protect?optin=1">${esc(cta.label)}</a></div>
 ${cta.fine ? `<p class="fine">${cta.fine}</p>` : `<p class="fine"></p>`}
 </main>
-</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${script || ""}</body></html>`;
+</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: `tool-${path.replace(/^\/tools\/|\/$/g, "") || "index"}`, next: "/protect?optin=1", modalTitle: cta.h, modalSub: cta.p, modalBtn: "Get free protection" })}${funnelScript}${script || ""}</body></html>`;
 }
 
 const COPY_JS = `function copy(t,b){var o=b.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1500)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb()});else fb();function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}`;
@@ -269,9 +271,9 @@ f.addEventListener("input",render);f.addEventListener("submit",function(e){e.pre
 $("[data-copy]").addEventListener("click",function(){copy(ta.value,this)});
 form.addEventListener("click",function(e){if(form.getAttribute("aria-disabled")==="true")e.preventDefault()});
 track.addEventListener("click",function(){var em=f.email.value.trim(),ok=/^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+$/.test(em);
-if(!ok){location.href="/protect/?ref=tool-takedown";return}
+if(!ok){var b=document.querySelector("[data-open-signup]");if(b){b.click();return}location.href="/protect/?ref=tool-takedown";return}
 track.disabled=true;track.textContent="Opening Emera...";
-fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,source:"tool-takedown",website:"",referrer:document.referrer||null})}).catch(function(){}).then(function(){location.href="/sign-in?email="+encodeURIComponent(em)+"&next=%2Fprotect"})});
+fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,source:"tool-takedown",placement:"tool",path:location.pathname,website:"",referrer:document.referrer||null})}).catch(function(){}).then(function(){location.href="/sign-in?email="+encodeURIComponent(em)+"&next=%2Fprotect"})});
 var q=new URLSearchParams(location.search);if(q.get("copy"))f.copy.value=q.get("copy");if(q.get("orig"))f.orig.value=q.get("orig");
 render()})()</script>`;
 

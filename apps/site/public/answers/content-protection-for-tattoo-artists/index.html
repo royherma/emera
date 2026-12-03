@@ -100,6 +100,40 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.tot th,tr.tot td{font-weight:700;background:var(--bg2)}
 th small,td small{display:block;margin-top:2px;font-weight:400;font-size:.85rem;color:var(--ink3)}
 .body .src{margin-top:12px}
+.em-inline{margin:24px 0 8px;padding:20px clamp(18px,3vw,26px);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sun2) 18%,var(--card)),color-mix(in srgb,var(--sun) 10%,var(--card)));border:1px solid color-mix(in srgb,var(--sun) 34%,var(--line));display:grid;gap:12px}
+.em-inline-h{font:700 clamp(1.12rem,2.2vw,1.35rem)/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink)}
+.em-inline-p{color:var(--ink2);font-size:.96rem;margin-top:2px}
+.em-inline .em-f{display:flex;gap:8px;padding:5px;border-radius:999px;background:var(--bg);border:1px solid var(--line);max-width:520px}
+.em-inline .em-f:focus-within{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-inline .em-f input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:10px 14px;font:inherit;font-size:.98rem;color:var(--ink);outline:none}
+.em-inline .em-f button{border:0;border-radius:999px;padding:11px 20px;font:700 .95rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-inline .em-f button:disabled{opacity:.6;cursor:wait}
+.em-inline .note{margin-top:0;padding-left:6px;font-size:.88rem;min-height:0}
+.em-inline .note:empty{display:none}
+@media (max-width:560px){.em-inline .em-f{flex-direction:column;border-radius:18px;padding:6px}.em-inline .em-f button{width:100%}}
+.em-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;align-items:center;gap:10px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 32px -18px rgba(30,15,0,.35);transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.em-bar.on{transform:none}
+.em-bar-t{flex:1;min-width:0;font-size:.88rem;line-height:1.25;color:var(--ink)}
+.em-bar-t b{display:block;font:700 .92rem/1.2 var(--disp);letter-spacing:-.02em}
+.em-bar-t span{color:var(--ink2);font-size:.8rem}
+.em-bar-go{flex:none;border:0;border-radius:999px;padding:10px 16px;font:700 .88rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-bar-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink3);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+@media (max-width:768px){.em-bar{display:flex}}
+.em-mbg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(12,10,9,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.em-mbg[hidden]{display:none!important}
+.em-m{position:relative;width:100%;max-width:460px;padding:28px 24px 24px;border-radius:26px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 36px 80px -24px rgba(0,0,0,.55)}
+.em-mx{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink2);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+.em-m .em-ey{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sunink)}
+.em-m h2{margin:8px 0 0;font:800 clamp(1.45rem,4vw,1.9rem)/1.08 var(--disp);letter-spacing:-.04em;color:var(--ink)}
+.em-m .em-mp{margin-top:8px;color:var(--ink2);font-size:.98rem}
+.em-m .em-mf{display:grid;gap:10px;margin-top:18px}
+.em-m .em-mf input[type=email]{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 16px;font:inherit;font-size:1rem;color:var(--ink);outline:none}
+.em-m .em-mf input[type=email]:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-m .em-mf button{width:100%;border:0;border-radius:999px;padding:14px 20px;font:700 1rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer}
+.em-m .em-mf button:disabled{opacity:.6;cursor:wait}
+.em-m .note{margin-top:8px;padding-left:2px;font-size:.9rem;min-height:0}
+.em-m .note:empty{display:none}
+.em-m .em-fine{margin-top:10px;font-size:.82rem;color:var(--ink3)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Content protection for tattoo artists","description":"Where tattoo flash and designs get copied: other shops, stores, reposts. What to do and what copyright covers.","dateModified":"2026-11-26","datePublished":"2026-11-26","mainEntityOfPage":"https://emera.social/answers/content-protection-for-tattoo-artists/","image":"https://emera.social/assets/og.png","author":{"@type":"Organization","name":"Emera","url":"https://emera.social"},"publisher":{"@type":"Organization","name":"Emera","url":"https://emera.social"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Content protection for tattoo artists","acceptedAnswer":{"@type":"Answer","text":"Flash sheets and custom designs get reposted by other shops, sold on shirts and stickers and copied by AI. A design you drew is your copyright even when the tattoo is on a client, so report copies like any art. A client's rights to the tattoo on their skin are a separate matter."}},{"@type":"Question","name":"Do I own a design I tattooed on a client?","acceptedAnswer":{"@type":"Answer","text":"You own the design as you drew it. What a client may do with it is for your agreement and a lawyer to say."}},{"@type":"Question","name":"Can I report another artist's copy?","acceptedAnswer":{"@type":"Answer","text":"If you are the owner of the design. A similar style is not enough."}}]}</script>
@@ -115,11 +149,20 @@ th small,td small{display:block;margin-top:2px;font-weight:400;font-size:.85rem;
 
 <rect width="600" height="600" fill="currentColor" mask="url(#emsm)"/><g mask="url(#emsc)"><rect width="600" height="600" fill="url(#emsg)" mask="url(#emsm)"/></g>
 <ellipse cx="566" cy="328" rx="34" ry="22" transform="rotate(-38 566 328)" fill="#ffd25a" opacity=".85" filter="url(#emss)"/><g transform="translate(560 334) scale(1.85) translate(-566 -336)">
-<path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="#ff8a2b" opacity=".55" filter="url(#emsb)"/><path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="url(#emsfl)"/><path d="M562 330C556 312 566 292 580 276C588 266 594 254 596 242C610 262 616 284 610 302C606 318 594 328 580 332C572 334 566 334 562 330Z" fill="url(#emsco)"/></g></symbol></svg><div class="wrap"><nav class="nav"><a data-e="ac010164" class="mk" href="/"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="/#join">Create your account</a></div></nav>
+<path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="#ff8a2b" opacity=".55" filter="url(#emsb)"/><path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="url(#emsfl)"/><path d="M562 330C556 312 566 292 580 276C588 266 594 254 596 242C610 262 616 284 610 302C606 318 594 328 580 332C572 334 566 334 562 330Z" fill="url(#emsco)"/></g></symbol></svg><div class="wrap"><nav class="nav"><a data-e="ac010164" class="mk" href="/"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>
 <main>
 <div data-e="eed7c15f" class="crumbs"><a href="/">Emera</a> / <a href="/answers/">Answers</a></div>
 <h1 data-e="e9d31926">Content protection for tattoo artists</h1>
 <div data-e="89f90c2c" class="short"><b>Short answer</b>Flash sheets and custom designs get reposted by other shops, sold on shirts and stickers and copied by AI. A design you drew is your copyright even when the tattoo is on a client, so report copies like any art. A client's rights to the tattoo on their skin are a separate matter.</div>
+<aside class="em-inline" aria-label="Create your Emera account">
+<div><div data-e="200c0092" class="em-inline-h">Protect what you make</div><p data-e="ecfcf929" class="em-inline-p">Send us one copy of your tattoo design you found. We file the takedown for free and show every step.</p></div>
+<form class="em-f" data-signup data-placement="inline" data-source="answer-content-protection-for-tattoo-artists" novalidate>
+<input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button data-e="0fa6f8e1" type="submit">Get free protection</button>
+</form>
+<p class="note" data-note role="status" aria-live="polite"></p>
+</aside>
 <div class="body">
 
 
@@ -134,8 +177,8 @@ th small,td small{display:block;margin-top:2px;font-weight:400;font-size:.85rem;
 </div>
 <section class="join" id="join">
 <h2 data-e="73723355">Protect what you make</h2>
-<p data-e="ecfcf929">Send us one copy of your tattoo design you found. We file the takedown for free and show every step.</p>
-<form class="signup" data-signup data-source="answer-content-protection-for-tattoo-artists" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button data-e="0fa6f8e1" type="submit">Get free protection</button></form>
+<p data-e="ecfcf929-2">Send us one copy of your tattoo design you found. We file the takedown for free and show every step.</p>
+<form class="signup" data-signup data-placement="bottom" data-source="answer-content-protection-for-tattoo-artists" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button data-e="0fa6f8e1-2" type="submit">Get free protection</button></form>
 <p class="note" data-note role="status" aria-live="polite"></p>
 </section>
 </main>
@@ -146,4 +189,140 @@ th small,td small{display:block;margin-top:2px;font-weight:400;font-size:.85rem;
 <nav aria-label="Compare"><h3><a data-e="f71297ec" href="/compare/">Compare</a></h3><ul><li><a data-e="a01a0e21" href="/compare/instagram-alternative-for-artists/">For artists</a></li><li><a data-e="2e77ea38" href="/compare/open-source-instagram-alternative/">Open source options</a></li><li><a data-e="c5003494" href="/compare/emera-vs-cara/">Emera vs Cara</a></li><li><a data-e="f3724b8f" href="/compare/emera-vs-bluesky/">Emera vs Bluesky</a></li><li><a data-e="6cf8b5c6" href="/compare/pixsy-alternative/">Pixsy alternative</a></li><li><a data-e="a43ca5bc" href="/compare/red-points-alternative/">Red Points alternative</a></li><li><a data-e="738e1754" href="/compare/rulta-alternative/">Rulta alternative</a></li><li><a data-e="7023dd2d" href="/compare/meta-content-protection-vs-emera/">Meta Content Protection</a></li><li><a data-e="d0e7aa2b" href="/compare/dmca-com-alternative/">DMCA.com alternative</a></li><li><a data-e="16742e4c" href="/compare/loti-alternative/">Loti alternative</a></li></ul></nav>
 <nav aria-label="Free tools"><h3><a data-e="68d706ca" href="/tools/">Free tools</a></h3><ul><li><a data-e="48f755e5" href="/tools/takedown-notice/">Takedown notice</a></li><li><a data-e="db7982a6" href="/tools/case-worth/">What your case is worth</a></li><li><a data-e="e72cb166" href="/tools/who-hosts/">Who hosts this site</a></li><li><a data-e="afd57b58" href="/tools/ai-opt-out/">Stop AI training</a></li></ul></nav>
 <nav aria-label="Legal"><h3 data-e="cafcd805">Legal</h3><ul><li><a data-e="6cd59962" href="/privacy/">Privacy</a></li><li><a data-e="5511bc9b" href="/terms/">Terms</a></li><li><a data-e="0e0de0b0" href="/credits/">Image credits</a></li></ul></nav>
-</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><script>(function(){var f=document.querySelector("[data-signup]");if(!f)return;var n=f.parentElement.querySelector("[data-note]"),b=f.querySelector("button");f.addEventListener("submit",function(e){e.preventDefault();var em=f.email.value.trim();n.className="note";if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(em)){n.textContent="That email does not look right. Check it and try again.";n.classList.add("err");return}b.disabled=true;fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,website:f.website.value,source:f.dataset.source,referrer:document.referrer})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;n.textContent="Opening Emera...";var q=new URLSearchParams(location.search);location.href="/sign-in?email="+encodeURIComponent(em)+(/^protect/.test(q.get("ref")||"")||q.get("plan")||location.pathname.indexOf("/protect")===0?"&next=%2Fprotect":"")}).catch(function(){n.textContent="Something went wrong on our side. Try again in a moment.";n.classList.add("err");b.disabled=false})})})()</script></body></html>
+</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><div class="em-bar" data-em-bar role="region" aria-label="Quick sign-up">
+<div class="em-bar-t"><b data-e="f0853cbd">Protect what you create</b><span data-e="1c40473a">Free account, 10 seconds</span></div>
+<button data-e="43cad9d6" class="em-bar-go" type="button" data-open-signup="sticky">Get started</button>
+<button data-e="9caf7a54" class="em-bar-x" type="button" data-em-bar-x aria-label="Dismiss">&times;</button>
+</div>
+<div class="em-mbg" data-em-modal hidden role="dialog" aria-modal="true" aria-labelledby="em-mh">
+<div class="em-m">
+<button data-e="9caf7a54-2" class="em-mx" type="button" data-em-mx aria-label="Close">&times;</button>
+<div data-e="62d42cca" class="em-ey">Emera</div>
+<h2 data-e="73723355-2" id="em-mh">Protect what you make</h2>
+<p data-e="ecfcf929-3" class="em-mp">Send us one copy of your tattoo design you found. We file the takedown for free and show every step.</p>
+<form class="em-mf" data-signup data-placement="modal" data-source="answer-content-protection-for-tattoo-artists" novalidate>
+<input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button data-e="0fa6f8e1-3" type="submit">Get free protection</button>
+</form>
+<p class="note" data-note role="status" aria-live="polite"></p>
+<p data-e="6cae163d" class="em-fine">Free forever for 10 posts. Open source, no ads, no card needed.</p>
+</div>
+</div><script>(function(){
+var EMAIL=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+var q=new URLSearchParams(location.search);
+var pageSource=q.get("utm_source")||q.get("ref")||"site";
+var defaultNext=/^protect/.test(q.get("ref")||"")||q.get("plan")||location.pathname.indexOf("/protect")===0?"/protect":"";
+function track(placement,action){
+  try{
+    var d=JSON.stringify({path:location.pathname,placement:placement,action:action});
+    if(navigator.sendBeacon)navigator.sendBeacon("/api/event",new Blob([d],{type:"application/json"}));
+    else fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},body:d,keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+var modal=document.querySelector("[data-em-modal]");
+var mForm=modal&&modal.querySelector("[data-signup]");
+var bar=document.querySelector("[data-em-bar]");
+var dismissed=false,signedUp=false,exitShown=false,loadedAt=Date.now(),lastTrigger="modal";
+try{dismissed=sessionStorage.getItem("em_cta_dismissed")==="1";signedUp=sessionStorage.getItem("em_signed_up")==="1"}catch(e){}
+function openModal(placement,nextOverride){
+  if(!modal||!mForm)return;
+  lastTrigger=placement||"modal";
+  mForm.setAttribute("data-placement",lastTrigger==="exit"?"exit":lastTrigger==="sticky"?"sticky":"modal");
+  if(nextOverride)mForm.setAttribute("data-next",nextOverride);
+  modal.hidden=false;
+  track(lastTrigger,"modal_open");
+  setTimeout(function(){var i=mForm.querySelector("input[type=email]");if(i)i.focus()},30);
+}
+function closeModal(record){
+  if(!modal||modal.hidden)return;
+  modal.hidden=true;
+  if(record){dismissed=true;try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}track(lastTrigger,"dismiss")}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-open-signup]");
+  if(t){
+    e.preventDefault();
+    var p=t.getAttribute("data-open-signup")||"nav";
+    track(p,"click");
+    openModal(p,t.getAttribute("data-next")||"");
+    return;
+  }
+  var c=e.target.closest("[data-cta]");
+  if(c)track(c.getAttribute("data-cta")||"nav","click");
+});
+if(modal){
+  modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest("[data-em-mx]"))closeModal(true)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closeModal(true)});
+}
+if(bar){
+  var bx=bar.querySelector("[data-em-bar-x]");
+  if(bx)bx.addEventListener("click",function(){
+    dismissed=true;bar.classList.remove("on");
+    try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}
+    track("sticky","dismiss");
+  });
+  var visibleForms=0;
+  var inlineForms=[].slice.call(document.querySelectorAll("[data-signup]")).filter(function(f){return !modal||!modal.contains(f)});
+  function syncBar(){
+    if(dismissed||signedUp||visibleForms>0||window.scrollY<220){bar.classList.remove("on");return}
+    bar.classList.add("on");
+  }
+  if("IntersectionObserver" in window&&inlineForms.length){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){en.target.__emVis=en.isIntersecting});
+      visibleForms=inlineForms.filter(function(f){return f.__emVis}).length;
+      syncBar();
+    },{threshold:.15});
+    inlineForms.forEach(function(f){io.observe(f)});
+  }
+  window.addEventListener("scroll",syncBar,{passive:true});
+  syncBar();
+}
+if(modal&&!dismissed&&!signedUp&&window.matchMedia&&window.matchMedia("(pointer: fine)").matches){
+  document.addEventListener("mouseout",function(e){
+    if(exitShown||dismissed||signedUp||!modal.hidden)return;
+    if(e.clientY>4||e.relatedTarget)return;
+    if(Date.now()-loadedAt<8000)return;
+    var active=document.activeElement;
+    if(active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA"))return;
+    exitShown=true;
+    openModal("exit","");
+  });
+}
+document.querySelectorAll("[data-signup]").forEach(function(form){
+  var note=form.parentElement.querySelector("[data-note]");
+  var btn=form.querySelector("button[type=submit],button");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=form.email.value.trim();
+    if(note){note.className="note";note.textContent=""}
+    if(!EMAIL.test(em)){
+      if(note){note.textContent="That email does not look right. Check it and try again.";note.classList.add("err")}
+      form.email.focus();
+      return;
+    }
+    var placement=form.getAttribute("data-placement")||"bottom";
+    var src=form.getAttribute("data-source")||pageSource;
+    var nextPath=form.getAttribute("data-next")||defaultNext;
+    if(btn)btn.disabled=true;
+    track(placement,"submit");
+    fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,website:form.website?form.website.value:"",source:src,placement:placement,path:location.pathname,referrer:document.referrer||null})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.ok){
+          signedUp=true;try{sessionStorage.setItem("em_signed_up","1")}catch(e){}
+          if(note){note.textContent="Opening Emera...";note.classList.add("ok")}
+          location.href="/sign-in?email="+encodeURIComponent(em)+(nextPath?"&next="+encodeURIComponent(nextPath):"");
+        }else{
+          if(note){note.textContent=(x.j&&x.j.error==="invalid_email")?"That email does not look right. Check it and try again.":"Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+          if(btn)btn.disabled=false;
+        }
+      })
+      .catch(function(){
+        if(note){note.textContent="Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+        if(btn)btn.disabled=false;
+      });
+  });
+});
+})()</script></body></html>

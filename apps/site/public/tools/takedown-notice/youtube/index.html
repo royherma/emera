@@ -136,7 +136,41 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:14px;pa
 .ft li a{color:rgba(241,231,216,.85);text-decoration:none}
 .ft a:hover{color:#ffc24a}
 .ft .base{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,235,210,.12);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem;color:rgba(241,231,216,.5)}
-@media (max-width:900px){.ft .cols{grid-template-columns:1fr 1fr}.ft .brandcol{grid-column:1/-1}}</style>
+@media (max-width:900px){.ft .cols{grid-template-columns:1fr 1fr}.ft .brandcol{grid-column:1/-1}}
+.em-inline{margin:24px 0 8px;padding:20px clamp(18px,3vw,26px);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sun2) 18%,var(--card)),color-mix(in srgb,var(--sun) 10%,var(--card)));border:1px solid color-mix(in srgb,var(--sun) 34%,var(--line));display:grid;gap:12px}
+.em-inline-h{font:700 clamp(1.12rem,2.2vw,1.35rem)/1.2 var(--disp);letter-spacing:-.03em;color:var(--ink)}
+.em-inline-p{color:var(--ink2);font-size:.96rem;margin-top:2px}
+.em-inline .em-f{display:flex;gap:8px;padding:5px;border-radius:999px;background:var(--bg);border:1px solid var(--line);max-width:520px}
+.em-inline .em-f:focus-within{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-inline .em-f input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:10px 14px;font:inherit;font-size:.98rem;color:var(--ink);outline:none}
+.em-inline .em-f button{border:0;border-radius:999px;padding:11px 20px;font:700 .95rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-inline .em-f button:disabled{opacity:.6;cursor:wait}
+.em-inline .note{margin-top:0;padding-left:6px;font-size:.88rem;min-height:0}
+.em-inline .note:empty{display:none}
+@media (max-width:560px){.em-inline .em-f{flex-direction:column;border-radius:18px;padding:6px}.em-inline .em-f button{width:100%}}
+.em-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;align-items:center;gap:10px;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 32px -18px rgba(30,15,0,.35);transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.em-bar.on{transform:none}
+.em-bar-t{flex:1;min-width:0;font-size:.88rem;line-height:1.25;color:var(--ink)}
+.em-bar-t b{display:block;font:700 .92rem/1.2 var(--disp);letter-spacing:-.02em}
+.em-bar-t span{color:var(--ink2);font-size:.8rem}
+.em-bar-go{flex:none;border:0;border-radius:999px;padding:10px 16px;font:700 .88rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer;white-space:nowrap}
+.em-bar-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink3);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+@media (max-width:768px){.em-bar{display:flex}}
+.em-mbg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(12,10,9,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.em-mbg[hidden]{display:none!important}
+.em-m{position:relative;width:100%;max-width:460px;padding:28px 24px 24px;border-radius:26px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 36px 80px -24px rgba(0,0,0,.55)}
+.em-mx{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink2);font:600 1.2rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+.em-m .em-ey{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sunink)}
+.em-m h2{margin:8px 0 0;font:800 clamp(1.45rem,4vw,1.9rem)/1.08 var(--disp);letter-spacing:-.04em;color:var(--ink)}
+.em-m .em-mp{margin-top:8px;color:var(--ink2);font-size:.98rem}
+.em-m .em-mf{display:grid;gap:10px;margin-top:18px}
+.em-m .em-mf input[type=email]{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 16px;font:inherit;font-size:1rem;color:var(--ink);outline:none}
+.em-m .em-mf input[type=email]:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,138,43,.2)}
+.em-m .em-mf button{width:100%;border:0;border-radius:999px;padding:14px 20px;font:700 1rem var(--body);background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;cursor:pointer}
+.em-m .em-mf button:disabled{opacity:.6;cursor:wait}
+.em-m .note{margin-top:8px;padding-left:2px;font-size:.9rem;min-height:0}
+.em-m .note:empty{display:none}
+.em-m .em-fine{margin-top:10px;font-size:.82rem;color:var(--ink3)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube takedown notice","url":"https://emera.social/tools/takedown-notice/youtube/","description":"Someone copied your work on YouTube? Paste the links and get the official YouTube copyright form plus a ready DMCA notice. Free, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Emera","url":"https://emera.social/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the YouTube copyright form?","acceptedAnswer":{"@type":"Answer","text":"It is here: YouTube copyright complaint form. The tool above opens it for you and writes the notice to paste in."}},{"@type":"Question","name":"What is in the notice?","acceptedAnswer":{"@type":"Answer","text":"The six items US copyright law lists for a takedown notice (17 U.S.C. 512(c)(3)): a signature, your original work, the copy and where it is, your contact details, a good faith statement, and a statement under penalty of perjury that you own the work or act for the owner."}},{"@type":"Question","name":"Does it cost anything or need an account?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in your browser and nothing you type is sent to us. If you press Track it with Emera, only then we get your email."}},{"@type":"Question","name":"Which sites does it know?","acceptedAnswer":{"@type":"Answer","text":"Instagram, TikTok, YouTube, Facebook, X, Pinterest, Etsy, Redbubble, Amazon and Shopify stores. For any other site it points you to the tool that finds who hosts it, so you can send the notice there."}},{"@type":"Question","name":"What happens after I send it?","acceptedAnswer":{"@type":"Answer","text":"The platform reviews it and, if it holds up, removes the copy. The other person can answer with a counter-notice. If they do, the platform may put the copy back after 10 to 14 business days unless you tell it you have gone to court (17 U.S.C. 512(g)). Only send a notice for work that is yours: knowingly false notices can make you liable for damages (512(f)). This is not legal advice."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Emera","item":"https://emera.social/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://emera.social/tools/"},{"@type":"ListItem","position":3,"name":"Takedown notice","item":"https://emera.social/tools/takedown-notice/"},{"@type":"ListItem","position":4,"name":"YouTube","item":"https://emera.social/tools/takedown-notice/youtube/"}]}</script>
@@ -182,7 +216,7 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:14px;pa
 <ellipse cx="566" cy="328" rx="34" ry="22" transform="rotate(-38 566 328)" fill="#ffd25a" opacity=".85" filter="url(#emss)"/><g transform="translate(560 334) scale(1.85) translate(-566 -336)">
 <path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="#ff8a2b" opacity=".55" filter="url(#emsb)"/><path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="url(#emsfl)"/><path d="M562 330C556 312 566 292 580 276C588 266 594 254 596 242C610 262 616 284 610 302C606 318 594 328 580 332C572 334 566 334 562 330Z" fill="url(#emsco)"/></g></symbol>
 </defs></svg><div class="wrap">
-<nav class="nav"><a data-e="ac010164" class="mk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="f8d50da9" class="pill" href="/protect/?ref=tool-nav">Emera Protect</a></div></nav>
+<nav class="nav"><a data-e="ac010164" class="mk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="/protect/?ref=tool-nav" data-open-signup="nav" data-next="/protect?optin=1">Create your account</a></div></nav>
 <main>
 <div data-e="156e4c9c" class="eyebrow">Free tool</div>
 <h1 data-e="8b828fd2">YouTube takedown notice, ready in a minute</h1>
@@ -210,17 +244,153 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:14px;pa
 </div><section aria-labelledby="h-steps"><h2 data-e="cc84377c" class="t" id="h-steps">Reporting a copy on YouTube</h2><div class="steps"><div class="step"><h3 data-e="031dc9fb">Step 1</h3><p data-e="9ca2237c">Sign in with the Google account that owns the original.</p></div><div class="step"><h3 data-e="30a23891">Step 2</h3><p data-e="09b9a631">Paste the link to the video you want removed.</p></div><div class="step"><h3 data-e="85c6a18c">Step 3</h3><p data-e="6e9f674b">Add the link to your original and submit the form.</p></div></div></section>
 <section aria-labelledby="h-how"><h2 data-e="49613bff" class="t" id="h-how">How it works</h2><div class="steps"><div class="step"><h3 data-e="5b016de2">Paste two links</h3><p data-e="53a2b4dd">The copy you found and your original. We read the site name from the first link.</p></div><div class="step"><h3 data-e="59837cfb">Send the notice</h3><p data-e="710a771e">We open that platform's own copyright form and write the notice with every item the law asks for. Copy it, paste it, send it.</p></div><div class="step"><h3 data-e="8c7be445">Follow it up</h3><p data-e="ef5d3250">Platforms usually reply within days. Emera can keep track of it and chase it for you.</p></div></div></section>
 <section aria-labelledby="h-faq"><h2 data-e="bf10dc5f" class="t" id="h-faq">Questions</h2><div class="faq"><details><summary data-e="dbc992e4">Where is the YouTube copyright form?</summary><p data-e="bb593d80">It is here: <a href="https://www.youtube.com/copyright_complaint_form" rel="noopener">YouTube copyright complaint form</a>. The tool above opens it for you and writes the notice to paste in.</p></details><details><summary data-e="fdf55540">What is in the notice?</summary><p data-e="b22289e1">The six items US copyright law lists for a takedown notice (17 U.S.C. 512(c)(3)): a signature, your original work, the copy and where it is, your contact details, a good faith statement, and a statement under penalty of perjury that you own the work or act for the owner.</p></details><details><summary data-e="a55d415d">Does it cost anything or need an account?</summary><p data-e="a3fa7849">No. It runs in your browser and nothing you type is sent to us. If you press Track it with Emera, only then we get your email.</p></details><details><summary data-e="c60e981c">Which sites does it know?</summary><p data-e="bf30ce52">Instagram, TikTok, YouTube, Facebook, X, Pinterest, Etsy, Redbubble, Amazon and Shopify stores. For any other site it points you to the tool that finds who hosts it, so you can send the notice there.</p></details><details><summary data-e="bf41b0b8">What happens after I send it?</summary><p data-e="aa31339a">The platform reviews it and, if it holds up, removes the copy. The other person can answer with a counter-notice. If they do, the platform may put the copy back after 10 to 14 business days unless you tell it you have gone to court (17 U.S.C. 512(g)). Only send a notice for work that is yours: knowingly false notices can make you liable for damages (512(f)). This is not legal advice.</p></details></div></section>
-<div class="cta"><div><h2 data-e="4b2d0795">Found one copy? There are usually more</h2><p data-e="ad5faab4">Emera Protect finds the reposts, files the takedowns and follows each one until it is gone. Free to report.</p></div><a data-e="313da8a8" class="pill" href="/protect/?ref=tool-takedown-cta">Track it with Emera</a></div>
+<div class="cta"><div><h2 data-e="4b2d0795">Found one copy? There are usually more</h2><p data-e="ad5faab4">Emera Protect finds the reposts, files the takedowns and follows each one until it is gone. Free to report.</p></div><a data-e="313da8a8" class="pill" href="/protect/?ref=tool-takedown-cta" data-open-signup="tool" data-next="/protect?optin=1">Track it with Emera</a></div>
 <p class="fine"></p>
 </main>
 </div><footer class="ft"><div class="fw"><div class="cols">
 <div class="brandcol"><a data-e="ac010164-2" class="fmk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><p data-e="c8d6bd39" class="about">Open source and run as a nonprofit. The code is public and so is the algorithm.</p><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64-2" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a></div>
-<nav aria-label="Emera"><h3 data-e="afd59310">Emera</h3><ul><li><a data-e="e8f6dca8" href="/#why">Why Emera</a></li><li><a data-e="48a25074" href="/#join">Create your account</a></li><li><a data-e="15fa19c4" href="/costs/">What Emera costs</a></li><li><a data-e="f8d50da9-2" href="/protect/">Emera Protect</a></li><li><a data-e="9b89a464" href="/brand/">Brand</a></li><li data-fund><a data-e="a2cc814f" href="/fund/">Fund</a></li><li><a data-e="de478292" href="/sign-in">Sign in</a></li><li><a data-e="19954d8e" href="https://github.com/royherma/emera" rel="noopener">GitHub</a></li></ul></nav>
+<nav aria-label="Emera"><h3 data-e="afd59310">Emera</h3><ul><li><a data-e="e8f6dca8" href="/#why">Why Emera</a></li><li><a data-e="48a25074-2" href="/#join">Create your account</a></li><li><a data-e="15fa19c4" href="/costs/">What Emera costs</a></li><li><a data-e="f8d50da9" href="/protect/">Emera Protect</a></li><li><a data-e="9b89a464" href="/brand/">Brand</a></li><li data-fund><a data-e="a2cc814f" href="/fund/">Fund</a></li><li><a data-e="de478292" href="/sign-in">Sign in</a></li><li><a data-e="19954d8e" href="https://github.com/royherma/emera" rel="noopener">GitHub</a></li></ul></nav>
 <nav class="many" aria-label="Answers"><h3><a data-e="57bcf1d7" href="/answers/">Answers</a></h3><ul><li><a data-e="e98555e9" href="/answers/how-to-tell-if-a-photo-is-ai-generated/">Is this photo AI?</a></li><li><a data-e="54ec90f3" href="/answers/how-to-tell-if-a-video-is-real-or-fake/">Is this video real?</a></li><li><a data-e="f401e551" href="/answers/how-to-prevent-people-from-stealing-your-art-online/">Stop creative theft</a></li><li><a data-e="bb823e54" href="/answers/what-to-do-if-someone-steals-your-artwork/">Your work was copied</a></li><li><a data-e="7795cd9c" href="/answers/how-to-file-a-dmca-takedown-on-instagram/">File a takedown</a></li><li><a data-e="90c407d0" href="/answers/what-are-content-credentials/">Content credentials</a></li><li><a data-e="4b560c31" href="/answers/social-media-without-algorithm/">A feed you control</a></li><li><a data-e="eb510cdd" href="/answers/how-much-can-you-sue-for-copyright-infringement/">What you can sue for</a></li><li><a data-e="2fe1e18f" href="/answers/statutory-damages-for-copyright-infringement/">Statutory damages</a></li><li><a data-e="89c91ed2" href="/answers/someone-stole-my-video/">Someone stole my video</a></li><li><a data-e="63b5588b" href="/answers/how-to-file-a-dmca-takedown-on-tiktok/">Takedown on TikTok</a></li><li><a data-e="4fdba31e" href="/answers/how-to-file-a-dmca-takedown-on-youtube/">Takedown on YouTube</a></li><li><a data-e="b4a39642" href="/answers/dmca-takedown-notice-template/">Takedown notice template</a></li><li><a data-e="75244f8a" href="/answers/someone-made-a-fake-account-of-me/">Fake account of me</a></li><li><a data-e="0e713d35" href="/answers/someone-is-using-my-photos-on-instagram/">My photos on Instagram</a></li><li><a data-e="cfdf1452" href="/answers/song-used-without-permission/">Song used without asking</a></li><li><a data-e="3fbfb386" href="/answers/copyright-small-claims-court/">Copyright small claims</a></li><li><a data-e="ed834c2d" href="/answers/how-to-register-copyright-us/">Register a copyright</a></li><li><a data-e="7aab67e3" href="/answers/copyright-cease-and-desist-letter-template/">Cease and desist template</a></li><li><a data-e="e6016723" href="/answers/how-to-find-stolen-photos/">Find stolen photos</a></li><li><a data-e="b0122eea" href="/answers/someone-reposted-my-reel-on-instagram/">Reel reposted on Instagram</a></li><li><a data-e="c8ee56d0" href="/answers/someone-reposted-my-video-on-tiktok/">Video reposted on TikTok</a></li><li><a data-e="1e1bb2fa" href="/answers/someone-reuploaded-my-video-on-youtube-shorts/">Re-uploaded on YouTube Shorts</a></li><li><a data-e="c1a29274" href="/answers/someone-reposted-my-video-on-facebook/">Video reposted on Facebook</a></li><li><a data-e="091184f6" href="/answers/dmca-takedown-on-x-twitter/">Takedown on X</a></li><li><a data-e="5a91d05d" href="/answers/someone-pinned-my-work-on-pinterest/">Your work on Pinterest</a></li><li><a data-e="11eac791" href="/answers/fake-account-using-my-name/">Fake account using my name</a></li><li><a data-e="725989e4" href="/answers/my-art-was-stolen-by-ai/">Stolen by AI</a></li><li><a data-e="412060df" href="/answers/someone-selling-my-designs-on-etsy/">Designs sold on Etsy</a></li><li><a data-e="2f003ce0" href="/answers/someone-selling-my-designs-on-redbubble/">Designs sold on Redbubble</a></li><li><a data-e="453766ce" href="/answers/someone-selling-my-designs-on-amazon/">Designs sold on Amazon</a></li><li><a data-e="031ce0cd" href="/answers/someone-selling-my-designs-on-temu-or-shein/">Designs on Temu or Shein</a></li><li><a data-e="201a5cca" href="/answers/print-on-demand-t-shirt-site-selling-my-design/">My design on T-shirts</a></li><li><a data-e="abf08d94" href="/answers/copyright-claim-on-instagram/">Copyright claim on Instagram</a></li><li><a data-e="d2f63cbf" href="/answers/copyright-claim-on-tiktok/">Copyright claim on TikTok</a></li><li><a data-e="1fbd6119" href="/answers/content-protection-for-video-creators/">For video creators</a></li><li><a data-e="d9ca5548" href="/answers/content-protection-for-illustrators-and-artists/">For illustrators</a></li><li><a data-e="f2f3f664" href="/answers/content-protection-for-photographers/">For photographers</a></li><li><a data-e="e1b3fe96" href="/answers/content-protection-for-designers/">For designers</a></li><li><a data-e="9e964065" href="/answers/content-protection-for-musicians/">For musicians</a></li><li><a data-e="be18d3e6" href="/answers/content-protection-for-tattoo-artists/">For tattoo artists</a></li></ul></nav>
 <nav aria-label="Compare"><h3><a data-e="f71297ec" href="/compare/">Compare</a></h3><ul><li><a data-e="a01a0e21" href="/compare/instagram-alternative-for-artists/">For artists</a></li><li><a data-e="2e77ea38" href="/compare/open-source-instagram-alternative/">Open source options</a></li><li><a data-e="c5003494" href="/compare/emera-vs-cara/">Emera vs Cara</a></li><li><a data-e="f3724b8f" href="/compare/emera-vs-bluesky/">Emera vs Bluesky</a></li><li><a data-e="6cf8b5c6" href="/compare/pixsy-alternative/">Pixsy alternative</a></li><li><a data-e="a43ca5bc" href="/compare/red-points-alternative/">Red Points alternative</a></li><li><a data-e="738e1754" href="/compare/rulta-alternative/">Rulta alternative</a></li><li><a data-e="7023dd2d" href="/compare/meta-content-protection-vs-emera/">Meta Content Protection</a></li><li><a data-e="d0e7aa2b" href="/compare/dmca-com-alternative/">DMCA.com alternative</a></li><li><a data-e="16742e4c" href="/compare/loti-alternative/">Loti alternative</a></li></ul></nav>
 <nav aria-label="Free tools"><h3><a data-e="68d706ca" href="/tools/">Free tools</a></h3><ul><li><a data-e="48f755e5" href="/tools/takedown-notice/">Takedown notice</a></li><li><a data-e="db7982a6" href="/tools/case-worth/">What your case is worth</a></li><li><a data-e="e72cb166" href="/tools/who-hosts/">Who hosts this site</a></li><li><a data-e="afd57b58" href="/tools/ai-opt-out/">Stop AI training</a></li></ul></nav>
 <nav aria-label="Legal"><h3 data-e="cafcd805">Legal</h3><ul><li><a data-e="6cd59962" href="/privacy/">Privacy</a></li><li><a data-e="5511bc9b" href="/terms/">Terms</a></li><li><a data-e="0e0de0b0" href="/credits/">Image credits</a></li></ul></nav>
-</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><script>(function(){var P=[{"k":"instagram","n":"Instagram","h":["instagram.com","instagr.am"],"f":"https://help.instagram.com/contact/552695131608132","fn":"Instagram copyright report form","e":""},{"k":"tiktok","n":"TikTok","h":["tiktok.com"],"f":"https://www.tiktok.com/legal/report/Copyright","fn":"TikTok copyright report form","e":""},{"k":"youtube","n":"YouTube","h":["youtube.com","youtu.be"],"f":"https://www.youtube.com/copyright_complaint_form","fn":"YouTube copyright complaint form","e":""},{"k":"facebook","n":"Facebook","h":["facebook.com","fb.com","fb.watch"],"f":"https://www.facebook.com/help/contact/634636770043106","fn":"Facebook copyright report form","e":""},{"k":"x","n":"X","h":["x.com","twitter.com","t.co"],"f":"https://help.x.com/forms/ipi","fn":"X copyright report form","e":"copyright@x.com"},{"k":"pinterest","n":"Pinterest","h":["pinterest.com","pin.it"],"f":"https://www.pinterest.com/about/copyright/dmca-pin/","fn":"Pinterest copyright notification form","e":"copyright@pinterest.com"},{"k":"etsy","n":"Etsy","h":["etsy.com"],"f":"https://www.etsy.com/ipreporting","fn":"Etsy Reporting Portal","e":""},{"k":"redbubble","n":"Redbubble","h":["redbubble.com"],"f":"https://help.redbubble.com/hc/en-us/requests/new","fn":"Redbubble Notice and Takedown report","e":"dmca@redbubble.com"},{"k":"amazon","n":"Amazon","h":["amazon.*"],"f":"https://www.amazon.com/report/infringement","fn":"Amazon Report Infringement form","e":""},{"k":"shopify","n":"Shopify store","h":["myshopify.com"],"f":"https://www.shopify.com/legal/dmca","fn":"Shopify copyright report","e":""}],preset="youtube";function copy(t,b){var o=b.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1500)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb()});else fb();function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}
+</div><div class="base"><span data-e="8eed74a3">&copy; 2026 Emera</span><span data-e="96bc7934">Emera comes from hemera, the Greek word for day</span></div></div></footer><script>fetch("/api/stars").then(function(r){return r.json()}).then(function(d){if(!(d.stars>=10))return;var n=d.stars>=1000?(d.stars/1000).toFixed(1).replace(/\.0$/,"")+"k":String(d.stars);document.querySelectorAll("[data-stars]").forEach(function(e){e.textContent=n;e.hidden=false})}).catch(function(){})</script><div class="em-bar" data-em-bar role="region" aria-label="Quick sign-up">
+<div class="em-bar-t"><b data-e="f0853cbd">Protect what you create</b><span data-e="1c40473a">Free account, 10 seconds</span></div>
+<button data-e="43cad9d6" class="em-bar-go" type="button" data-open-signup="sticky" data-next="/protect?optin=1">Get started</button>
+<button data-e="9caf7a54" class="em-bar-x" type="button" data-em-bar-x aria-label="Dismiss">&times;</button>
+</div>
+<div class="em-mbg" data-em-modal hidden role="dialog" aria-modal="true" aria-labelledby="em-mh">
+<div class="em-m">
+<button data-e="9caf7a54-2" class="em-mx" type="button" data-em-mx aria-label="Close">&times;</button>
+<div data-e="62d42cca" class="em-ey">Emera</div>
+<h2 data-e="4b2d0795-2" id="em-mh">Found one copy? There are usually more</h2>
+<p data-e="ad5faab4-2" class="em-mp">Emera Protect finds the reposts, files the takedowns and follows each one until it is gone. Free to report.</p>
+<form class="em-mf" data-signup data-placement="modal" data-source="tool-takedown-notice/youtube" data-next="/protect?optin=1" novalidate>
+<input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button data-e="0fa6f8e1" type="submit">Get free protection</button>
+</form>
+<p class="note" data-note role="status" aria-live="polite"></p>
+<p data-e="6cae163d" class="em-fine">Free forever for 10 posts. Open source, no ads, no card needed.</p>
+</div>
+</div><script>(function(){
+var EMAIL=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+var q=new URLSearchParams(location.search);
+var pageSource=q.get("utm_source")||q.get("ref")||"site";
+var defaultNext=/^protect/.test(q.get("ref")||"")||q.get("plan")||location.pathname.indexOf("/protect")===0?"/protect":"";
+function track(placement,action){
+  try{
+    var d=JSON.stringify({path:location.pathname,placement:placement,action:action});
+    if(navigator.sendBeacon)navigator.sendBeacon("/api/event",new Blob([d],{type:"application/json"}));
+    else fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},body:d,keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+var modal=document.querySelector("[data-em-modal]");
+var mForm=modal&&modal.querySelector("[data-signup]");
+var bar=document.querySelector("[data-em-bar]");
+var dismissed=false,signedUp=false,exitShown=false,loadedAt=Date.now(),lastTrigger="modal";
+try{dismissed=sessionStorage.getItem("em_cta_dismissed")==="1";signedUp=sessionStorage.getItem("em_signed_up")==="1"}catch(e){}
+function openModal(placement,nextOverride){
+  if(!modal||!mForm)return;
+  lastTrigger=placement||"modal";
+  mForm.setAttribute("data-placement",lastTrigger==="exit"?"exit":lastTrigger==="sticky"?"sticky":"modal");
+  if(nextOverride)mForm.setAttribute("data-next",nextOverride);
+  modal.hidden=false;
+  track(lastTrigger,"modal_open");
+  setTimeout(function(){var i=mForm.querySelector("input[type=email]");if(i)i.focus()},30);
+}
+function closeModal(record){
+  if(!modal||modal.hidden)return;
+  modal.hidden=true;
+  if(record){dismissed=true;try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}track(lastTrigger,"dismiss")}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-open-signup]");
+  if(t){
+    e.preventDefault();
+    var p=t.getAttribute("data-open-signup")||"nav";
+    track(p,"click");
+    openModal(p,t.getAttribute("data-next")||"");
+    return;
+  }
+  var c=e.target.closest("[data-cta]");
+  if(c)track(c.getAttribute("data-cta")||"nav","click");
+});
+if(modal){
+  modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest("[data-em-mx]"))closeModal(true)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closeModal(true)});
+}
+if(bar){
+  var bx=bar.querySelector("[data-em-bar-x]");
+  if(bx)bx.addEventListener("click",function(){
+    dismissed=true;bar.classList.remove("on");
+    try{sessionStorage.setItem("em_cta_dismissed","1")}catch(e){}
+    track("sticky","dismiss");
+  });
+  var visibleForms=0;
+  var inlineForms=[].slice.call(document.querySelectorAll("[data-signup]")).filter(function(f){return !modal||!modal.contains(f)});
+  function syncBar(){
+    if(dismissed||signedUp||visibleForms>0||window.scrollY<220){bar.classList.remove("on");return}
+    bar.classList.add("on");
+  }
+  if("IntersectionObserver" in window&&inlineForms.length){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){en.target.__emVis=en.isIntersecting});
+      visibleForms=inlineForms.filter(function(f){return f.__emVis}).length;
+      syncBar();
+    },{threshold:.15});
+    inlineForms.forEach(function(f){io.observe(f)});
+  }
+  window.addEventListener("scroll",syncBar,{passive:true});
+  syncBar();
+}
+if(modal&&!dismissed&&!signedUp&&window.matchMedia&&window.matchMedia("(pointer: fine)").matches){
+  document.addEventListener("mouseout",function(e){
+    if(exitShown||dismissed||signedUp||!modal.hidden)return;
+    if(e.clientY>4||e.relatedTarget)return;
+    if(Date.now()-loadedAt<8000)return;
+    var active=document.activeElement;
+    if(active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA"))return;
+    exitShown=true;
+    openModal("exit","");
+  });
+}
+document.querySelectorAll("[data-signup]").forEach(function(form){
+  var note=form.parentElement.querySelector("[data-note]");
+  var btn=form.querySelector("button[type=submit],button");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=form.email.value.trim();
+    if(note){note.className="note";note.textContent=""}
+    if(!EMAIL.test(em)){
+      if(note){note.textContent="That email does not look right. Check it and try again.";note.classList.add("err")}
+      form.email.focus();
+      return;
+    }
+    var placement=form.getAttribute("data-placement")||"bottom";
+    var src=form.getAttribute("data-source")||pageSource;
+    var nextPath=form.getAttribute("data-next")||defaultNext;
+    if(btn)btn.disabled=true;
+    track(placement,"submit");
+    fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,website:form.website?form.website.value:"",source:src,placement:placement,path:location.pathname,referrer:document.referrer||null})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.ok){
+          signedUp=true;try{sessionStorage.setItem("em_signed_up","1")}catch(e){}
+          if(note){note.textContent="Opening Emera...";note.classList.add("ok")}
+          location.href="/sign-in?email="+encodeURIComponent(em)+(nextPath?"&next="+encodeURIComponent(nextPath):"");
+        }else{
+          if(note){note.textContent=(x.j&&x.j.error==="invalid_email")?"That email does not look right. Check it and try again.":"Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+          if(btn)btn.disabled=false;
+        }
+      })
+      .catch(function(){
+        if(note){note.textContent="Something went wrong on our side. Try again in a moment.";note.classList.add("err")}
+        if(btn)btn.disabled=false;
+      });
+  });
+});
+})()</script><script>(function(){var P=[{"k":"instagram","n":"Instagram","h":["instagram.com","instagr.am"],"f":"https://help.instagram.com/contact/552695131608132","fn":"Instagram copyright report form","e":""},{"k":"tiktok","n":"TikTok","h":["tiktok.com"],"f":"https://www.tiktok.com/legal/report/Copyright","fn":"TikTok copyright report form","e":""},{"k":"youtube","n":"YouTube","h":["youtube.com","youtu.be"],"f":"https://www.youtube.com/copyright_complaint_form","fn":"YouTube copyright complaint form","e":""},{"k":"facebook","n":"Facebook","h":["facebook.com","fb.com","fb.watch"],"f":"https://www.facebook.com/help/contact/634636770043106","fn":"Facebook copyright report form","e":""},{"k":"x","n":"X","h":["x.com","twitter.com","t.co"],"f":"https://help.x.com/forms/ipi","fn":"X copyright report form","e":"copyright@x.com"},{"k":"pinterest","n":"Pinterest","h":["pinterest.com","pin.it"],"f":"https://www.pinterest.com/about/copyright/dmca-pin/","fn":"Pinterest copyright notification form","e":"copyright@pinterest.com"},{"k":"etsy","n":"Etsy","h":["etsy.com"],"f":"https://www.etsy.com/ipreporting","fn":"Etsy Reporting Portal","e":""},{"k":"redbubble","n":"Redbubble","h":["redbubble.com"],"f":"https://help.redbubble.com/hc/en-us/requests/new","fn":"Redbubble Notice and Takedown report","e":"dmca@redbubble.com"},{"k":"amazon","n":"Amazon","h":["amazon.*"],"f":"https://www.amazon.com/report/infringement","fn":"Amazon Report Infringement form","e":""},{"k":"shopify","n":"Shopify store","h":["myshopify.com"],"f":"https://www.shopify.com/legal/dmca","fn":"Shopify copyright report","e":""}],preset="youtube";function copy(t,b){var o=b.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1500)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fb()});else fb();function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}}
 var root=document.querySelector("[data-td]");if(!root)return;var f=root.querySelector("form"),$=function(s){return root.querySelector(s)},note=$("[data-note]"),badge=$("[data-badge]"),head=$("[data-head]"),form=$("[data-form]"),mail=$("[data-mail]"),ta=$("[data-notice]"),track=$("[data-track]");
 function parse(u){u=(u||"").trim();if(!u)return null;try{var x=new URL(/^https?:\/\//i.test(u)?u:"https://"+u);return x.hostname.indexOf(".")>0?x:null}catch(e){return null}}
 function match(h){h=h.replace(/^www\./,"").toLowerCase();for(var i=0;i<P.length;i++){var q=P[i];for(var j=0;j<q.h.length;j++){var d=q.h[j];if(d==="amazon.*"?/(^|\.)amazon\.[a-z.]+$/.test(h):(h===d||h.slice(-d.length-1)==="."+d))return q}}return null}
@@ -241,8 +411,8 @@ f.addEventListener("input",render);f.addEventListener("submit",function(e){e.pre
 $("[data-copy]").addEventListener("click",function(){copy(ta.value,this)});
 form.addEventListener("click",function(e){if(form.getAttribute("aria-disabled")==="true")e.preventDefault()});
 track.addEventListener("click",function(){var em=f.email.value.trim(),ok=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(em);
-if(!ok){location.href="/protect/?ref=tool-takedown";return}
+if(!ok){var b=document.querySelector("[data-open-signup]");if(b){b.click();return}location.href="/protect/?ref=tool-takedown";return}
 track.disabled=true;track.textContent="Opening Emera...";
-fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,source:"tool-takedown",website:"",referrer:document.referrer||null})}).catch(function(){}).then(function(){location.href="/sign-in?email="+encodeURIComponent(em)+"&next=%2Fprotect"})});
+fetch("/api/early",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,source:"tool-takedown",placement:"tool",path:location.pathname,website:"",referrer:document.referrer||null})}).catch(function(){}).then(function(){location.href="/sign-in?email="+encodeURIComponent(em)+"&next=%2Fprotect"})});
 var q=new URLSearchParams(location.search);if(q.get("copy"))f.copy.value=q.get("copy");if(q.get("orig"))f.orig.value=q.get("orig");
 render()})()</script></body></html>

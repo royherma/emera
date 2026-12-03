@@ -313,3 +313,22 @@ test("opt-in posts a line and counts as the Protection on funnel step", async ()
   const step = adminView(await load(h.env)).funnel.find((f) => f[0] === "Protection on");
   assert.equal(step[1], 1);
 });
+
+test("landing page conversion tracking attributes visits, CTA clicks, sign-ups and accounts", async () => {
+  const h = harness();
+  await poll(h.env);
+  const now = new Date().toISOString();
+  const t = Date.now();
+  h.env.SITE_DB.raw.prepare("INSERT INTO visits (created_at, visitor, path, ua, bot, screen) VALUES (?, 'v10', '/answers/social-media-without-algorithm/', ?, 0, '{\"sw\":393}'), (?, 'v11', '/answers/social-media-without-algorithm/', ?, 0, '{\"sw\":393}')").run(now, IPHONE, now, IPHONE);
+  h.env.SITE_DB.raw.prepare("INSERT INTO cta_events (created_at, visitor, path, placement, action) VALUES (?, 'v10', '/answers/social-media-without-algorithm/', 'inline', 'click')").run(now);
+  h.env.SITE_DB.raw.prepare("INSERT INTO early_access (email, created_at, source, visitor, ua, landing_path, placement) VALUES ('nora@art.org', ?, 'answer-social-media-without-algorithm', 'v10', ?, '/answers/social-media-without-algorithm/', 'inline')").run(now, IPHONE);
+  h.env.API_DB.raw.prepare("INSERT INTO users (id, email, handle, created_at) VALUES ('u10', 'nora@art.org', 'nora', ?)").run(t);
+  const view = adminView(await load(h.env));
+  const row = view.pages.find((p) => p.path === "/answers/social-media-without-algorithm");
+  assert.deepEqual([row.visitors, row.clicks, row.started, row.accounts, row.conv], [2, 1, 1, 1, 50]);
+  const pl = view.placements.find((p) => p.placement === "inline");
+  assert.deepEqual([pl.clicks, pl.started, pl.accounts], [1, 1, 1]);
+  await poll(h.env, t + 1000);
+  assert.match(h.text(), /Started sign-up.*\/answers\/social-media-without-algorithm\/.*via `inline`/);
+  assert.match(h.text(), /New account.*@nora.*from `\/answers\/social-media-without-algorithm\/` via `inline`/);
+});

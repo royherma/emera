@@ -162,12 +162,14 @@ async function sendEarly(env, r) {
   const test = alertKind(env, r.email, !!r.tester);
   const n = await realCount(env, env.SITE_DB, "SELECT email, tester FROM early_access");
   const thread = await threadFor(env, r.visitor);
-  const first = r.visitor ? await env.SITE_DB.prepare("SELECT referrer, utm, ua FROM visits WHERE visitor = ? ORDER BY id LIMIT 1").bind(r.visitor).first().catch(() => null) : null;
+  const first = r.visitor ? await env.SITE_DB.prepare("SELECT path, referrer, utm, ua FROM visits WHERE visitor = ? ORDER BY id LIMIT 1").bind(r.visitor).first().catch(() => null) : null;
+  const page = r.landing_path || first?.path || null;
+  const where = page ? `on \`${esc(page)}\`${r.placement ? ` via \`${esc(r.placement)}\`` : ""}` : r.placement ? `via \`${esc(r.placement)}\`` : null;
   await slack(env, {
     icon: "👋",
     title: "Started sign-up",
     detail: esc(r.email),
-    facts: [place(r), device(r.ua), `from ${source(first || r)}`, r.source && r.source !== "site" ? `form \`${esc(r.source)}\`` : null, `*${n}* started so far`, stamp(toMs(r.created_at))],
+    facts: [place(r), device(r.ua), `from ${source(first || r)}`, where || (r.source && r.source !== "site" ? `form \`${esc(r.source)}\`` : null), `*${n}* started so far`, stamp(toMs(r.created_at))],
     links: [adminLink(env)],
     test,
   }, thread ? { ts: thread, broadcast: true } : null);
@@ -315,7 +317,9 @@ async function sendTakedownStuck(env, r) {
 async function sendUser(env, r) {
   const test = alertKind(env, r.email);
   const n = await realCount(env, env.API_DB, "SELECT email FROM users");
-  const early = env.SITE_DB ? await env.SITE_DB.prepare("SELECT created_at, visitor FROM early_access WHERE email = ?").bind(r.email.toLowerCase()).first().catch(() => null) : null;
+  const early = env.SITE_DB ? await env.SITE_DB.prepare("SELECT created_at, visitor, landing_path, placement FROM early_access WHERE email = ?").bind(r.email.toLowerCase()).first().catch(() => null) : null;
+  const firstVisit = early?.visitor && env.SITE_DB ? await env.SITE_DB.prepare("SELECT path FROM visits WHERE visitor = ? ORDER BY id LIMIT 1").bind(early.visitor).first().catch(() => null) : null;
+  const landed = early?.landing_path || firstVisit?.path || null;
   const inviter = r.invited_by ? await env.API_DB.prepare("SELECT handle FROM users WHERE id = ?").bind(r.invited_by).first().catch(() => null) : null;
   const thread = await threadFor(env, early?.visitor);
   await slack(env, {
@@ -325,6 +329,7 @@ async function sendUser(env, r) {
     facts: [
       r.display_name && esc(r.display_name),
       esc(r.email),
+      landed && `from \`${esc(landed)}\`${early?.placement ? ` via \`${esc(early.placement)}\`` : ""}`,
       inviter?.handle ? `invited by @${esc(inviter.handle)}` : r.invited_by ? "invited" : null,
       `*${n}* accounts`,
       stamp(r.created_at),
@@ -449,7 +454,8 @@ export async function dailySummary(env, now = Date.now()) {
     title: `Yesterday on Emera`,
     detail: s.day,
     rows: [
-      `👀 *${s.visitors}* visitors  ·  👋 *${s.early}* started sign-up  ·  🎉 *${s.accounts}* accounts  ·  🖼️ *${s.posts}* posts${s.reports ? `  ·  🚨 *${s.reports}* copy reports` : ""}`,
+      `👀 *${s.visitors}* visitors${s.ctaClicks ? `  ·  🎯 *${s.ctaClicks}* CTA clicks` : ""}  ·  👋 *${s.early}* started sign-up  ·  🎉 *${s.accounts}* accounts  ·  🖼️ *${s.posts}* posts${s.reports ? `  ·  🚨 *${s.reports}* copy reports` : ""}`,
+      s.topPage && `Top landing page: \`${esc(s.topPage[0])}\` (${s.topPage[1]} visitor${s.topPage[1] === 1 ? "" : "s"})`,
       `All time: *${s.totals.accounts}* accounts, *${s.totals.posts}* posts`,
     ],
     facts: ["test accounts left out", stamp(now)],
