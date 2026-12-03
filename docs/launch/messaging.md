@@ -6,11 +6,11 @@ The playbook for every line a stranger reads: GitHub, site, store text, bios, po
 
 **Emera protects what you create** (Roy, 2026-11-23: protection is the main hook and the front door, not one slide).
 
-Creators get copied, reposted and resold every day, and AI made it free. Emera is a fair place to make things and grow: we find the copies and take them down for you, the people here are real, and nobody can buy their way to the top.
+**Free representation for creators, creatives and professionals** (Roy, 2026-12-03): studios and big names have agents and lawyers to protect their work and go after infringers. With AI and software, Emera gives every independent creator free representation: we sign your originals, watch the open web for copies, file takedowns as your authorized agent, and go after people who made money with your work (with partner US copyright lawyers when a case goes to court).
 
-The offer (Roy, 2026-11-26): **free protection**. Sign in, turn it on, no card. Terms are in `docs/protection-plan.md` Tiers. Lead CTAs with "Get free protection".
+The offer (Roy, 2026-11-26, updated 2026-12-03): **free representation and protection**. Sign in, turn it on, no card. Terms are in `docs/protection-plan.md` Tiers. Lead CTAs with "Get free representation" or "Get free protection".
 
-Category: the open source social network (`brand.line`). That is the label on the box. The reason to open it is "we protect what you make", and "real people" is the proof that this is a fair place.
+Category: the open source social network (`brand.line`). That is the label on the box. The reason to open it is free representation and protection for what you create, and "real people" is the proof that this is a fair place.
 
 ## The ladder
 
@@ -18,8 +18,8 @@ Every surface climbs it in this order and stops when space runs out.
 
 | Step | Job | Say it like this |
 | --- | --- | --- |
-| 1. Hook | The win the reader wants, in their words | "We protect what you create" |
-| 2. Proof | How it is true, in one concrete line | "We find the copies and take them down for you" |
+| 1. Hook | The win the reader wants, in their words | "Free representation for what you create" / "We protect what you create" |
+| 2. Proof | How it is true, in one concrete line | "AI and software watch the open web, file takedowns as your agent, and go after infringers" |
 | 3. Contrast | The fair place, short and punchy | "Real people only. Reach can't be bought" |
 | 4. Trust | Why to believe us | "Signed from the first upload", "open source", "run as a nonprofit" |
 

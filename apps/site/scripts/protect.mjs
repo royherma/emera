@@ -6,16 +6,23 @@ import { funnelCss, funnelHtml, funnelScript } from "./funnel.mjs";
 import { pages } from "./pages.mjs";
 import { sprite } from "./screens.mjs";
 
-const FAQS = [{"q": "Someone reposted my reel or TikTok. Can you get it removed?", "a": "Yes. Send us the link to the copy and your original. We file the copyright notice with the app that hosts it and check it every day until it is gone, then you get a Removed receipt."}, {"q": "Do I need to register my work first?", "a": "No. You own the copyright the moment you make something, and that is enough for a takedown. In the US, registering with the Copyright Office matters if you want to sue for damages, and we help you do it."}, {"q": "What about a fake account using my name or face?", "a": "We report it to the app under its impersonation rules with your proof. Pro also watches for new accounts using your name or face."}, {"q": "Can I get paid when someone made money with my work?", "a": "Often, yes. We send the claim for what they owe you, and partner copyright lawyers in the US go to court when needed. No win, no fee, you keep up to 80%."}, {"q": "Where do you look for copies?", "a": "Anywhere Google can see, including shops selling prints and shirts, plus every copy you or your followers report from inside the apps."}, {"q": "Is it free?", "a": "Yes. Sign in and turn on free protection: we check your 10 newest posts every month and file the takedowns. If we recover money, it is split 50/50. Creator ($10 a month) checks up to 100 posts every week and you keep 80%."}];
+const FAQS = [
+  { q: "What does free representation mean?", a: "You authorize Emera as your takedown agent. Our software checks your 10 newest posts every month on the open web and files notices for copies you or fans report. When a business profited, we send a claim and partner US copyright lawyers handle court if needed. No win, no fee." },
+  { q: "Someone reposted my reel or TikTok. Can you remove it?", a: "Yes. Send the copy link and your original. We file the notice with the host, recheck daily and send a Removed receipt." },
+  { q: "Do I need copyright registration first?", a: "No. Copyright starts the moment you make the work, which is enough for takedowns. US registration raises court awards, and we help you file it." },
+  { q: "What about a fake account using my name or face?", a: "We file an impersonation report with your proof. Pro also watches for new accounts using your name or face." },
+  { q: "Can I get paid when someone made money with my work?", a: "Often, yes. We send the claim and partner US copyright lawyers sue if needed. No win, no fee. You keep 80% on paid plans, 50% on Free." },
+  { q: "Where do you scan for copies?", a: "Anywhere Google sees on the open web (print shops, merch stores, blogs, Reddit), plus every copy you or your followers report from inside social apps." },
+];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const brand = JSON.parse(readFileSync(join(root, "../../packages/brand/brand.json"), "utf8"));
 const SITE = `https://${brand.domain}`;
 const PATH = "/protect/";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const TITLE = "Emera Protect: someone stole your work? We take it down";
-const OG_TITLE = "Someone stole your work. We take it down";
-const DESCRIPTION = "Reposted reels, songs used without permission, copied photos and art, your design on a shirt, a fake account using your face. Emera Protect files the takedown, follows it until it is gone and, when they made money, goes after it. For every kind of creator. Free to report, $10 a month for weekly scans.";
+const TITLE = "Emera Protect: free representation for creators";
+const OG_TITLE = "Free representation for what you create";
+const DESCRIPTION = "AI-powered representation for creators, creatives and professionals. We spot copies on the open web, file takedowns as your agent and go after infringers.";
 
 const litSvg = readFileSync(join(root, "../../brand/logo/final/mark-lit-symbol.svg"), "utf8");
 const litBox = litSvg.match(/viewBox="([^"]+)"/)[1];
@@ -181,53 +188,53 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 <div class="hero">
 <div>
 <div class="eyebrow">${esc(brand.name)} Protect</div>
-<h1>Someone stole your work. We take it down</h1>
-<p class="lead">Your reel reposted on another account. Your song used without permission. Your art sold as a print. Your design on someone else's shirt. A fake account using your face. We find it, file the takedown and follow it until it is gone. For video creators, musicians, photographers, artists, designers and makers.</p>
-<div class="cta"><a class="pill" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a><a class="ghost" href="#plans">Plans from $10</a></div>
+<h1>Free representation for what you create</h1>
+<p class="lead">Studios have agents and lawyers. Now creators, creatives and independent pros do too. Using AI, we watch the open web for copies, file takedowns as your agent and go after anyone who profited from your work.</p>
+<div class="cta"><a class="pill" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free representation</a><a class="ghost" href="#plans">Plans from $10</a></div>
 </div>
 ${HM}
 </div>
 
 <section aria-labelledby="h-prob">
 <h2 class="t" id="h-prob">Copied in seconds. Fighting it takes weeks</h2>
-<p class="sub">A different form on every app, an ID check, legal wording, and nobody tells you if it worked.</p>
+<p class="sub">Different forms on every app, ID checks, legal wording and silence.</p>
 <div class="pstats">
-<div><b>75%</b><p>of creative professionals have had work stolen, copied or not credited online (<a href="https://blog.adobe.com/en/publish/2020/12/08/adobe-research-disinformation" rel="noopener">Adobe</a>)</p></div>
-<div><b>10M</b><p>fake profiles posing as big creators, removed by one app in six months (<a href="https://www.nbcchicago.com/news/business/money-report/meta-removes-10-million-facebook-profiles-in-effort-to-combat-spam/3788949/" rel="noopener">report</a>)</p></div>
-<div><b>$4,000</b><p>a month one designer pays to take down fake listings of her work (<a href="https://www.fox19.com/2025/09/08/fashion-graphic-designers-say-their-work-is-being-stolen-marketed-with-ai/" rel="noopener">FOX19</a>)</p></div>
+<div><b>75%</b><p>of creative pros have had work stolen or uncredited online (<a href="https://blog.adobe.com/en/publish/2020/12/08/adobe-research-disinformation" rel="noopener">Adobe</a>)</p></div>
+<div><b>10M</b><p>fake creator profiles removed by one app in six months (<a href="https://www.nbcchicago.com/news/business/money-report/meta-removes-10-million-facebook-profiles-in-effort-to-combat-spam/3788949/" rel="noopener">report</a>)</p></div>
+<div><b>$4,000</b><p>a month one designer pays to take down fake listings (<a href="https://www.fox19.com/2025/09/08/fashion-graphic-designers-say-their-work-is-being-stolen-marketed-with-ai/" rel="noopener">FOX19</a>)</p></div>
 </div>
 </section>
 
 <section aria-labelledby="h-how">
-<h2 class="t" id="h-how">You tap once. We chase it until it is gone</h2>
+<h2 class="t" id="h-how">One tap. We handle the fight</h2>
 <div class="steps">
-<div class="step"><h3>Add your reels, TikToks and photos</h3><p>Upload them, or bring in what you already posted. Each one is signed with your name and the date.</p></div>
-<div class="step"><h3>We find re-uploads and reposts</h3><p>We check where Google can see them, plus anything you report. Every match lands in your list, next to the original.</p></div>
-<div class="step"><h3>One tap takedown</h3><p>We send the notice to the platform and track it until you get a Removed receipt.</p></div>
+<div class="step"><h3>Sign your originals</h3><p>Upload or link your work. Every piece is signed with your name and date.</p></div>
+<div class="step"><h3>We spot copies</h3><p>Open-web scans plus anything you or fans report land beside your original.</p></div>
+<div class="step"><h3>Filed to a receipt</h3><p>We file as your agent, recheck daily and send a Removed receipt.</p></div>
 </div>
 </section>
 
 <section id="plans" aria-labelledby="h-plans">
-<h2 class="t" id="h-plans">Pick how much you want covered</h2>
-<p class="sub">Start free. Move up as you post more.</p>
+<h2 class="t" id="h-plans">Pick your coverage</h2>
+<p class="sub">Free representation to start. Upgrade as you publish more.</p>
 <div class="tiers">
-<div class="tier"><h3>Free</h3><div class="for">Sign in and turn it on</div><div class="price">$0</div><ul><li>Your 10 newest posts checked every month</li><li>One tap takedowns for every copy</li><li>Copies your followers spot come straight to you</li><li>Money recovery: no win, no fee, 50/50 split</li></ul><a class="ghost" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free protection</a></div>
-<div class="tier"><h3>Creator</h3><div class="for">Your work, watched every week</div><div class="price">$10<small> / month</small></div><ul><li>Up to 100 posts watched</li><li>Videos, music, photos, art and designs</li><li>Reposts and copies found across TikTok, Instagram, YouTube and the web</li><li>Unlimited takedowns</li><li>Weekly scans</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="creator" data-cta="protect" href="${plan("creator", "creator")}">Get Creator</a></div>
-<div class="tier pro"><span class="badge">Most coverage</span><h3>Pro</h3><div class="for">For creators who post a lot</div><div class="price">$100<small> / month</small></div><ul><li>Unlimited posts watched</li><li>Every new post checked daily</li><li>Videos checked across the whole clip</li><li>Fake accounts using your name or face</li><li>Automatic filing</li><li>Priority help and a monthly report</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="pro" data-cta="protect" href="${plan("pro", "pro")}">Get Pro</a></div>
-<div class="tier"><h3>Enterprise</h3><div class="for">Agencies, labels and brands with many creators</div><div class="price">Custom</div><ul><li>Everyone you represent in one place</li><li>Plans built around your list</li><li>Money recovery: you keep 80%</li></ul><a class="ghost" href="#talk">Talk to us</a></div>
+<div class="tier"><h3>Free</h3><div class="for">Sign in and turn it on</div><div class="price">$0</div><ul><li>10 newest posts scanned monthly</li><li>One-tap takedowns</li><li>Fan-spotted copies</li><li>Money recovery: 50/50 split, no win no fee</li></ul><a class="ghost" href="${FREE}" data-open-signup="protect" data-next="/protect?optin=1">Get free representation</a></div>
+<div class="tier"><h3>Creator</h3><div class="for">Weekly scans</div><div class="price">$10<small> / month</small></div><ul><li>Up to 100 posts watched</li><li>Video, music, photos, art and designs</li><li>Open-web scans plus reported copies</li><li>Unlimited takedowns</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="creator" data-cta="protect" href="${plan("creator", "creator")}">Get Creator</a></div>
+<div class="tier pro"><span class="badge">Most coverage</span><h3>Pro</h3><div class="for">Daily scans and auto-filing</div><div class="price">$100<small> / month</small></div><ul><li>Unlimited posts watched</li><li>New posts checked daily</li><li>Full-clip video checks</li><li>Fake account watch (name and face)</li><li>Automatic filing and priority desk</li><li>Money recovery: you keep 80%</li></ul><a class="pill" data-buy="pro" data-cta="protect" href="${plan("pro", "pro")}">Get Pro</a></div>
+<div class="tier"><h3>Enterprise</h3><div class="for">Agencies, labels and brands</div><div class="price">Custom</div><ul><li>Full roster in one desk</li><li>Custom scan volume</li><li>Money recovery: you keep 80%</li></ul><a class="ghost" href="#talk">Talk to us</a></div>
 </div>
 </section>
 
 <section id="paid" class="pay" aria-labelledby="h-pay">
-<div><div class="eyebrow">Money recovery</div><h2 id="h-pay">They made money with your work. <em>Get paid</em></h2>
-<p>We send the claim for the money they owe you. If they do not pay, partner copyright lawyers in the US take it to court.</p>
-<div class="split">80%<small>No win, no fee. You keep 80% of what we recover on any paid plan, and half on Free.</small></div>
-<p class="fine2">US cases first. Registering your work with the US Copyright Office can raise what a court awards; we help you do it.</p></div>
+<div><div class="eyebrow">Money recovery</div><h2 id="h-pay">They profited from your work. <em>Get paid</em></h2>
+<p>We send the claim. If they don't pay, partner US copyright lawyers take it to court.</p>
+<div class="split">80%<small>No win, no fee. Keep 80% on paid plans, 50% on Free.</small></div>
+<p class="fine2">US cases first. US copyright registration raises court awards; we help you file.</p></div>
 <div><form class="form" data-case novalidate>
 <label class="wide">Your email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <label class="wide">Link to the copy<input name="copy_url" inputmode="url" maxlength="500" placeholder="https://" required></label>
 <label class="wide">Link to your original<input name="original_url" inputmode="url" maxlength="500" placeholder="https://" required></label>
-<label class="wide">What they made, or what it is (optional)<input name="note" maxlength="1000" placeholder="A brand ad with 2M views"></label>
+<label class="wide">What they made (optional)<input name="note" maxlength="1000" placeholder="A brand ad with 2M views"></label>
 <label class="chk wide"><input type="checkbox" name="owns" required>I made this or own the rights</label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="pill" type="submit">Check my case</button>
@@ -235,7 +242,7 @@ ${HM}
 </section>
 
 <section id="talk" class="ent" aria-labelledby="h-ent">
-<div><div class="eyebrow">Enterprise</div><h2 id="h-ent">Protect every creator you represent</h2><p class="sub">Tell us who you work with. We reply within one working day with a plan and a price.</p></div>
+<div><div class="eyebrow">Enterprise</div><h2 id="h-ent">Protect your whole roster</h2><p class="sub">Tell us who you represent. We reply in one working day.</p></div>
 <div><form class="form" data-ent novalidate>
 <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
 <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
@@ -251,9 +258,9 @@ ${HM}
 ${FAQS.map((f) => `<details class="step" style="margin:10px 0"><summary><h3 style="display:inline">${esc(f.q)}</h3></summary><p>${esc(f.a)}</p></details>`).join("")}
 </section>
 
-<p class="fine">Plans bill monthly and you can stop any time. Every takedown follows the rules of the place the copy lives, and you can see each step we took. Emera is open source and run as a nonprofit: the code that finds copies and writes the notices is <a href="https://github.com/royherma/emera?ref=protect#protect">public</a>, so you can run it yourself or let us run it and file for you.</p>
+<p class="fine">Cancel any time. Emera acts as your authorized takedown agent (not a law firm); US litigation is handled by partner copyright lawyers. Code is <a href="https://github.com/royherma/emera?ref=protect#protect">open source</a> and run by a nonprofit.</p>
 </main>
-</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: "protect", next: "/protect?optin=1", modalTitle: "Turn on free Emera Protect", modalSub: "Enter your email once. We send a sign-in link and open Protect right away." })}${funnelScript}${script}${caseScript}${buy}</body></html>`;
+</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: "protect", next: "/protect?optin=1", barTitle: "Get free representation", barSub: "No card. Cancel any time", barBtn: "Get represented", modalTitle: "Turn on free representation", modalSub: "Enter your email once. We send a sign-in link and open Protect." })}${funnelScript}${script}${caseScript}${buy}</body></html>`;
 }
 
 export function writeProtect(today, { github }) {

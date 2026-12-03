@@ -3,7 +3,7 @@ import { Linking, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
-import { Banner, Button, IconButton } from "@/components/ui";
+import { Banner, Button, Field, IconButton } from "@/components/ui";
 import { api } from "@/lib/api";
 import { radius, space, type } from "@/lib/theme";
 import { shareLink } from "@/lib/share";
@@ -163,19 +163,93 @@ function SpottedCard({ item, onChange }: { item: SpottedCopy; onChange: () => vo
   );
 }
 
-const FREE_LINES = ["We check your 10 newest posts every month", "One tap takedowns for every copy", "If we get you paid, it is split 50/50"];
+const FREE_LINES = ["We check your 10 newest posts every month", "One-tap takedowns filed as your agent", "No win, no fee recovery (50/50 on Free, 80% yours paid)"];
 
-function FreeCard({ onTurnOn, busy, focused }: { onTurnOn: () => void; busy: boolean; focused: boolean }) {
+function FreeCard({
+  onTurnOn,
+  busy,
+  focused,
+}: {
+  onTurnOn: (input: { instagramUrl?: string; note?: string }) => void;
+  busy: boolean;
+  focused: boolean;
+}) {
   const { c } = useTheme();
+  const [instagramUrl, setInstagramUrl] = useState("");
+  const [note, setNote] = useState("");
   return (
     <View style={{ gap: space[3], backgroundColor: c.surface, borderRadius: radius.card, borderWidth: focused ? 2 : 1, borderColor: focused ? c.sun : c.hair, padding: space[4] }}>
-      <Text style={[type.h1, { color: c.ink }]}>Free protection</Text>
+      <Text style={[type.h1, { color: c.ink }]}>Free representation</Text>
       <View style={{ gap: space[1] }}>
         {FREE_LINES.map((line) => <Text key={line} style={[type.body, { color: c.ink }]}>{line}</Text>)}
       </View>
-      <Button label="Turn on free protection" icon="shield" busy={busy} onPress={onTurnOn} style={{ alignSelf: "flex-start" }} />
-      <Text style={[type.meta, { color: c.ink3 }]}>By turning it on you let Emera send copyright notices for your posts on your behalf. You can turn it off any time.</Text>
+      <Field
+        label="Instagram"
+        value={instagramUrl}
+        onChangeText={setInstagramUrl}
+        placeholder="instagram.com/yourhandle or @handle"
+        autoCapitalize="none"
+        autoCorrect={false}
+        keyboardType="url"
+        maxLength={200}
+      />
+      <Field
+        label="Anything we should help with? (optional)"
+        value={note}
+        onChangeText={setNote}
+        placeholder="Reposted reel, stolen art, fake account, or just watching"
+        multiline
+        numberOfLines={2}
+        maxLength={500}
+      />
+      <Button
+        label="Turn on free representation"
+        icon="shield"
+        busy={busy}
+        onPress={() => onTurnOn({ instagramUrl: instagramUrl.trim() || undefined, note: note.trim() || undefined })}
+        style={{ alignSelf: "flex-start" }}
+      />
+      <Text style={[type.meta, { color: c.ink3 }]}>By turning it on you authorize Emera to send copyright notices for your posts on your behalf. Turn off any time.</Text>
       <Text style={[type.bodySm, { color: c.ink2 }]} onPress={() => void Linking.openURL(PROTECT_URL)}>See paid plans</Text>
+    </View>
+  );
+}
+
+function InstagramCard({ onSave, busy }: { onSave: (input: { instagramUrl?: string; note?: string }) => void; busy: boolean }) {
+  const { c } = useTheme();
+  const [instagramUrl, setInstagramUrl] = useState("");
+  const [note, setNote] = useState("");
+  return (
+    <View style={{ gap: space[2], backgroundColor: c.surface, borderRadius: radius.card, borderWidth: 1, borderColor: c.hair, padding: space[4] }}>
+      <Text style={[type.title, { color: c.ink }]}>Add your Instagram</Text>
+      <Text style={[type.bodySm, { color: c.ink2 }]}>Paste your Instagram so we can start watching and helping you.</Text>
+      <Field
+        label="Instagram"
+        value={instagramUrl}
+        onChangeText={setInstagramUrl}
+        placeholder="instagram.com/yourhandle or @handle"
+        autoCapitalize="none"
+        autoCorrect={false}
+        keyboardType="url"
+        maxLength={200}
+      />
+      <Field
+        label="Anything we should help with? (optional)"
+        value={note}
+        onChangeText={setNote}
+        placeholder="Reposted reel, stolen art, or fake account"
+        multiline
+        numberOfLines={2}
+        maxLength={500}
+      />
+      <Button
+        label="Save"
+        size="sm"
+        busy={busy}
+        disabled={!instagramUrl.trim() && !note.trim()}
+        onPress={() => onSave({ instagramUrl: instagramUrl.trim() || undefined, note: note.trim() || undefined })}
+        style={{ alignSelf: "flex-start" }}
+      />
     </View>
   );
 }
@@ -224,11 +298,12 @@ export default function Protect() {
     }
   };
 
-  const turn = async (on: boolean) => {
+  const turn = async (on: boolean, input?: { instagramUrl?: string; note?: string }) => {
     setSwitching(true);
     try {
-      setPlan(on ? await api.protectOptIn() : await api.protectOptOut());
+      setPlan(on ? await api.protectOptIn(input) : await api.protectOptOut());
       await load();
+      if (on && (input?.instagramUrl || input?.note)) toast("Saved. We're on it.");
     } catch (e) {
       toast(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
     } finally {
@@ -251,9 +326,13 @@ export default function Protect() {
           {spotted.map((x) => <SpottedCard key={x.id} item={x} onChange={load} />)}
         </View>
       )}
-      {plan && offer && <FreeCard onTurnOn={() => turn(true)} busy={switching} focused={optin === "1"} />}
+      {plan && offer && <FreeCard onTurnOn={(input) => turn(true, input)} busy={switching} focused={optin === "1"} />}
       {plan && !offer && (
         <View style={{ gap: space[3] }}>
+          {!plan.instagramUrl && <InstagramCard onSave={(input) => turn(true, input)} busy={switching} />}
+          {plan.instagramUrl && (
+            <Text style={[type.bodySm, { color: c.ink2 }]}>{`Instagram: ${plan.instagramUrl.replace(/^https?:\/\//, "")}`}</Text>
+          )}
           {plan.plan !== "free" && (
             <Text style={[type.body, { color: c.ink2 }]}>
               {`${PLAN_NAME[plan.plan]} plan${plan.planUntil ? `, renews ${new Date(plan.planUntil).toLocaleDateString()}` : ""}`}

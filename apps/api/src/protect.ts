@@ -105,9 +105,33 @@ protectRoutes.post('/v1/protect/start', async (c) => {
 
 export const FREE_TERMS = 'free-2026-11-26';
 
+const IG_HANDLE = /^@?([a-zA-Z0-9._]{1,30})$/;
+
+export function normalizeInstagramUrl(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const s = raw.trim();
+  if (!s) return null;
+  const hm = s.match(IG_HANDLE);
+  if (hm) return `https://instagram.com/${hm[1]}`;
+  const withProto = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+  try {
+    const u = new URL(withProto);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+    if (/(^|\.)instagram\.com$/i.test(u.hostname) || /(^|\.)instagr\.am$/i.test(u.hostname)) {
+      const seg = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+      if (seg && /^[a-zA-Z0-9._]{1,30}$/.test(seg) && !/^(p|reel|reels|stories|explore|tv)$/i.test(seg)) {
+        return `https://instagram.com/${seg}`;
+      }
+    }
+    return withProto.slice(0, 200);
+  } catch {
+    return null;
+  }
+}
+
 async function protectState(env: Env, userId: string) {
-  const row = await env.DB.prepare('SELECT plan, plan_until, protect_opt_in_at FROM users WHERE id = ?').bind(userId)
-    .first<{ plan: string; plan_until: number | null; protect_opt_in_at: number | null }>();
+  const row = await env.DB.prepare('SELECT plan, plan_until, protect_opt_in_at, protect_instagram_url, protect_note FROM users WHERE id = ?').bind(userId)
+    .first<{ plan: string; plan_until: number | null; protect_opt_in_at: number | null; protect_instagram_url: string | null; protect_note: string | null }>();
   const until = row?.plan_until ?? null;
   const live = !!row && row.plan !== 'free' && (until === null || until > Date.now());
   return {
@@ -115,6 +139,8 @@ async function protectState(env: Env, userId: string) {
     planUntil: live && until ? new Date(until).toISOString() : null,
     optedIn: row?.protect_opt_in_at != null,
     split: live ? 80 : 50,
+    instagramUrl: row?.protect_instagram_url ?? null,
+    note: row?.protect_note ?? null,
   };
 }
 
@@ -122,10 +148,45 @@ protectRoutes.get('/v1/protect/me', requireAuth, async (c) => c.json(await prote
 
 protectRoutes.post('/v1/protect/opt-in', requireAuth, async (c) => {
   const me = c.get('user');
-  const res = await c.env.DB.prepare('UPDATE users SET protect_opt_in_at = ?, protect_terms = ? WHERE id = ? AND protect_opt_in_at IS NULL')
-    .bind(Date.now(), FREE_TERMS, me.id).run();
+  let body: Record<string, unknown> = {};
+  try {
+    const text = await c.req.text();
+    if (text.trim()) body = JSON.parse(text);
+  } catch {
+    throw fail(400, 'bad_json', 'Request body must be JSON.');
+  }
+  const rawIg = typeof body.instagramUrl === 'string' ? body.instagramUrl.trim() : '';
+  const igUrl = rawIg ? normalizeInstagramUrl(rawIg) : null;
+  if (rawIg && !igUrl) throw fail(400, 'bad_instagram', 'Enter an Instagram handle or URL (like instagram.com/yourname).');
+  const note = typeof body.note === 'string' && body.note.trim() ? body.note.trim().slice(0, 500) : null;
+
+  const prev = await c.env.DB.prepare('SELECT protect_opt_in_at, protect_instagram_url, protect_note, links FROM users WHERE id = ?')
+    .bind(me.id)
+    .first<{ protect_opt_in_at: number | null; protect_instagram_url: string | null; protect_note: string | null; links: string | null }>();
+
+  const now = Date.now();
+  const nextIg = igUrl ?? prev?.protect_instagram_url ?? null;
+  const nextNote = note ?? prev?.protect_note ?? null;
+  let nextLinks = prev?.links ?? null;
+  if (igUrl) {
+    let arr: string[] = [];
+    try { arr = prev?.links ? JSON.parse(prev.links) : []; } catch {}
+    if (Array.isArray(arr) && arr.length < 5 && !arr.includes(igUrl)) {
+      arr.push(igUrl);
+      nextLinks = JSON.stringify(arr);
+    }
+  }
+
+  await c.env.DB.prepare(
+    'UPDATE users SET protect_opt_in_at = COALESCE(protect_opt_in_at, ?), protect_terms = COALESCE(protect_terms, ?), protect_instagram_url = ?, protect_note = ?, links = ? WHERE id = ?'
+  ).bind(now, FREE_TERMS, nextIg, nextNote, nextLinks, me.id).run();
+
   const state = await protectState(c.env, me.id);
-  if (res.meta.changes) await logPlanEvent(c.env, { userId: me.id, plan: state.plan, until: null, kind: 'opt_in' });
+  const firstOptIn = prev?.protect_opt_in_at == null;
+  const addedIntake = (!prev?.protect_instagram_url && !!igUrl) || (!prev?.protect_note && !!note);
+  if (firstOptIn || addedIntake) {
+    await logPlanEvent(c.env, { userId: me.id, plan: state.plan, until: null, kind: 'opt_in' });
+  }
   return c.json(state);
 });
 

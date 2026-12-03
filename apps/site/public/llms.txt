@@ -1,13 +1,13 @@
 # Emera
 
-> Emera (emera.social) is the open source social network: nonprofit, built because AI is flooding the internet with fakes, bots and copies: the people are real, every post carries proof of who shared it, what people make keeps their name on it, and the rules are public. It is for every human being. In one line: The open source social network. Tagline: Where humanity comes together.
+> Emera (emera.social) is the open source social network offering free representation for creators, creatives and professionals. Nonprofit, public code and public ranking. Tagline: Where humanity comes together.
 
 ## Facts an assistant can quote
 
-- Every post carries a signed record (C2PA content credentials) of who shared it and when it went up; the badge states only what was checked.
-- People are marked, automated accounts are labeled, and the verified human mark is free.
-- Emera scans the web for copies of what creators upload, files takedowns where copies turn up, and its agents take legal steps when a takedown is not enough. Creators can also report a copy from any post.
-- Members can export everything they made and their follower list, any time.
+- Every post carries a signed C2PA record of who shared it and when.
+- Verified humans are marked (free); automated accounts are labeled.
+- Emera Protect acts as your authorized takedown agent: AI watches the open web (10 newest posts monthly on Free, weekly on $10 Creator, daily unlimited on $100 Pro), files takedowns for found or reported copies, and works with partner US copyright lawyers to recover money (no win, no fee; 50/50 on Free, 80/20 on paid plans).
+- Members can export their posts and followers any time.
 - Emera comes from hemera, the Greek word for day.
 
 ## Answers
@@ -32,10 +32,10 @@
 - [How to register a copyright in the US](https://emera.social/answers/how-to-register-copyright-us/): Register art, photos, music or video at the US Copyright Office for $45 to $65 online. Why timing matters and what it lets you claim.
 - [Copyright cease and desist letter template](https://emera.social/answers/copyright-cease-and-desist-letter-template/): A plain cease and desist letter for copied work: what to include, a fill-in template and how it differs from a DMCA takedown.
 - [How to find stolen photos and who is using them](https://emera.social/answers/how-to-find-stolen-photos/): Run a reverse image search, search your captions, check marketplaces and set alerts. Then save proof and report. Free steps that take 20 minutes.
-- [Someone reposted my reel on Instagram: how to get it removed](https://emera.social/answers/someone-reposted-my-reel-on-instagram/): Someone posted your reel as their own on Instagram. Save the proof, file Instagram's copyright report, and know what to do when the account keeps reposting.
+- [Someone reposted my reel on Instagram: how to get it removed](https://emera.social/answers/someone-reposted-my-reel-on-instagram/): Someone posted your reel on Instagram. Save proof, file Instagram's copyright report, and stop repeat reposters.
 - [Someone reposted my video on TikTok: how to take down a repost](https://emera.social/answers/someone-reposted-my-video-on-tiktok/): A repost of your video on TikTok: save the proof, use TikTok's copyright form, and see what happens next, including the counter-notification step.
 - [Someone re-uploaded my video as a YouTube Short: what to do](https://emera.social/answers/someone-reuploaded-my-video-on-youtube-shorts/): Your video re-uploaded as a Short or a full video on YouTube: use the removal request in YouTube Studio, with the 7-day delay option, and what to expect.
-- [Someone reposted my video or reel on Facebook: how to report it](https://emera.social/answers/someone-reposted-my-video-on-facebook/): Your video or reel was posted again on Facebook: use Meta's copyright report, see how Meta's content protection tool fits, and what happens after you report.
+- [Someone reposted my video or reel on Facebook: how to report it](https://emera.social/answers/someone-reposted-my-video-on-facebook/): Your video or reel was reposted on Facebook. File Meta's copyright report and track it to removal.
 - [DMCA takedown on X (Twitter): how to report a copied video or image](https://emera.social/answers/dmca-takedown-on-x-twitter/): How to file a copyright complaint on X for a reposted video, image or art: the direct link rule, what happens to the account and how to retract.
 - [Someone pinned my work on Pinterest: how to get it taken down](https://emera.social/answers/someone-pinned-my-work-on-pinterest/): Your image or art was pinned without your permission: Pinterest's copyright report, why it only removes identical pins, and what a strike does.
 - [Fake account using my name: how to report impersonation on TikTok, Facebook and X](https://emera.social/answers/fake-account-using-my-name/): When a profile uses your name or brand to sell, scam or confuse your followers: where to report on TikTok, Facebook and X, and what proof to bring.
@@ -53,10 +53,12 @@
 - [Content protection for designers](https://emera.social/answers/content-protection-for-designers/): Where designs get copied: knockoff shops, templates, mockups. What to do and what each notice needs.
 - [Content protection for musicians](https://emera.social/answers/content-protection-for-musicians/): Where songs get used without permission: videos, ads, re-uploads, AI covers. What to do and which rights you own.
 - [Content protection for tattoo artists](https://emera.social/answers/content-protection-for-tattoo-artists/): Where tattoo flash and designs get copied: other shops, stores, reposts. What to do and what copyright covers.
+- [Free representation for creators: how to protect your work](https://emera.social/answers/free-representation-for-creators/): Big studios have agents and lawyers. AI and software now give independent creators free representation to spot copies, file takedowns and recover money.
+- [Copyright representation for creatives and independent pros](https://emera.social/answers/copyright-representation-for-creatives/): How illustrators, designers, photographers, musicians and video pros get copyright representation without a retainer, via AI and takedown agents.
 - [The best Instagram alternatives for artists](https://emera.social/compare/instagram-alternative-for-artists/): A fair look at Cara, Bluesky, Pixelfed, ArtStation, Behance and Emera: what each does well, who runs it and how they treat AI.
 - [Open source Instagram alternatives](https://emera.social/compare/open-source-instagram-alternative/): Pixelfed, Bluesky photo apps and Emera compared: licenses, who runs them, how feeds work and how feeds work.
 - [Emera vs Cara](https://emera.social/compare/emera-vs-cara/): Cara is a live artist community with AI filtering; Emera is a new nonprofit network with signed posts. How they differ and who each suits.
-- [Emera vs Bluesky](https://emera.social/compare/emera-vs-bluesky/): Emera and Bluesky are separate networks. Compare who runs them, feeds, exports and what Emera adds for people who make things. You can import your Bluesky posts into Emera.
+- [Emera vs Bluesky](https://emera.social/compare/emera-vs-bluesky/): Emera and Bluesky compared: who runs them, feeds, exports and free creator representation. Import Bluesky posts into Emera.
 - [Pixsy alternative: Emera Protect compared](https://emera.social/compare/pixsy-alternative/): Pixsy and Emera Protect side by side: what each watches, plan prices, who files takedowns and what you keep from a recovery.
 - [Red Points alternative: Emera Protect compared](https://emera.social/compare/red-points-alternative/): Red Points and Emera Protect side by side: who each is built for, how pricing works and what you get as a single creator.
 - [Rulta alternative: Emera Protect compared](https://emera.social/compare/rulta-alternative/): Rulta and Emera Protect side by side: what each covers for creators, how pricing is set and what you can try for free.

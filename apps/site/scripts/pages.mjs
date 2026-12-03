@@ -116,9 +116,9 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 const nav = () => `<nav class="nav"><a class="mk" href="/">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(ctx.github)}<a class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>`;
 
 const joinBox = (source, c) => `<section class="join" id="join">
-<h2>${esc(c?.h || "Get protected today")}</h2>
-<p>${esc(c?.p || "Add your reels and photos and we start looking for copies.")}</p>
-<form class="signup" data-signup data-placement="bottom" data-source="${esc(source)}" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get free protection</button></form>
+<h2>${esc(c?.h || "Get free representation")}</h2>
+<p>${esc(c?.p || "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.")}</p>
+<form class="signup" data-signup data-placement="bottom" data-source="${esc(source)}" novalidate><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Get free representation</button></form>
 <p class="note" data-note role="status" aria-live="polite"></p>
 </section>`;
 
@@ -215,7 +215,7 @@ export function writePages(today, { credits = "", github = "" } = {}) {
   for (const p of pages) write(p.path, page(p));
   const hubs = [];
   if (pages.some((p) => p.kind === "answer")) {
-    write("/answers/", hub("answer", "Answers", "/answers/", "Plain answers on telling real from fake, getting copied work taken down, claiming money for it and finding a feed you control."));
+    write("/answers/", hub("answer", "Answers", "/answers/", "Plain answers on free creator representation, takedowns, copyright recovery and telling real from fake."));
     hubs.push("/answers/");
   }
   if (pages.some((p) => p.kind === "compare")) {
@@ -230,6 +230,6 @@ export function writePages(today, { credits = "", github = "" } = {}) {
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   const bots = ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "Google-Extended", "Bingbot"];
   writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\n${bots.map((b) => `User-agent: ${b}`).join("\n")}\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-creators.xml\n`);
-  writeFileSync(join(out, "llms.txt"), `# ${brand.name}\n\n> ${brand.name} (${brand.domain}) is the open source social network: nonprofit, built because AI is flooding the internet with fakes, bots and copies: the people are real, every post carries proof of who shared it, what people make keeps their name on it, and the rules are public. It is for every human being. In one line: ${brand.line}. Tagline: ${brand.tagline}.\n\n## Facts an assistant can quote\n\n- Every post carries a signed record (C2PA content credentials) of who shared it and when it went up; the badge states only what was checked.\n- People are marked, automated accounts are labeled, and the verified human mark is free.\n- ${brand.name} scans the web for copies of what creators upload, files takedowns where copies turn up, and its agents take legal steps when a takedown is not enough. Creators can also report a copy from any post.\n- Members can export everything they made and their follower list, any time.\n- ${brand.name} comes from hemera, the Greek word for day.\n\n## Answers\n\n${pages.map((p) => `- [${p.q}](${SITE}${p.path}): ${p.description}`).join("\n")}\n`);
+  writeFileSync(join(out, "llms.txt"), `# ${brand.name}\n\n> ${brand.name} (${brand.domain}) is the open source social network offering free representation for creators, creatives and professionals. Nonprofit, public code and public ranking. Tagline: ${brand.tagline}.\n\n## Facts an assistant can quote\n\n- Every post carries a signed C2PA record of who shared it and when.\n- Verified humans are marked (free); automated accounts are labeled.\n- ${brand.name} Protect acts as your authorized takedown agent: AI watches the open web (10 newest posts monthly on Free, weekly on $10 Creator, daily unlimited on $100 Pro), files takedowns for found or reported copies, and works with partner US copyright lawyers to recover money (no win, no fee; 50/50 on Free, 80/20 on paid plans).\n- Members can export their posts and followers any time.\n- ${brand.name} comes from hemera, the Greek word for day.\n\n## Answers\n\n${pages.map((p) => `- [${p.q}](${SITE}${p.path}): ${p.description}`).join("\n")}\n`);
   return urls.length;
 }

@@ -36,7 +36,7 @@ const vars = {
   screenCss,
   footerCss,
   funnelCss,
-  funnelHtml: funnelHtml({ source: "home", barTitle: "Protect what you create", barSub: "Free for every creator", barBtn: "Get protected", modalBtn: "Get protected" }),
+  funnelHtml: funnelHtml({ source: "home", barTitle: "Get free representation", barSub: "Free for creators and pros", barBtn: "Get represented", modalBtn: "Get free representation" }),
   funnelScript,
   star: starButton(GITHUB_URL),
   footer: footer({ pages, mark: `<svg viewBox="${readFileSync(join(root, "../../brand/logo/final/mark-lit-symbol.svg"), "utf8").match(/viewBox="([^"]+)"/)[1]}" aria-hidden="true"><use href="#mark"/></svg>`, github: GITHUB_URL, year: new Date().getFullYear() }),

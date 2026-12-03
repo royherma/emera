@@ -35,9 +35,9 @@ export const funnelCss = `.em-inline{margin:24px 0 8px;padding:20px clamp(18px,3
 .em-m .note:empty{display:none}
 .em-m .em-fine{margin-top:10px;font-size:.82rem;color:var(--ink3)}`;
 
-export function inlineCta({ source, h, p, button = "Get free protection", next = "" } = {}) {
-  return `<aside class="em-inline" aria-label="Create your Emera account">
-<div><div class="em-inline-h">${esc(h || "Protect what you create")}</div><p class="em-inline-p">${esc(p || "Free for every creator. Add your work and we watch for copies.")}</p></div>
+export function inlineCta({ source, h, p, button = "Get free representation", next = "" } = {}) {
+  return `<aside class="em-inline" aria-label="Get free representation on Emera">
+<div><div class="em-inline-h">${esc(h || "Get free representation")}</div><p class="em-inline-p">${esc(p || "Free for creators, creatives and pros. We spot copies and file takedowns as your agent.")}</p></div>
 <form class="em-f" data-signup data-placement="inline" data-source="${esc(source || "inline")}"${next ? ` data-next="${esc(next)}"` : ""} novalidate>
 <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -47,7 +47,7 @@ export function inlineCta({ source, h, p, button = "Get free protection", next =
 </aside>`;
 }
 
-export function funnelHtml({ source = "site", barTitle = "Protect what you create", barSub = "Free account, 10 seconds", barBtn = "Get started", modalTitle = "Create your free Emera account", modalSub = "Enter your email once. We send a sign-in link straight to your inbox.", modalBtn = "Get free protection", next = "" } = {}) {
+export function funnelHtml({ source = "site", barTitle = "Get free representation", barSub = "Free for creators. No card", barBtn = "Get started", modalTitle = "Get free representation", modalSub = "Enter your email once. We send a sign-in link straight to your inbox.", modalBtn = "Get free representation", next = "" } = {}) {
   return `<div class="em-bar" data-em-bar role="region" aria-label="Quick sign-up">
 <div class="em-bar-t"><b>${esc(barTitle)}</b><span>${esc(barSub)}</span></div>
 <button class="em-bar-go" type="button" data-open-signup="sticky"${next ? ` data-next="${esc(next)}"` : ""}>${esc(barBtn)}</button>

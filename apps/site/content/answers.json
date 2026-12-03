@@ -5,27 +5,27 @@
     "q": "How to tell if a photo is AI generated",
     "title": "How to tell if a photo is AI generated",
     "description": "No single check proves a photo is real or AI. Here are the checks that work today: source, credentials, reverse search, and what to look for.",
-    "short": "No single check proves a photo is real or AI generated. Combine four: find where the photo came from, look for Content Credentials, run a reverse image search, and inspect the details. Visual tells like odd hands fade as tools improve, so the source matters more than the pixels.",
+    "short": "No single check proves a photo is real or AI generated.  Combine four: find where the photo came from, look for Content Credentials, run a reverse image search, and inspect the details.",
     "sections": [
       {
         "h": "Start with where the photo came from",
-        "html": "<p>The most reliable question is not \"does this look fake\" but \"who shared this first, and can I reach them?\" A photographer, an outlet or a person at the event can usually say where and when it was taken. A screenshot with no name and no link gives you nothing to check.</p><p>Look at the account that posted it. A long history of original work is a good sign. A new account posting dramatic images with no other content is a reason to slow down.</p>"
+        "html": "<p>Ask who shared it first, not just whether it looks fake. A photographer, an outlet or a person at the event can usually say where and when it was taken. Unnamed screenshots give you nothing to verify.</p><p>Look at the account that posted it. A long history of original work is a good sign. A new account posting dramatic images with no other content is a reason to slow down.</p>"
       },
       {
         "h": "Check for Content Credentials",
-        "html": "<p>Content Credentials (the C2PA standard) are a signed record attached to a file that can show who made it, with what tool, and what was edited. Drop the file into the <a href=\"https://verify.contentauthenticity.org/\">Content Credentials Verify tool</a> (the old address contentcredentials.org/verify forwards there) to read it.</p><p>Two honest limits. First, many photos have no credentials at all, and that does not make them fake. Second, credentials can be lost when a file is re-saved, screenshotted or re-encoded by a platform. A missing record is silence, not a verdict.</p>"
+        "html": "<p>Content Credentials (the C2PA standard) are a signed record attached to a file that can show who made it, with what tool, and what was edited. Drop the file into the <a href=\"https://verify.contentauthenticity.org/\">Content Credentials Verify tool</a> to read it.</p><p>Two limits: most photos lack credentials, and screenshots or re-uploads strip them. A missing record proves nothing.</p>"
       },
       {
         "h": "Run a reverse image search",
-        "html": "<p>Upload the image or paste its link into <a href=\"https://support.google.com/websearch/answer/1325808\">Google search by image</a> (in Chrome, right-click and choose Search with Google Lens) or into TinEye. You are looking for an earlier copy, a caption that contradicts the claim, or the original photographer. If a \"breaking\" photo shows up years old, you have your answer.</p><p>A brand-new image will return nothing, so an empty result proves nothing either way.</p>"
+        "html": "<p>Upload the image or paste its link into <a href=\"https://support.google.com/websearch/answer/1325808\">Google search by image</a> (in Chrome, right-click and choose Search with Google Lens) or into TinEye. Look for an earlier copy, a caption that contradicts the claim, or the original photographer. If a \"breaking\" photo shows up years old, you have your answer.</p><p>An empty result proves nothing either way.</p>"
       },
       {
         "h": "Look closely at the image itself",
-        "html": "<p>Zoom in. Common tells include text that is almost-letters, hands or teeth that do not add up, jewelry or glasses that merge into skin, shadows that point in different directions, repeated patterns in crowds and backgrounds that melt together. Treat these as hints. Newer tools get many of them right, and real photos can show odd artifacts from compression or editing.</p><p>Also ask whether the scene makes sense: weather, signs, uniforms and landmarks can often be checked against other photos from the same place and day.</p>"
+        "html": "<p>Zoom in. Common tells include text that is almost-letters, hands or teeth that do not add up, jewelry or glasses that merge into skin, shadows that point in different directions, repeated patterns in crowds and backgrounds that melt together. Treat these as hints: new models fix them, and compression causes similar artifacts.</p><p>Check if the scene fits: weather, signs, uniforms and landmarks can often be checked against other photos from the same place and day.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Every post on Emera carries a signed record (C2PA content credentials) of who shared it and when it went up. A Signed badge says exactly what was checked and nothing more. Reposts point back to the original post, so you can follow a picture to the person who first shared it. Emera does not detect AI images and does not tell you a photo is real; it shows you what was recorded so you can judge.</p>"
+        "h": "With Emera",
+        "html": "<p>Every post carries a signed C2PA record, verified humans are marked free, bots are labeled, and ranking code is public.</p>"
       }
     ],
     "faqs": [
@@ -36,14 +36,6 @@
       {
         "q": "Does a missing Content Credential mean the photo is fake?",
         "a": "No. Most photos online carry no credentials, and platforms or screenshots can strip them. Absence is not evidence either way."
-      },
-      {
-        "q": "Does a present Content Credential mean the photo is true?",
-        "a": "No. It records who signed the file and what was done to it. It does not say the scene is accurate or that the caption is honest."
-      },
-      {
-        "q": "What is the fastest check?",
-        "a": "A reverse image search. It takes under a minute and often finds the original or an earlier copy."
       }
     ],
     "sources": [
@@ -76,7 +68,7 @@
     "q": "How to tell if a video is real or fake",
     "title": "How to tell if a video is real or fake",
     "description": "No one check proves a video is real. Fact-checker steps for news clips, event footage and deepfakes: source, keyframe search, context, credentials.",
-    "short": "No single check proves a video is real or fake. Fact-checkers trace it: find the earliest upload, pull still frames and reverse search them, check that place, date and weather match the claim, and look for Content Credentials. A clip with no earlier copy is not proven new or authentic.",
+    "short": "No single check proves a video is real or fake.  Fact-checkers trace it: find the earliest upload, pull still frames and reverse search them, check that place, date and weather match the claim, and look for Content Credentials.",
     "sections": [
       {
         "h": "Find the earliest upload",
@@ -99,8 +91,8 @@
         "html": "<p>If the file carries Content Credentials, the <a href=\"https://verify.contentauthenticity.org/\">Verify tool</a> shows who signed it and what tool made or edited it. Many videos have none, and platforms can remove them, so treat them as a bonus when present, not a requirement.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Every post on Emera carries a signed record (C2PA content credentials) of who shared it and when it went up. A Signed badge says exactly what was checked and nothing more. Reposts point back to the original post, so you can see who shared a clip first. Emera does not fact-check videos or promise that anything is real.</p>"
+        "h": "With Emera",
+        "html": "<p>Every post carries a signed C2PA record, verified humans are marked free, bots are labeled, and ranking code is public.</p>"
       }
     ],
     "faqs": [
@@ -111,14 +103,6 @@
       {
         "q": "How do I spot a deepfake?",
         "a": "Check the source first, then look for mismatched lip movement, flicker near the face, warped hands or text and odd lighting. None of these is conclusive, and good fakes avoid them."
-      },
-      {
-        "q": "What if my reverse search finds nothing?",
-        "a": "That means no earlier copy was indexed, not that the video is real. Keep checking the source, location and other reporting."
-      },
-      {
-        "q": "Is there a tool that gives a yes or no?",
-        "a": "Not one you should rely on. Detection tools give estimates and are wrong in both directions."
       }
     ],
     "sources": [
@@ -163,7 +147,7 @@
       },
       {
         "h": "Register work that matters",
-        "html": "<p>In the United States, registration is generally required before you can sue for infringement (<a href=\"https://www.govinfo.gov/content/pkg/USCODE-2017-title17/pdf/USCODE-2017-title17-chap4-sec411.pdf\">17 U.S.C. 411</a>), and statutory damages and attorney's fees are generally unavailable for infringement that began before registration unless an exception applies, such as registering within three months of first publication (<a href=\"https://www.bitlaw.com/source/17usc/412.html\">17 U.S.C. 412</a>). Rules differ in other countries and this is not legal advice. Confirm the details with your copyright office.</p>"
+        "html": "<p>In the US, registration is generally required before you can sue for infringement (<a href=\"https://www.govinfo.gov/content/pkg/USCODE-2017-title17/pdf/USCODE-2017-title17-chap4-sec411.pdf\">17 U.S.C. 411</a>), and statutory damages and attorney's fees are generally unavailable for infringement that began before registration unless an exception applies, such as registering within three months of first publication (<a href=\"https://www.bitlaw.com/source/17usc/412.html\">17 U.S.C. 412</a>). Rules differ in other countries and this is not legal advice. Confirm the details with your copyright office.</p>"
       },
       {
         "h": "Consider protection tools, with honest limits",
@@ -174,8 +158,8 @@
         "html": "<p>Run a reverse image search on your best-known pieces every so often, using <a href=\"https://support.google.com/websearch/answer/1325808\">Google search by image</a> or TinEye. Early discovery makes a takedown simpler. If you find a copy, see <a href=\"/what-to-do-if-someone-steals-your-artwork\">what to do if someone steals your artwork</a>.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Every post on Emera carries a signed record (C2PA content credentials) of who shared it and when it went up. A Signed badge says exactly what was checked and nothing more. Reposts point back to the original post. Upload once and Emera scans the web for copies, files the takedown on whatever platform they turn up, and when a takedown is not enough, its agents take the legal steps with you. Found one yourself? Report it from any post, and every step shows on your dashboard.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -186,14 +170,6 @@
       {
         "q": "Is right-click protection worth it?",
         "a": "No. Anything shown on a screen can be saved, so it only annoys honest visitors."
-      },
-      {
-        "q": "Do I need to register my art?",
-        "a": "Not to own it, but in the US registration is generally needed before you can sue, and timing affects damages. Check your own country's rules."
-      },
-      {
-        "q": "Will Glaze or Nightshade stop all AI training?",
-        "a": "No. They are described by their makers and independent reviewers as a partial measure that may weaken over time."
       }
     ],
     "sources": [
@@ -216,11 +192,11 @@
     ],
     "checked": "2026-11-13",
     "related": [
+      "free-representation-for-creators",
       "what-to-do-if-someone-steals-your-artwork",
       "how-to-file-a-dmca-takedown-on-instagram",
       "instagram-alternative-for-artists",
-      "how-to-find-stolen-photos",
-      "how-to-register-copyright-us"
+      "how-to-find-stolen-photos"
     ]
   },
   {
@@ -229,7 +205,7 @@
     "q": "What to do if someone steals your artwork",
     "title": "What to do if someone steals your artwork",
     "description": "Step by step if your art was copied: gather proof, contact the person, file a takedown with the platform, and when to talk to a lawyer.",
-    "short": "Save proof first: links, screenshots with dates and your original files. Then message the poster, and if that fails file a takedown with the platform's copyright form. A US-style takedown notice has six required parts. For money or repeat copying, talk to a copyright lawyer.",
+    "short": "Save proof first: links, screenshots with dates and your original files.  Then message the poster, and if that fails file a takedown with the platform's copyright form.",
     "sections": [
       {
         "h": "Step 1: collect proof before anything changes",
@@ -237,11 +213,11 @@
       },
       {
         "h": "Step 2: decide whether to contact the person first",
-        "html": "<p>A short, calm message often works when the copy looks like a fan repost or a mistake. Say it is your work, link your original and ask them to remove it or credit you. Skip this step if the account is a business copying at scale or you expect hostility. Going straight to the platform is fine.</p>"
+        "html": "<p>A short message works for fan reposts or mistakes. Say it is your work, link your original and ask them to remove it or credit you. For commercial copiers or repeat offenders, go straight to the platform.</p>"
       },
       {
         "h": "Step 3: file a takedown with the platform",
-        "html": "<p>Most large platforms have a copyright form. A notice under U.S. law has to include six things: a signature, the work you own, the material you want removed with enough detail to find it, your contact details, a statement of good-faith belief that the use is not authorized, and a statement that your information is accurate and, under penalty of perjury, that you are the owner or authorized to act for them (<a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a>). For Instagram specifically, see <a href=\"/how-to-file-a-dmca-takedown-on-instagram\">how to file a DMCA takedown on Instagram</a>.</p><p>Only file if you are sure. Knowingly misrepresenting that material is infringing can make you liable for damages (section 512(f)).</p>"
+        "html": "<p>Most large platforms have a copyright form. A notice under U.S. Law has to include six things: a signature, the work you own, the material you want removed with enough detail to find it, your contact details, a statement of good-faith belief that the use is not authorized, and a statement that your information is accurate and, under penalty of perjury, that you are the owner or authorized to act for them (<a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a>). For Instagram specifically, see <a href=\"/how-to-file-a-dmca-takedown-on-instagram\">how to file a DMCA takedown on Instagram</a>.</p><p>Only file if you are sure. Knowingly misrepresenting that material is infringing can make you liable for damages (section 512(f)).</p>"
       },
       {
         "h": "Step 4: expect a possible counter-notice",
@@ -249,11 +225,11 @@
       },
       {
         "h": "Step 5: know when to bring in a lawyer",
-        "html": "<p>Consider one if someone is selling your work, repeats the copying or ignores notices. In the US, registration is generally needed before suing, so register early for pieces that matter. This page is general information, not legal advice.</p>"
+        "html": "<p>Consider one if someone is selling your work, repeats the copying or ignores notices. In the US, registration is generally needed before suing, so register early for pieces that matter. General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Upload once and Emera scans the web for copies, files the takedown on whatever platform they turn up, and when a takedown is not enough, its agents take the legal steps with you. Found one yourself? Report it from any post, and every step shows on your dashboard.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -264,14 +240,6 @@
       {
         "q": "Do I need to register my art before sending a takedown?",
         "a": "A takedown notice does not require registration. Suing for infringement in the US generally does."
-      },
-      {
-        "q": "What if they credited me?",
-        "a": "Credit is not permission. You can still ask for removal or a license, though a friendly message may settle it faster."
-      },
-      {
-        "q": "Can I be penalized for filing?",
-        "a": "If you knowingly misrepresent infringement, yes, under section 512(f). A good-faith notice from the real owner is fine."
       }
     ],
     "sources": [
@@ -294,11 +262,11 @@
     ],
     "checked": "2026-11-13",
     "related": [
+      "free-representation-for-creators",
       "how-to-file-a-dmca-takedown-on-instagram",
       "how-to-prevent-people-from-stealing-your-art-online",
       "instagram-alternative-for-artists",
-      "someone-stole-my-video",
-      "dmca-takedown-notice-template"
+      "someone-stole-my-video"
     ]
   },
   {
@@ -307,7 +275,7 @@
     "q": "How to file a DMCA takedown on Instagram",
     "title": "How to file a DMCA takedown on Instagram",
     "description": "Use Instagram's Copyright Report Form, not the in-app Report button. What to prepare, what the notice needs, and what happens after.",
-    "short": "Use Instagram's Copyright Report Form in the Help Center, not the in-app Report button. You must be the rights owner or their authorized representative. Have the post links, a link to your original and your contact details ready, and only submit if the claim is accurate.",
+    "short": "Use Instagram's Copyright Report Form in the Help Center, not the in-app Report button.  You must be the rights owner or their authorized representative.",
     "sections": [
       {
         "h": "Before you start",
@@ -326,8 +294,8 @@
         "html": "<p>Meta reviews the report and may remove the content. The uploader is told and can file a counter-notification. If a valid one arrives, the material can be restored 10 to 14 business days after it is received unless you file a court action first (section 512(g)). Meta says it may take action against accounts that submit fraudulent reports.</p><p>Do not use the three-dot Report menu for copyright; use the form.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera helps you file takedowns for copies of your work elsewhere. You report a copy you found, Emera helps with the paperwork, and every step shows on your dashboard. Nothing is sent until you confirm it.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -338,14 +306,6 @@
       {
         "q": "Does it cost anything?",
         "a": "The form is free to submit. A lawyer is optional."
-      },
-      {
-        "q": "How long does removal take?",
-        "a": "It varies and Instagram does not promise a time. Check the Help Center for current guidance."
-      },
-      {
-        "q": "Can I file for someone else?",
-        "a": "Yes, if you are an authorized representative of the owner and say so on the form."
       }
     ],
     "sources": [
@@ -380,7 +340,7 @@
     "q": "What are content credentials",
     "title": "What are Content Credentials",
     "description": "Content Credentials (C2PA) are a signed record of where a file came from and how it was edited. How to check one, and what they cannot prove.",
-    "short": "Content Credentials are a signed record attached to a photo, video or file that shows where it came from and how it was edited. They follow the open C2PA standard. You can check a file at the Verify tool. They show a file's history, not whether what it shows is true.",
+    "short": "Content Credentials are a signed record attached to a photo, video or file that shows where it came from and how it was edited.  They follow the open C2PA standard.",
     "sections": [
       {
         "h": "What they are",
@@ -399,8 +359,8 @@
         "html": "<p>Support is spread across cameras, editing software, AI tools and some platforms, and it keeps changing. Check the C2PA site for the current list of members and products rather than assuming a given app supports them.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Every post on Emera carries a signed record (C2PA content credentials) of who shared it and when it went up. A Signed badge says exactly what was checked and nothing more. Emera does not say a post is true or guarantee that it is real, and it does not detect AI.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -411,14 +371,6 @@
       {
         "q": "Do they stop deepfakes?",
         "a": "No. They help you check files that carry a credential. A fake with no credential is still possible, and a missing credential proves nothing."
-      },
-      {
-        "q": "Is C2PA the same thing?",
-        "a": "C2PA is the standards group and technical specification. Content Credentials is the public name for the resulting record."
-      },
-      {
-        "q": "Does it cost money to check one?",
-        "a": "The Verify tool is free to use."
       }
     ],
     "sources": [
@@ -443,7 +395,7 @@
     "q": "Is there social media without an algorithm",
     "title": "Is there social media without an algorithm",
     "description": "Yes, partly. Chronological feeds on Instagram, Bluesky and Mastodon, plus open algorithms you choose. What each option really gives you.",
-    "short": "Yes, partly. Instagram has a Following feed in time order, Bluesky's Following feed is chronological and it lets you pick custom feeds, and Mastodon has lists and a timeline of people you follow. Few services have zero ranking anywhere, so check each feed's label.",
+    "short": "Yes, partly.  Instagram has a Following feed in time order, Bluesky's Following feed is chronological and it lets you pick custom feeds, and Mastodon has lists and a timeline of people you follow.",
     "sections": [
       {
         "h": "What \"no algorithm\" can mean",
@@ -466,8 +418,8 @@
         "html": "<p>Time order is predictable but favors people who post often, and it can bury a post you would have wanted. Ranked feeds surface more but hide the reasoning. Following only the accounts you care about and using lists gives you control on any service.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Posts on Emera show a Why you are seeing this reason, and you can pick your feeds. Emera runs as a nonprofit and the code is open source.</p>"
+        "h": "With Emera",
+        "html": "<p>Every post carries a signed C2PA record, verified humans are marked free, bots are labeled, and ranking code is public.</p>"
       }
     ],
     "faqs": [
@@ -478,14 +430,6 @@
       {
         "q": "Can I turn the algorithm off on Instagram?",
         "a": "Not entirely, but the Following and Favorites feeds order posts by time. Confirm the steps on the Help Center page."
-      },
-      {
-        "q": "What is a custom feed?",
-        "a": "A feed built by someone else, or by you, with its own rules, which you choose to follow. On Bluesky anyone can publish one."
-      },
-      {
-        "q": "Do any platforms have no ranking at all?",
-        "a": "Few do everywhere. Search, suggestions and notifications often rank things even when your main feed does not."
       }
     ],
     "sources": [
@@ -519,7 +463,7 @@
     "q": "How much can you sue for copyright infringement",
     "title": "How much can you sue for copyright infringement",
     "description": "In the US a court can award your losses plus the copier's profits, or $750 to $30,000 per work, up to $150,000 if willful. What decides which applies.",
-    "short": "In the US, a court can award either your actual losses plus the copier's profits, or statutory damages of $750 to $30,000 per work, and up to $150,000 per work if the copying was willful. Statutory damages and legal fees generally depend on registering your work early. Courts set the number, so nothing here is a promise.",
+    "short": "In the US, a court can award either your actual losses plus the copier's profits, or statutory damages of $750 to $30,000 per work, and up to $150,000 per work if the copying was willful. Statutory damages and legal fees generally depend on registering your work early.",
     "sections": [
       {
         "h": "Two ways the money is counted",
@@ -539,11 +483,11 @@
       },
       {
         "h": "Is it worth it",
-        "html": "<p>It depends on three things: whether the copier made money, whether your work was registered in time, and how many of your works were copied. A single repost with no revenue is often settled faster with a takedown. A brand or shop earning money from your work is the case where a claim letter and a lawyer make sense.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>It depends on three things: whether the copier made money, whether your work was registered in time, and how many of your works were copied. A single repost with no revenue is often settled faster with a takedown. A brand or shop earning money from your work is the case where a claim letter and a lawyer make sense.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds copies and fake accounts and files the takedowns. When someone made money from your work, Get paid sends the claim letter, and if they do not pay, partner copyright lawyers in the US take it to court. It is no win, no fee, and you keep up to 80% of what is recovered. Results depend on the facts of each case.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -554,14 +498,6 @@
       {
         "q": "Do I need to register before I send a takedown?",
         "a": "No. A takedown notice does not need registration. Suing for infringement of a US work generally does."
-      },
-      {
-        "q": "Can I get statutory damages for work I registered after it was copied?",
-        "a": "Generally not, unless you registered within three months of first publishing it. Section 412 bars statutory damages and attorney's fees for copying that began before registration."
-      },
-      {
-        "q": "How long do I have to bring a claim?",
-        "a": "The Copyright Claims Board says three years from when the infringing activity took place. Confirm the deadline for your situation with a lawyer."
       }
     ],
     "sources": [
@@ -593,9 +529,9 @@
       "how-to-register-copyright-us"
     ],
     "cta": {
-      "h": "Copied work with money behind it",
-      "p": "Send us the copy and your original. We find the rest, file the takedown, and if they profited, Get paid starts a claim. No win, no fee, you keep up to 80%.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -604,7 +540,7 @@
     "q": "Statutory damages for copyright infringement: how they work",
     "title": "Statutory damages for copyright: how they work",
     "description": "Statutory damages are $750 to $30,000 per work, up to $150,000 if willful. When they apply, when they do not, and the 3 month registration rule.",
-    "short": "Statutory damages are a court-set amount per work instead of proving your losses: $750 to $30,000, up to $150,000 per work if the copying was willful. They apply only if you registered the work before the copying began or within three months of first publication. Courts decide each amount.",
+    "short": "Statutory damages are a court-set amount per work instead of proving your losses: $750 to $30,000, up to $150,000 per work if the copying was willful.  They apply only if you registered the work before the copying began or within three months of first publication.",
     "sections": [
       {
         "h": "What statutory damages are",
@@ -620,11 +556,11 @@
       },
       {
         "h": "What if you missed the window",
-        "html": "<p>You can still claim actual damages and the copier's profits, and you can still send takedowns. And registering now protects you against future copying of the same work, since statutory damages can apply to copying that begins after registration.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>You can still claim actual damages and the copier's profits, and you can still send takedowns. And registering now protects you against future copying of the same work, since statutory damages can apply to copying that begins after registration.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds the copies and documents them, which is the proof any claim starts with. Get paid then sends a claim letter to the copier, and partner copyright lawyers in the US take it further if they do not pay. No win, no fee, and you keep up to 80%. We help you register your work when it can raise what a court awards.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -635,14 +571,6 @@
       {
         "q": "Can I get $150,000 for one photo?",
         "a": "That is the legal ceiling for willful infringement of one registered work, not a typical award. A court decides, and most facts do not reach it."
-      },
-      {
-        "q": "Do statutory damages apply to unregistered work?",
-        "a": "No. Under section 412 they depend on timely registration."
-      },
-      {
-        "q": "Does a takedown need registration?",
-        "a": "No. Only suing over a US work generally does."
       }
     ],
     "sources": [
@@ -670,9 +598,9 @@
       "copyright-small-claims-court"
     ],
     "cta": {
-      "h": "Find out what your copy is worth",
-      "p": "Send a link to the copy and your original. We check it, file the takedown, and tell you if it can become a claim.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -681,7 +609,7 @@
     "q": "Someone stole my video: what to do",
     "title": "Someone stole my video: what to do",
     "description": "Reposted your video without asking? Save proof, use the platform's copyright form, and know when a claim for money makes sense.",
-    "short": "Save the link and a dated screenshot of the copy, keep your original file, then file a copyright report on the platform where it was reposted. A direct message can work for a friendly repost. If the account is making money from your video, ask about a claim for what it earned.",
+    "short": "Save the link and a dated screenshot of the copy, keep your original file, then file a copyright report on the platform where it was reposted.  A direct message can work for a friendly repost.",
     "sections": [
       {
         "h": "Step 1: keep proof before anything changes",
@@ -697,11 +625,11 @@
       },
       {
         "h": "Step 4: check whether it is worth more than a takedown",
-        "html": "<p>If the account earned from your video, or a brand used it in an ad, you may be owed money. Registered work can reach statutory damages of $750 to $30,000 per work. Read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a> before deciding.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>If the account earned from your video, or a brand used it in an ad, you may be owed money. Registered work can reach statutory damages of $750 to $30,000 per work. Read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a> before deciding.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds reposts of your videos, including ones with a new caption, files the takedown and tracks it until you see a Removed receipt. If the copy made money, Get paid sends a claim letter, and partner US copyright lawyers take it to court if they do not pay. No win, no fee, you keep up to 80%.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -712,14 +640,6 @@
       {
         "q": "How do I get someone else's TikTok video taken down?",
         "a": "If it is your content, file a copyright report on TikTok's form with links to the copy and to your original. If it is a video of you that you do not own, use the privacy or impersonation report instead."
-      },
-      {
-        "q": "What if they credited me?",
-        "a": "Credit is not permission. You can still ask for removal or a license fee."
-      },
-      {
-        "q": "Do I need to register the video first?",
-        "a": "Not for a takedown. To sue over a US work you generally do."
       }
     ],
     "sources": [
@@ -738,15 +658,15 @@
     ],
     "checked": "2026-11-23",
     "related": [
+      "free-representation-for-creators",
       "how-to-file-a-dmca-takedown-on-tiktok",
       "how-to-file-a-dmca-takedown-on-youtube",
-      "how-much-can-you-sue-for-copyright-infringement",
-      "what-to-do-if-someone-steals-your-artwork"
+      "how-much-can-you-sue-for-copyright-infringement"
     ],
     "cta": {
-      "h": "Someone has your video right now",
-      "p": "Send us the link and your original. We file the takedown for you, and if they made money from it, we start a claim.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -755,7 +675,7 @@
     "q": "How to file a DMCA takedown on TikTok",
     "title": "How to file a DMCA takedown on TikTok",
     "description": "Use TikTok's copyright report form with links to the copy and your original. What the notice needs and what happens after you send it.",
-    "short": "Use TikTok's copyright report form, not the regular report menu. You must own the work or act for the owner. Have the link to each copy, a link to your original and your contact details ready, and only submit a claim you are sure of. Confirm the current form fields on TikTok's page.",
+    "short": "Use TikTok's copyright report form, not the regular report menu.  You must own the work or act for the owner.",
     "sections": [
       {
         "h": "Before you start",
@@ -771,11 +691,11 @@
       },
       {
         "h": "After you submit",
-        "html": "<p>The platform reviews it and may remove the video. The poster can file a counter-notification; if a valid one arrives, the video can be restored 10 to 14 business days later unless you tell the platform you filed a court action (section 512(g)). Decide beforehand whether you would go to court.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>The platform reviews it and may remove the video. The poster can file a counter-notification; if a valid one arrives, the video can be restored 10 to 14 business days later unless you tell the platform you filed a court action (section 512(g)). Decide beforehand whether you would go to court.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds reposts of your videos on TikTok, Instagram and YouTube and files the takedown for you with the details already filled in. You see every step on your dashboard.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -786,14 +706,6 @@
       {
         "q": "Does it cost anything?",
         "a": "The form is free to submit. A lawyer is optional."
-      },
-      {
-        "q": "How long does removal take?",
-        "a": "TikTok does not promise a time on the form page. Check its current guidance."
-      },
-      {
-        "q": "Can I report a video that only uses my song or my face?",
-        "a": "Your song can be a copyright claim if you own it. For your face or likeness without your work in it, use TikTok's privacy and impersonation reports instead."
       }
     ],
     "sources": [
@@ -817,9 +729,9 @@
       "how-to-file-a-dmca-takedown-on-instagram"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the TikTok link and your original. We prepare and file the takedown and track it to a Removed receipt.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -828,7 +740,7 @@
     "q": "How to file a DMCA takedown on YouTube",
     "title": "How to file a DMCA takedown on YouTube",
     "description": "File a copyright removal request in YouTube Studio under Content detection. What it asks for, what the uploader sees and what happens next.",
-    "short": "In YouTube Studio open Content detection, then New removal request. You must own the content or act for the owner, give direct links to the copies, and sign two legal statements. Consider fair use first, since an insufficient answer can make the request invalid. Never submit false information.",
+    "short": "In YouTube Studio open Content detection, then New removal request.  You must own the content or act for the owner, give direct links to the copies, and sign two legal statements.",
     "sections": [
       {
         "h": "The steps in YouTube Studio",
@@ -844,11 +756,11 @@
       },
       {
         "h": "What the uploader sees and what happens next",
-        "html": "<p>YouTube reviews the request for required information and apparent validity, and removes the content if it passes. If information is missing it contacts you, and the video may stay up meanwhile. Your name, primary email and the description of your work may be shared with the uploader; your physical address and phone number stay confidential unless requested for a lawsuit.</p><p>The uploader can send a counter-notification. A valid one can lead to restoration 10 to 14 business days later unless you file a court action (<a href=\"https://www.law.cornell.edu/uscode/text/17/512\">section 512(g)</a>).</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>YouTube reviews the request for required information and apparent validity, and removes the content if it passes. If information is missing it contacts you, and the video may stay up meanwhile. Your name, primary email and the description of your work may be shared with the uploader; your physical address and phone number stay confidential unless requested for a lawsuit.</p><p>The uploader can send a counter-notification. A valid one can lead to restoration 10 to 14 business days later unless you file a court action (<a href=\"https://www.law.cornell.edu/uscode/text/17/512\">section 512(g)</a>).</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds copies of your videos on YouTube, files the removal request for you and tracks it. You approve each takedown and watch its status on your dashboard.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -859,14 +771,6 @@
       {
         "q": "Can the uploader see who filed it?",
         "a": "YouTube may share your name, primary email and the description of your work with the uploader. Your address and phone stay confidential."
-      },
-      {
-        "q": "What if I made a mistake in the request?",
-        "a": "Do not submit false information. YouTube says misuse can lead to account termination or other legal consequences. If you filed in error, contact YouTube through the same process."
-      },
-      {
-        "q": "Do I need to register my work first?",
-        "a": "No, not for a removal request. To sue over a US work you generally do."
       }
     ],
     "sources": [
@@ -890,9 +794,9 @@
       "how-to-file-a-dmca-takedown-on-tiktok"
     ],
     "cta": {
-      "h": "Copied on YouTube",
-      "p": "Send us the video link and your original. We file the removal request and track it until it is done.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -901,7 +805,7 @@
     "q": "DMCA takedown notice template",
     "title": "DMCA takedown notice template (copy and paste)",
     "description": "A plain DMCA takedown notice you can copy: the six parts US law requires, a fill-in template, and what to do after you send it.",
-    "short": "A DMCA takedown notice needs six parts: a signature, your work, the infringing material with its location, your contact details, a good-faith statement and an accuracy statement under penalty of perjury (17 U.S.C. 512(c)(3)). Copy the template below, fill in the brackets and send it to the platform's copyright agent or form.",
+    "short": "A DMCA takedown notice needs six parts: a signature, your work, the infringing material with its location, your contact details, a good-faith statement and an accuracy statement under penalty of perjury (17 U. S.",
     "sections": [
       {
         "h": "The six parts a notice needs",
@@ -917,11 +821,11 @@
       },
       {
         "h": "Before you send it",
-        "html": "<p>Only send a notice you are sure of. Knowingly misrepresenting that material is infringing can make you liable for damages (section 512(f)). Consider whether the use might be fair use. Expect a possible counter-notice, after which the material can be restored in 10 to 14 business days unless you file a court action (section 512(g)).</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Only send a notice you are sure of. Knowingly misrepresenting that material is infringing can make you liable for damages (section 512(f)). Consider whether the use might be fair use. Expect a possible counter-notice, after which the material can be restored in 10 to 14 business days unless you file a court action (section 512(g)).</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect fills in these parts for you from the copy and your original, files the notice and tracks it. Nothing is sent until you confirm.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -932,14 +836,6 @@
       {
         "q": "Do I need a lawyer to write it?",
         "a": "No. The law lists what it must contain, and the template covers each part. For a dispute about money, talk to a lawyer."
-      },
-      {
-        "q": "Does it have to be notarized?",
-        "a": "No. The statute asks for a signature, physical or electronic, and the statements above."
-      },
-      {
-        "q": "Is this the same as a cease and desist letter?",
-        "a": "No. A takedown notice goes to the platform or host under a specific law. A cease and desist goes to the person who copied your work. See the separate template."
       }
     ],
     "sources": [
@@ -959,9 +855,9 @@
       "what-to-do-if-someone-steals-your-artwork"
     ],
     "cta": {
-      "h": "Let us send it",
-      "p": "Give us the link to the copy and to your original. We fill in the notice, file it and track the result.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -970,7 +866,7 @@
     "q": "Someone made a fake account of me: what to do",
     "title": "Someone made a fake account of me: what to do",
     "description": "A fake account using your name or photos: save proof, report it as impersonation, file a copyright report for your photos, and warn your followers.",
-    "short": "Save the profile link and screenshots, then report the account as impersonation on the platform. If it uses photos or videos you made, file a copyright report too, since that route can be faster. Tell your followers which account is real. Impersonation rules differ by place, so ask a lawyer about legal action.",
+    "short": "Save the profile link and screenshots, then report the account as impersonation on the platform.  If it uses photos or videos you made, file a copyright report too, since that route can be faster.",
     "sections": [
       {
         "h": "Step 1: capture the account",
@@ -990,11 +886,11 @@
       },
       {
         "h": "Is it illegal",
-        "html": "<p>Making a fake account of someone breaks platform rules, and some places treat impersonation as a crime or a civil wrong, especially when it is used for fraud or harassment. Laws differ by country and state. If the account is scamming people or harassing you, report it to local police and ask a lawyer.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Making a fake account of someone breaks platform rules, and some places treat impersonation as a crime or a civil wrong, especially when it is used for fraud or harassment. Laws differ by country and state. If the account is scamming people or harassing you, report it to local police and ask a lawyer.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>On the Pro plan, Emera Protect looks for fake accounts using your name or face and files the takedown. On the free report you send us the account you found and we file it for you. Every step shows on your dashboard.</p>"
+        "h": "With Emera",
+        "html": "<p>Every post carries a signed C2PA record, verified humans are marked free, bots are labeled, and ranking code is public.</p>"
       }
     ],
     "faqs": [
@@ -1005,14 +901,6 @@
       {
         "q": "Why does someone keep making fake accounts of me?",
         "a": "Often it is scam accounts copying public photos. Keep your real account's followers informed and report each new account as it appears."
-      },
-      {
-        "q": "Why isn't the platform removing the fake?",
-        "a": "Reports can be rejected when they do not show impersonation clearly. Add proof such as your real profile link and, for photos you took, a copyright report."
-      },
-      {
-        "q": "Do I need an account to report?",
-        "a": "That differs by platform. Check the Help Center article for the current answer."
       }
     ],
     "sources": [
@@ -1036,9 +924,9 @@
       "what-to-do-if-someone-steals-your-artwork"
     ],
     "cta": {
-      "h": "Fake account using your face",
-      "p": "Send us the account you found and your real profile. We file the takedown, and on Pro we keep watching for new ones.",
-      "label": "Report the fake account"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1047,7 +935,7 @@
     "q": "Someone is using my photos on Instagram: what to do",
     "title": "Someone is using my photos on Instagram",
     "description": "Two different problems need two different reports: your photos posted as someone's own, or an account pretending to be you. Here is which to use.",
-    "short": "First decide which problem you have. If someone posted photos you took, file a copyright report with your original. If an account pretends to be you or uses your face, file an impersonation report. Save screenshots and links before you report, since either post may disappear.",
+    "short": "First decide which problem you have.  If someone posted photos you took, file a copyright report with your original.",
     "sections": [
       {
         "h": "Which problem is it",
@@ -1063,11 +951,11 @@
       },
       {
         "h": "Step 3: if they are selling or profiting",
-        "html": "<p>A shop selling prints of your photo, or an account running ads with it, may owe you money. Read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a> and <a href=\"/how-to-register-copyright-us\">how to register your photos</a>; a group registration for photographs costs $55 at the US Copyright Office today.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>A shop selling prints of your photo, or an account running ads with it, may owe you money. Read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a> and <a href=\"/how-to-register-copyright-us\">how to register your photos</a>; a group registration for photographs costs $55 at the US Copyright Office today.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds copies of your photos and fake accounts using your face, files the takedowns and tracks each one. If someone made money from your photos, Get paid sends a claim letter and partner US copyright lawyers take it further. No win, no fee, you keep up to 80%.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1078,14 +966,6 @@
       {
         "q": "Can I make them take the photos down myself?",
         "a": "You can ask politely first. If that fails, the copyright report form is the formal route."
-      },
-      {
-        "q": "What if the photos are of me but someone else took them?",
-        "a": "The photographer usually owns the copyright, not the person in the photo. Use the impersonation or privacy reports instead."
-      },
-      {
-        "q": "Does Instagram tell them it was me?",
-        "a": "Meta's reports process may share details with the other party. Check the form's notices before you submit."
       }
     ],
     "sources": [
@@ -1109,9 +989,9 @@
       "how-to-find-stolen-photos"
     ],
     "cta": {
-      "h": "Your photos, their account",
-      "p": "Send us the Instagram links and your originals. We file the right report for each and keep it on your dashboard.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1136,11 +1016,11 @@
       },
       {
         "h": "Step 3: ask to be paid",
-        "html": "<p>When a business used the track to sell something, removal alone leaves the money question open. A claim letter says what was used, where, and the license fee you want for it. A license that pairs music with video is usually called a sync license; your letter can say what you would have charged. Registering the song early helps if this ends in court (see <a href=\"/statutory-damages-for-copyright-infringement\">statutory damages</a>).</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>When a business used the track to sell something, removal alone leaves the money question open. A claim letter says what was used, where, and the license fee you want for it. A license that pairs music with video is usually called a sync license; your letter can say what you would have charged. Registering the song early helps if this ends in court (see <a href=\"/statutory-damages-for-copyright-infringement\">statutory damages</a>).</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect finds your songs in other people's videos and files the takedown. When a brand used your music, Get paid sends the claim letter, and if they do not pay, partner copyright lawyers in the US take it to court. No win, no fee, and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1151,14 +1031,6 @@
       {
         "q": "Do I need to register a song before I send a takedown?",
         "a": "No. To sue over a US work you generally do."
-      },
-      {
-        "q": "Is credit enough?",
-        "a": "No. Credit is not a license."
-      },
-      {
-        "q": "What if my distributor or label owns it?",
-        "a": "Ask them who files. They may handle takedowns for you under your agreement."
       }
     ],
     "sources": [
@@ -1182,9 +1054,9 @@
       "how-to-register-copyright-us"
     ],
     "cta": {
-      "h": "Your song, their ad",
-      "p": "Send us the link and your release. We file the takedown, and if a brand profited, we start the claim. No win, no fee.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1193,7 +1065,7 @@
     "q": "Copyright small claims court: how the CCB works",
     "title": "Copyright small claims court: how the CCB works",
     "description": "The Copyright Claims Board decides copyright claims up to $30,000 without a lawyer. Fees, limits, who can opt out and the 3 year deadline.",
-    "short": "The Copyright Claims Board (CCB) is a US tribunal for copyright claims up to $30,000 in total, with statutory damages capped at $15,000 per work. You do not need a lawyer. It costs $40 to file and $60 more if the other side does not opt out. You need a registration or a submitted application.",
+    "short": "The Copyright Claims Board (CCB) is a US tribunal for copyright claims up to $30,000 in total, with statutory damages capped at $15,000 per work.  You do not need a lawyer.",
     "sections": [
       {
         "h": "What the CCB is",
@@ -1209,11 +1081,11 @@
       },
       {
         "h": "The catch: the other side can opt out",
-        "html": "<p>The person you name can choose to opt out, and the case then does not proceed at the CCB. Your other option is federal court, where a lawyer is practical. Weigh that before you pay for registration.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>The person you name can choose to opt out, and the case then does not proceed at the CCB. Your other option is federal court, where a lawyer is practical. Weigh that before you pay for registration.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect gathers the proof of the copy. Get paid then sends a claim letter, and if the copier does not pay, partner US copyright lawyers take the case on, with no win, no fee and you keep up to 80%. We help you register your work when that can raise what a court awards.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1224,14 +1096,6 @@
       {
         "q": "What is the 3 month rule for copyright?",
         "a": "Registering within three months of first publishing a work keeps statutory damages and attorney's fees available for copying that began before you registered (17 U.S.C. 412)."
-      },
-      {
-        "q": "Do I need a lawyer at the CCB?",
-        "a": "No. You can file or respond without one."
-      },
-      {
-        "q": "Can the CCB take a video down?",
-        "a": "The pages we read describe money awards only. Use a platform takedown to remove content."
       }
     ],
     "sources": [
@@ -1259,9 +1123,9 @@
       "statutory-damages-for-copyright-infringement"
     ],
     "cta": {
-      "h": "They made money from your work",
-      "p": "Start with a free report. We document the copy, file the takedown and tell you if it can become a claim.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1270,7 +1134,7 @@
     "q": "How to register a copyright in the US",
     "title": "How to register a copyright in the US",
     "description": "Register art, photos, music or video at the US Copyright Office for $45 to $65 online. Why timing matters and what it lets you claim.",
-    "short": "Register at the US Copyright Office online. One work by one author costs $45, a standard application $65. Your work is protected from the moment you create it, but registering is required to sue over a US work and decides whether statutory damages and fees are available. Fees change on January 5, 2027.",
+    "short": "Register at the US Copyright Office online.  One work by one author costs $45, a standard application $65.",
     "sections": [
       {
         "h": "Protected already, registered for the courtroom",
@@ -1290,11 +1154,11 @@
       },
       {
         "h": "What does not work",
-        "html": "<p>Mailing a copy to yourself is not a substitute for registration. The Copyright Office says copyright law has no provision for it.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Mailing a copy to yourself is not a substitute for registration. The Copyright Office says copyright law has no provision for it.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>When registering can raise what a court awards, Emera Protect helps you do it, so the proof of the copy and your registration end up in the same case.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1305,14 +1169,6 @@
       {
         "q": "Can I copyright my art for free?",
         "a": "Copyright exists for free the moment you create it. Registration, which is what lets you sue, has a fee."
-      },
-      {
-        "q": "What is the 3 month rule?",
-        "a": "Register within three months of first publication and you keep access to statutory damages and fees even for copying that began before you registered."
-      },
-      {
-        "q": "Do I need to register to send a takedown?",
-        "a": "No. Only suing generally requires it."
       }
     ],
     "sources": [
@@ -1340,9 +1196,9 @@
       "how-to-prevent-people-from-stealing-your-art-online"
     ],
     "cta": {
-      "h": "Register once, then get covered",
-      "p": "Protect watches for copies and helps with registration when it can raise what a court awards. Start free.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1351,7 +1207,7 @@
     "q": "Copyright cease and desist letter template",
     "title": "Copyright cease and desist letter template",
     "description": "A plain cease and desist letter for copied work: what to include, a fill-in template and how it differs from a DMCA takedown.",
-    "short": "A copyright cease and desist letter tells the person who copied your work what they used, asks them to stop and remove it by a date, and may ask for payment. It has no legal force by itself. A DMCA takedown goes to the platform instead. Use the template below and keep a copy.",
+    "short": "A copyright cease and desist letter tells the person who copied your work what they used, asks them to stop and remove it by a date, and may ask for payment.  It has no legal force by itself.",
     "sections": [
       {
         "h": "What goes in it",
@@ -1367,11 +1223,11 @@
       },
       {
         "h": "When a letter is not enough",
-        "html": "<p>If they ignore it or the copier made money, a lawyer's letter carries more weight, and registered work can support statutory damages of $750 to $30,000 per work (<a href=\"/statutory-damages-for-copyright-infringement\">how they work</a>). A lawyer can also tell you whether the copier has a fair use argument.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>If they ignore it or the copier made money, a lawyer's letter carries more weight, and registered work can support statutory damages of $750 to $30,000 per work (<a href=\"/statutory-damages-for-copyright-infringement\">how they work</a>). A lawyer can also tell you whether the copier has a fair use argument.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>When someone made money from your work, Emera Protect's Get paid sends the claim letter for you. If they do not pay, partner copyright lawyers in the US take it to court. No win, no fee, and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1382,14 +1238,6 @@
       {
         "q": "Is a cease and desist legally binding?",
         "a": "No. It is a demand and a record that you asked. It can matter later in a dispute."
-      },
-      {
-        "q": "Should I send it to the platform or the person?",
-        "a": "To the person for a cease and desist; to the platform for a DMCA takedown. You can do both."
-      },
-      {
-        "q": "What if they respond and refuse?",
-        "a": "You can still file a platform takedown, and talk to a copyright lawyer about a claim."
       }
     ],
     "sources": [
@@ -1413,9 +1261,9 @@
       "someone-stole-my-video"
     ],
     "cta": {
-      "h": "Skip writing the letter",
-      "p": "If they made money from your work, Get paid sends the claim for you. No win, no fee, you keep up to 80%.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1424,7 +1272,7 @@
     "q": "How to find stolen photos and who is using them",
     "title": "How to find stolen photos and who is using them",
     "description": "Run a reverse image search, search your captions, check marketplaces and set alerts. Then save proof and report. Free steps that take 20 minutes.",
-    "short": "Run your photo through a reverse image search such as Google Lens or TinEye, search a distinctive caption or watermark text, and check shops where your style sells. Save the link and a dated screenshot of each hit. Then file a takedown or ask for a license fee.",
+    "short": "Run your photo through a reverse image search such as Google Lens or TinEye, search a distinctive caption or watermark text, and check shops where your style sells.  Save the link and a dated screenshot of each hit.",
     "sections": [
       {
         "h": "Step 1: reverse image search",
@@ -1444,11 +1292,11 @@
       },
       {
         "h": "Step 5: act",
-        "html": "<p>Use the platform's copyright form (<a href=\"/how-to-file-a-dmca-takedown-on-instagram\">Instagram</a>, <a href=\"/how-to-file-a-dmca-takedown-on-tiktok\">TikTok</a>, <a href=\"/how-to-file-a-dmca-takedown-on-youtube\">YouTube</a>) or send the <a href=\"/dmca-takedown-notice-template\">takedown notice</a> to the website's host. If they made money, read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a>. Searches done by hand have to be repeated; automatic monitoring tools exist, and one is compared on <a href=\"/pixsy-alternative\">the Pixsy alternative page</a>.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Use the platform's copyright form (<a href=\"/how-to-file-a-dmca-takedown-on-instagram\">Instagram</a>, <a href=\"/how-to-file-a-dmca-takedown-on-tiktok\">TikTok</a>, <a href=\"/how-to-file-a-dmca-takedown-on-youtube\">YouTube</a>) or send the <a href=\"/dmca-takedown-notice-template\">takedown notice</a> to the website's host. If they made money, read <a href=\"/how-much-can-you-sue-for-copyright-infringement\">how much you can sue for</a>. Searches done by hand have to be repeated; automatic monitoring tools exist, and one is compared on <a href=\"/pixsy-alternative\">the Pixsy alternative page</a>.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Emera Protect does the searching for you. Creator plan watches up to 100 of your posts every week for reposts and copies across TikTok, Instagram, YouTube and the web, and Pro checks every new post daily. Each find comes with a one-tap takedown.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1459,14 +1307,6 @@
       {
         "q": "Is reverse image search free?",
         "a": "Google's image search is free. TinEye's site says what it offers; confirm its current limits on tineye.com."
-      },
-      {
-        "q": "Why does my search find nothing?",
-        "a": "A new or private copy may not be indexed, and edited or cropped copies can slip past a simple search. Empty is not proof of absence."
-      },
-      {
-        "q": "Can I set up alerts?",
-        "a": "Some search tools offer alerts. Emera Protect's Creator and Pro plans check your posts on a schedule."
       }
     ],
     "sources": [
@@ -1490,9 +1330,9 @@
       "how-to-prevent-people-from-stealing-your-art-online"
     ],
     "cta": {
-      "h": "Let us do the searching",
-      "p": "Creator watches your posts every week and files the takedowns. Start with a free report on a copy you already found.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1500,8 +1340,8 @@
     "kind": "answer",
     "q": "Someone reposted my reel on Instagram: how to get it removed",
     "title": "Someone reposted my reel on Instagram: how to get it removed",
-    "description": "Someone posted your reel as their own on Instagram. Save the proof, file Instagram's copyright report, and know what to do when the account keeps reposting.",
-    "short": "Save the link to the repost and to your original, then file Instagram's copyright report form, not the three-dot Report menu. Only the rights owner or an authorized agent can file. If the same account keeps reposting, report each link and add the account to your notes.",
+    "description": "Someone posted your reel on Instagram. Save proof, file Instagram's copyright report, and stop repeat reposters.",
+    "short": "Save the link to the repost and to your original, then file Instagram's copyright report form, not the three-dot Report menu.  Only the rights owner or an authorized agent can file.",
     "sections": [
       {
         "h": "Step 1: save the proof",
@@ -1517,11 +1357,11 @@
       },
       {
         "h": "What you should expect",
-        "html": "<p>Meta reviews the report and may remove the reel. The poster is told and can file a counter-notification; if a valid one arrives, the reel can be restored 10 to 14 business days later unless you file a court action first (section 512(g)).</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Meta reviews the report and may remove the reel. The poster is told and can file a counter-notification; if a valid one arrives, the reel can be restored 10 to 14 business days later unless you file a court action first (section 512(g)).</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send Emera the link to the repost and your original. We prepare the notice with the details filled in, you confirm it, and we track it to a Removed receipt. Emera Protect also helps you find more copies of your reels on the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1532,14 +1372,6 @@
       {
         "q": "What if the repost credits me?",
         "a": "A credit is not a license. If you did not agree to the use, you can still report it, though you may prefer to ask for removal first."
-      },
-      {
-        "q": "What about reposts in Stories or Remixes?",
-        "a": "Report them the same way with the link to the story or remix. Stories vanish after 24 hours, so screen record first."
-      },
-      {
-        "q": "Can I get paid for the repost?",
-        "a": "Sometimes. If a business used your reel to sell something, a claim letter for a license fee can follow the takedown. See what to do if someone steals your video."
       }
     ],
     "sources": [
@@ -1567,18 +1399,18 @@
       "dmca-takedown-notice-template"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Instagram link and your original reel. We prepare and file the takedown and track it to a Removed receipt.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "someone-reposted-my-video-on-tiktok",
     "kind": "answer",
     "q": "Someone reposted my video on TikTok: how to take down a repost",
-    "title": "Someone reposted my video on TikTok: how to take down a repost",
+    "title": "Someone reposted my video on TikTok: how to remove it",
     "description": "A repost of your video on TikTok: save the proof, use TikTok's copyright form, and see what happens next, including the counter-notification step.",
-    "short": "Copy the repost's link and your original's link, then file TikTok's copyright report form. Only the owner or an authorized agent should file. If you are unsure the clip is yours alone (a duet, a stitch, a trend sound), check that first so you do not file a claim you cannot back up.",
+    "short": "Copy the repost's link and your original's link, then file TikTok's copyright report form.  Only the owner or an authorized agent should file.",
     "sections": [
       {
         "h": "Check what kind of repost it is",
@@ -1594,11 +1426,11 @@
       },
       {
         "h": "When the repost comes back",
-        "html": "<p>Accounts that repost are often back under a new name. Keep one note per account with each link and date. Repeated reports against the same account give you a clearer record if you later escalate. A repeat-infringer policy exists on most platforms, and TikTok does not publish the number of strikes that ends an account.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Accounts that repost are often back under a new name. Keep one note per account with each link and date. Repeated reports against the same account give you a clearer record if you later escalate. A repeat-infringer policy exists on most platforms, and TikTok does not publish the number of strikes that ends an account.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send the TikTok link and your original. We prepare the takedown, you confirm, and every step shows on your dashboard. Emera Protect also looks for more copies on the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1609,10 +1441,6 @@
       {
         "q": "Will the other person know it was me?",
         "a": "A counter-notification, if they send one, includes contact information for you. Platforms can also share your name and email with the uploader. Check the form's wording."
-      },
-      {
-        "q": "How long does it take?",
-        "a": "TikTok does not promise a time on its form page."
       }
     ],
     "sources": [
@@ -1632,9 +1460,9 @@
       "dmca-takedown-notice-template"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the TikTok link and your original. We file the takedown and track it to a Removed receipt.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1643,7 +1471,7 @@
     "q": "Someone re-uploaded my video as a YouTube Short: what to do",
     "title": "Someone re-uploaded my video as a YouTube Short: what to do",
     "description": "Your video re-uploaded as a Short or a full video on YouTube: use the removal request in YouTube Studio, with the 7-day delay option, and what to expect.",
-    "short": "Open YouTube Studio, go to Content detection, choose New removal request and paste the link to the Short with a description of your original. Use the standard video link for a Short. You can schedule the removal to take effect in 7 days, which gives the uploader time to take it down themselves.",
+    "short": "Open YouTube Studio, go to Content detection, choose New removal request and paste the link to the Short with a description of your original.  Use the standard video link for a Short.",
     "sections": [
       {
         "h": "Get the link right",
@@ -1659,11 +1487,11 @@
       },
       {
         "h": "Content ID is a different tool",
-        "html": "<p>Content ID is an automatic matching system for approved rights holders. Most solo creators file removal requests by hand. Both exist and they are not interchangeable.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Content ID is an automatic matching system for approved rights holders. Most solo creators file removal requests by hand. Both exist and they are not interchangeable.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send the Shorts link and your original. We prepare the removal request with the details filled in, you approve it and we track the result.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1674,10 +1502,6 @@
       {
         "q": "What if the Short only borrows a few seconds?",
         "a": "YouTube asks you to consider fair use before you submit. A short clip used for commentary is a harder case than a full re-upload."
-      },
-      {
-        "q": "Is my name shared?",
-        "a": "YouTube says your name, primary email and the description of your work may be shared with the uploader, while your address and phone stay confidential unless requested for a lawsuit."
       }
     ],
     "sources": [
@@ -1697,18 +1521,18 @@
       "dmca-takedown-notice-template"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the YouTube link and your original. We prepare the removal request and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "someone-reposted-my-video-on-facebook",
     "kind": "answer",
     "q": "Someone reposted my video or reel on Facebook: how to report it",
-    "title": "Someone reposted my video or reel on Facebook: how to report it",
-    "description": "Your video or reel was posted again on Facebook: use Meta's copyright report, see how Meta's content protection tool fits, and what happens after you report.",
-    "short": "File Meta's copyright report for the link to the repost, as the owner or an authorized agent. Meta's own content protection tool for Reels watches Facebook and Instagram, but it is open to approved creators only. Meta says it cannot give legal advice.",
+    "title": "Someone reposted my video on Facebook: how to report it",
+    "description": "Your video or reel was reposted on Facebook. File Meta's copyright report and track it to removal.",
+    "short": "File Meta's copyright report for the link to the repost, as the owner or an authorized agent.  Meta's own content protection tool for Reels watches Facebook and Instagram, but it is open to approved creators only.",
     "sections": [
       {
         "h": "Step 1: collect the links",
@@ -1724,11 +1548,11 @@
       },
       {
         "h": "What to expect",
-        "html": "<p>Meta reviews the report and may remove the post. The poster can file a counter-notification, and the post can be restored unless you file a court action (section 512(g)).</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Meta reviews the report and may remove the post. The poster can file a counter-notification, and the post can be restored unless you file a court action (section 512(g)).</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send the Facebook link and your original. We prepare the notice, you confirm it, and we track it to a Removed receipt.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1739,10 +1563,6 @@
       {
         "q": "What if the repost is a Page with many followers?",
         "a": "Report it the same way. Size does not change the form, but save the follower count and post date for your notes."
-      },
-      {
-        "q": "Does Facebook tell me the outcome?",
-        "a": "Meta's help page lists what happens after you submit a report. Check your Support Inbox for updates."
       }
     ],
     "sources": [
@@ -1766,18 +1586,18 @@
       "how-to-file-a-dmca-takedown-on-instagram"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Facebook link and your original. We file the report and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "dmca-takedown-on-x-twitter",
     "kind": "answer",
     "q": "DMCA takedown on X (Twitter): how to report a copied video or image",
-    "title": "DMCA takedown on X (Twitter): how to report a copied video or image",
+    "title": "DMCA takedown on X (Twitter): report stolen content",
     "description": "How to file a copyright complaint on X for a reposted video, image or art: the direct link rule, what happens to the account and how to retract.",
-    "short": "File a copyright complaint through the X Help Center and give a direct link to each post, since a profile link alone is not enough. Only the rights owner or an authorized agent should file. You can also ask the account to remove the post first. X confirms by email and processes complaints in the order received.",
+    "short": "File a copyright complaint through the X Help Center and give a direct link to each post, since a profile link alone is not enough.  Only the rights owner or an authorized agent should file.",
     "sections": [
       {
         "h": "Before you file",
@@ -1793,11 +1613,11 @@
       },
       {
         "h": "Try asking first",
-        "html": "<p>X lists a direct request as an option: reply to the post or send a direct message asking for removal. That works with honest mistakes and fails with copy farms, so use judgment.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>X lists a direct request as an option: reply to the post or send a direct message asking for removal. That works with honest mistakes and fails with copy farms, so use judgment.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send the X link and your original. We prepare the complaint with a direct link to each post, you confirm it and we track the result.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1808,10 +1628,6 @@
       {
         "q": "What if someone removes the post themselves after I file?",
         "a": "X says removing the material does not by itself resolve a complaint, so check your ticket."
-      },
-      {
-        "q": "Does a quote post or a repost count?",
-        "a": "Report the post that contains your media. If it is a plain repost of the original poster's tweet, ask who owns the media."
       }
     ],
     "sources": [
@@ -1835,18 +1651,18 @@
       "what-to-do-if-someone-steals-your-artwork"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the X link and your original. We prepare the complaint and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "someone-pinned-my-work-on-pinterest",
     "kind": "answer",
     "q": "Someone pinned my work on Pinterest: how to get it taken down",
-    "title": "Someone pinned my work on Pinterest: how to get it taken down",
+    "title": "Someone pinned my work on Pinterest: how to remove it",
     "description": "Your image or art was pinned without your permission: Pinterest's copyright report, why it only removes identical pins, and what a strike does.",
-    "short": "Pinterest takes copyright reports through its reporting form or its designated agent. Only the owner or an authorized agent can file. For images, ask Pinterest to remove all Pins that contain the image. It can only remove identical copies, so resized or edited versions need their own reports.",
+    "short": "Pinterest takes copyright reports through its reporting form or its designated agent.  Only the owner or an authorized agent can file.",
     "sections": [
       {
         "h": "Know the limit",
@@ -1862,11 +1678,11 @@
       },
       {
         "h": "After the report",
-        "html": "<p>Pins removed after a report give the account holder a strike under Pinterest's repeat infringer policy, and repeat offenders can lose the account. The account can send a counter notification. If you do not tell Pinterest you filed a court or Copyright Claims Board action, the content is reinstated, which can take up to 14 business days. Pinterest does not know who owns a Pin and will not share copyright owners' details.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Pins removed after a report give the account holder a strike under Pinterest's repeat infringer policy, and repeat offenders can lose the account. The account can send a counter notification. If you do not tell Pinterest you filed a court or Copyright Claims Board action, the content is reinstated, which can take up to 14 business days. Pinterest does not know who owns a Pin and will not share copyright owners' details.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the Pin link and your original. We prepare the report, ask for all Pins with the image and track the result.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -1877,10 +1693,6 @@
       {
         "q": "What if the source website is the real thief?",
         "a": "Report the website to its host and to Google too. Removing Pins does not remove the page they point to."
-      },
-      {
-        "q": "Is saving someone's image to a board always theft?",
-        "a": "Not always: people pin their own and other people's work all the time. It is a copyright problem when you did not allow it and a commercial use or a store is involved."
       }
     ],
     "sources": [
@@ -1904,18 +1716,18 @@
       "dmca-takedown-notice-template"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Pin link and your original. We prepare the report and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "fake-account-using-my-name",
     "kind": "answer",
     "q": "Fake account using my name: how to report impersonation on TikTok, Facebook and X",
-    "title": "Fake account using my name: how to report impersonation on TikTok, Facebook and X",
+    "title": "Fake account using my name: how to report impersonation",
     "description": "When a profile uses your name or brand to sell, scam or confuse your followers: where to report on TikTok, Facebook and X, and what proof to bring.",
-    "short": "Impersonation reports are different from copyright reports: you prove the account pretends to be you or your brand. Report from the profile itself on TikTok, Facebook and X, bring your official links and screenshots, and warn your followers. Keep copyright for the photos and videos the fake copied.",
+    "short": "Impersonation reports are different from copyright reports: you prove the account pretends to be you or your brand.  Report from the profile itself on TikTok, Facebook and X, bring your official links and screenshots, and warn your followers.",
     "sections": [
       {
         "h": "Name and brand impersonation versus a copied profile",
@@ -1939,11 +1751,11 @@
       },
       {
         "h": "Tell your followers",
-        "html": "<p>Post one clear line from your real account with the real link, pin it and ask people to report the fake. Do not engage with the fake account.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Post one clear line from your real account with the real link, pin it and ask people to report the fake. Do not engage with the fake account.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the fake profile link. We prepare the impersonation report for the platform and, if it copied your photos or videos, the copyright notice too. On Pro, Emera checks for accounts using your name or face.</p>"
+        "h": "With Emera",
+        "html": "<p>Every post carries a signed C2PA record, verified humans are marked free, bots are labeled, and ranking code is public.</p>"
       }
     ],
     "faqs": [
@@ -1954,10 +1766,6 @@
       {
         "q": "Can I get the handle for myself?",
         "a": "Platforms handle handle transfers differently. Trademark holders have an easier path, and most do not hand a handle over because of a report alone."
-      },
-      {
-        "q": "What if the fake messages my followers?",
-        "a": "Tell your followers on your real account, and ask them to report the DMs. Never send money back to a fake account."
       }
     ],
     "sources": [
@@ -1985,9 +1793,9 @@
       "how-to-find-stolen-photos"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the fake profile. We prepare the reports and track each one.",
-      "label": "Report the fake free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -1996,7 +1804,7 @@
     "q": "My art was stolen by AI: what actually works",
     "title": "My art was stolen by AI: what actually works",
     "description": "AI copies of an artist's style, AI resellers and training on your work: what takedowns can reach, what Glaze does and does not do, and the honest limits.",
-    "short": "You can act on an AI output that copies a specific work of yours, a store selling it and a platform hosting it. You usually cannot stop training that already happened. Takedowns of the copies work best, Glaze and similar tools make future training harder, and the law on training is still being decided.",
+    "short": "You can act on an AI output that copies a specific work of yours, a store selling it and a platform hosting it.  You usually cannot stop training that already happened.",
     "sections": [
       {
         "h": "Three different problems",
@@ -2016,11 +1824,11 @@
       },
       {
         "h": "What we would not promise",
-        "html": "<p>No tool undoes training, and nobody can promise an AI company will delete what it learned. Spend effort where there is a copy to act on: the outputs, the listings and the accounts that sell them.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>No tool undoes training, and nobody can promise an AI company will delete what it learned. Spend effort where there is a copy to act on: the outputs, the listings and the accounts that sell them.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the link to an AI output or listing that copies your work, with your original. We prepare the takedown and track it. Emera Protect can also find more copies of what you report on the open web.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2031,14 +1839,6 @@
       {
         "q": "Is my style protected by copyright?",
         "a": "A style on its own is not. A specific piece, or a close copy of it, is."
-      },
-      {
-        "q": "Does Glaze stop all copying?",
-        "a": "No. Its makers describe it as a first step, not a permanent fix."
-      },
-      {
-        "q": "Should I stop posting online?",
-        "a": "That is your call. Cloaking, watermarking, registering and keeping originals dated lower the cost of acting later."
       }
     ],
     "sources": [
@@ -2062,9 +1862,9 @@
       "how-to-register-copyright-us"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us an AI copy or a listing selling your work. We prepare the takedown and track it.",
-      "label": "Report a copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2073,7 +1873,7 @@
     "q": "Someone is selling my designs on Etsy: how to report it",
     "title": "Someone is selling my designs on Etsy: how to report it",
     "description": "Your art or design is on an Etsy listing without your permission: Etsy's reporting portal, what you need, and what happens to the shop.",
-    "short": "Etsy takes reports from the IP owner or an authorized agent through its Reporting Portal at etsy.com/ipreporting, not a simple listing form. You register, add your work, then add the listings. Reports about shop names, usernames and some videos go to legal@etsy.com. Etsy can remove the listing and contact the seller.",
+    "short": "Etsy takes reports from the IP owner or an authorized agent through its Reporting Portal at etsy. com/ipreporting, not a simple listing form.",
     "sections": [
       {
         "h": "Before you report",
@@ -2089,11 +1889,11 @@
       },
       {
         "h": "Selling is a money case",
-        "html": "<p>A seller who made money from your design owes more than a removal. A claim letter, and for a registered work <a href=\"/answers/statutory-damages-for-copyright-infringement/\">statutory damages</a>, are the next step if the seller will not pay.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>A seller who made money from your design owes more than a removal. A claim letter, and for a registered work <a href=\"/answers/statutory-damages-for-copyright-infringement/\">statutory damages</a>, are the next step if the seller will not pay.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the Etsy listing links and your original. We prepare the report for you and track each listing to a Removed receipt. If the seller earned money from it, Get paid sends a claim letter and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2104,10 +1904,6 @@
       {
         "q": "What if they remade my design a little?",
         "a": "Etsy decides on the report you give it. A close copy still counts as a copy of your work, so show the side by side."
-      },
-      {
-        "q": "Is it expensive?",
-        "a": "The portal is free to use. A lawyer is optional."
       }
     ],
     "sources": [
@@ -2131,9 +1927,9 @@
       "print-on-demand-t-shirt-site-selling-my-design"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Etsy listing and your original. We prepare the report and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2142,7 +1938,7 @@
     "q": "Someone is selling my art on Redbubble: how to report it",
     "title": "Someone is selling my art on Redbubble: how to report it",
     "description": "Your art is on Redbubble products you did not make: how to file the notice, what to include and what happens to the seller.",
-    "short": "Redbubble handles copyright claims through a DMCA notice and takedown process. Only the rights holder or someone acting for them can file. Redbubble's help center lists a notice form, and a notice should include the listing URLs, a description of your work, ownership details, your signature and the legal statements.",
+    "short": "Redbubble handles copyright claims through a DMCA notice and takedown process.  Only the rights holder or someone acting for them can file.",
     "sections": [
       {
         "h": "Gather the evidence",
@@ -2158,11 +1954,11 @@
       },
       {
         "h": "Also check the other print shops",
-        "html": "<p>A design copied to Redbubble is usually on other print-on-demand sites too. See <a href=\"/answers/print-on-demand-t-shirt-site-selling-my-design/\">print-on-demand sites selling your design</a>.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>A design copied to Redbubble is usually on other print-on-demand sites too. See <a href=\"/answers/print-on-demand-t-shirt-site-selling-my-design/\">print-on-demand sites selling your design</a>.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the Redbubble listing links and your original. We prepare the notice, you confirm it and we track it. If the seller earned money from your art, Get paid sends a claim letter and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2173,10 +1969,6 @@
       {
         "q": "What if they traced my art?",
         "a": "A close trace is still a copy of the original, so report it."
-      },
-      {
-        "q": "Do I need a registration?",
-        "a": "No, to file a notice. A US registration matters when you want to sue for money."
       }
     ],
     "sources": [
@@ -2200,18 +1992,18 @@
       "print-on-demand-t-shirt-site-selling-my-design"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Redbubble link and your original. We prepare the notice and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "someone-selling-my-designs-on-amazon",
     "kind": "answer",
     "q": "Someone is selling my design on Amazon: how to report copyright infringement",
-    "title": "Someone is selling my design on Amazon: how to report copyright infringement",
+    "title": "Someone is selling my design on Amazon: how to report it",
     "description": "Your design is on an Amazon listing or an Amazon Merch shirt you did not make: the Report Infringement form, Brand Registry and what you need.",
-    "short": "A rights owner without a Brand Registry brand can use Amazon's Report Infringement form. File copyright and trademark in separate reports, and give the listing's ASIN and a link to your original. Brand Registry's Report a Violation tool is the faster route but needs a registered trademark.",
+    "short": "A rights owner without a Brand Registry brand can use Amazon's Report Infringement form.  File copyright and trademark in separate reports, and give the listing's ASIN and a link to your original.",
     "sections": [
       {
         "h": "What you need",
@@ -2227,11 +2019,11 @@
       },
       {
         "h": "After you file",
-        "html": "<p>Amazon reviews the report and can remove the listing. A third-party guide puts processing at 1 to 3 days, which is an estimate, not a promise. Keep copyright and trademark claims in separate reports. Amazon does not allow them to be combined.</p><p>A copyright notice under <a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a> needs a signature, the work you own, the material to remove with enough detail to find it, your contact details, a good-faith statement that the use is not authorized and a statement, under penalty of perjury, that your information is accurate and you own the work or act for the owner. Knowingly lying in a notice can make you liable for damages (section 512(f)). The <a href=\"/answers/dmca-takedown-notice-template/\">template</a> has all six.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Amazon reviews the report and can remove the listing. A third-party guide puts processing at 1 to 3 days, which is an estimate, not a promise. Keep copyright and trademark claims in separate reports. Amazon does not allow them to be combined.</p><p>A copyright notice under <a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a> needs a signature, the work you own, the material to remove with enough detail to find it, your contact details, a good-faith statement that the use is not authorized and a statement, under penalty of perjury, that your information is accurate and you own the work or act for the owner. Knowingly lying in a notice can make you liable for damages (section 512(f)). The <a href=\"/answers/dmca-takedown-notice-template/\">template</a> has all six.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the Amazon listing link and your original. We prepare the report, you confirm it and we track it. If the seller earned money from your design, Get paid sends a claim letter and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2242,10 +2034,6 @@
       {
         "q": "What if I sell the same design on Amazon myself?",
         "a": "Brand your listing, keep dated originals and report the copy. Amazon decides on the evidence you give it."
-      },
-      {
-        "q": "Will Amazon tell the seller who reported?",
-        "a": "Check the form's wording before you submit."
       }
     ],
     "sources": [
@@ -2269,18 +2057,18 @@
       "how-to-register-copyright-us"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Amazon listing and your original. We prepare the report and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "someone-selling-my-designs-on-temu-or-shein",
     "kind": "answer",
     "q": "Someone is selling my design on Temu or Shein: how to report it",
-    "title": "Someone is selling my design on Temu or Shein: how to report it",
+    "title": "Someone is selling my design on Temu or Shein",
     "description": "Your design appears on a Temu or Shein product: each site's IP portal, what a copyright notice needs and the one catch about which country's rights count.",
-    "short": "Both Temu and Shein take reports from the rights owner or an authorized agent through their own IP portals, not the Report This Item button. Temu prefers its IP Portal for DMCA notices. Shein's portal needs an account first, and the right you rely on must be in force in the country where the infringement is reported.",
+    "short": "Both Temu and Shein take reports from the rights owner or an authorized agent through their own IP portals, not the Report This Item button.  Temu prefers its IP Portal for DMCA notices.",
     "sections": [
       {
         "h": "Temu",
@@ -2296,11 +2084,11 @@
       },
       {
         "h": "Expect more than one copy",
-        "html": "<p>Items on these sites are often listed by many sellers using the same stolen image. Report each listing, and keep the images with their dates.</p><p>A copyright notice under <a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a> needs a signature, the work you own, the material to remove with enough detail to find it, your contact details, a good-faith statement that the use is not authorized and a statement, under penalty of perjury, that your information is accurate and you own the work or act for the owner. Knowingly lying in a notice can make you liable for damages (section 512(f)). The <a href=\"/answers/dmca-takedown-notice-template/\">template</a> has all six.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Items on these sites are often listed by many sellers using the same stolen image. Report each listing, and keep the images with their dates.</p><p>A copyright notice under <a href=\"https://www.law.cornell.edu/uscode/text/17/512\">17 U.S.C. 512(c)(3)</a> needs a signature, the work you own, the material to remove with enough detail to find it, your contact details, a good-faith statement that the use is not authorized and a statement, under penalty of perjury, that your information is accurate and you own the work or act for the owner. Knowingly lying in a notice can make you liable for damages (section 512(f)). The <a href=\"/answers/dmca-takedown-notice-template/\">template</a> has all six.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us the product links and your original. We prepare the notice for each portal and track each listing to a Removed receipt.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2311,10 +2099,6 @@
       {
         "q": "Can I report if I am not the artist but the licensee?",
         "a": "Only if the license lets you enforce it, or the artist authorizes you in writing."
-      },
-      {
-        "q": "Will they pay me?",
-        "a": "Takedown notices do not pay anything. A claim letter or a lawsuit is a separate step."
       }
     ],
     "sources": [
@@ -2338,18 +2122,18 @@
       "how-to-find-stolen-photos"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Temu or Shein link and your original. We prepare the notice and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "print-on-demand-t-shirt-site-selling-my-design",
     "kind": "answer",
     "q": "A print-on-demand site is selling my design on T-shirts: what to do",
-    "title": "A print-on-demand site is selling my design on T-shirts: what to do",
+    "title": "Print-on-demand site selling my design: what to do",
     "description": "A T-shirt or mug site is selling your design: find every shop, send a copyright notice to the site's host and the print provider, and plan the money claim.",
-    "short": "Print-on-demand sites run on user uploads, so a stolen design usually appears on many shops at once. Report each listing to the site through its copyright process, find the print provider behind it and ask the web host or payment provider too if the site ignores you. Every legal site has a designated agent for these notices.",
+    "short": "Print-on-demand sites run on user uploads, so a stolen design usually appears on many shops at once.  Report each listing to the site through its copyright process, find the print provider behind it and ask the web host or payment provider too if the site ignores you.",
     "sections": [
       {
         "h": "Find every copy",
@@ -2365,11 +2149,11 @@
       },
       {
         "h": "Then the money",
-        "html": "<p>Sellers who sold shirts with your design earned from it. See <a href=\"/answers/how-much-can-you-sue-for-copyright-infringement/\">how much you can sue for</a> and <a href=\"/answers/copyright-small-claims-court/\">copyright small claims</a>. A registration before the copying began raises what a court can award.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Sellers who sold shirts with your design earned from it. See <a href=\"/answers/how-much-can-you-sue-for-copyright-infringement/\">how much you can sue for</a> and <a href=\"/answers/copyright-small-claims-court/\">copyright small claims</a>. A registration before the copying began raises what a court can award.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Send us each listing link and your original. We prepare a notice for each site and track every one. Get paid sends a claim letter where the seller earned money, and you keep up to 80% of what is recovered.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2380,10 +2164,6 @@
       {
         "q": "Do I report the shop or the product?",
         "a": "Report each product link. Say in the notice that the shop sells many copies if you found them."
-      },
-      {
-        "q": "Will taking one down stop the rest?",
-        "a": "Often not. Copy sellers reupload. Keep a log of accounts and dates."
       }
     ],
     "sources": [
@@ -2407,18 +2187,18 @@
       "someone-selling-my-designs-on-amazon"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the listings and your original. We prepare each notice and track it.",
-      "label": "Report the listings free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "copyright-claim-on-instagram",
     "kind": "answer",
     "q": "Copyright claim on Instagram: file one, or answer one you received",
-    "title": "Copyright claim on Instagram: file one, or answer one you received",
+    "title": "Copyright claim on Instagram: file or dispute one",
     "description": "Two sides of an Instagram copyright claim: how to file one on a post that copies you, and what to do when someone filed one against you.",
-    "short": "To file: use Instagram's copyright report form as the owner or an authorized agent. To answer one: follow the appeal or counter-notification link in the message Instagram sent you, and only use it if you believe the removal was a mistake. A counter-notification is a formal legal step, not a second request.",
+    "short": "To file: use Instagram's copyright report form as the owner or an authorized agent.  To answer one: follow the appeal or counter-notification link in the message Instagram sent you, and only use it if you believe the removal was a mistake.",
     "sections": [
       {
         "h": "If you want to file a claim",
@@ -2426,15 +2206,15 @@
       },
       {
         "h": "If you got a copyright claim",
-        "html": "<ol><li>Read the message. It says what was removed and what you can do.</li><li>Use the link in that message for the appeal or counter-notification. Instagram says the form must be reached from the link sent to your account, or it cannot process it. The <a href=\"https://help.instagram.com/contact/3504278336481044\">U.S. copyright appeal form</a> is where that link leads.</li><li>Counter-notify only if you believe the removal was a mistake or misidentification, for example the music or video is yours or licensed. It is a legal statement under penalty of perjury.</li></ol>"
+        "html": "<ol><li>Read the message. It says what was removed and what you can do.</li><li>Use the link in that message for the appeal or counter-notification. Instagram says the form must be reached from the link sent to your account, or it cannot process it. The <a href=\"https://help.instagram.com/contact/3504278336481044\">U.S. Copyright appeal form</a> is where that link leads.</li><li>Counter-notify only if you believe the removal was a mistake or misidentification, for example the music or video is yours or licensed. It is a legal statement under penalty of perjury.</li></ol>"
       },
       {
         "h": "What happens after a counter-notification",
-        "html": "<p>Instagram forwards a valid counter-notification to the person who reported, and your contact details go with it. If they do not file a court action, the content can be restored. Content restored this way is not counted against you if your account is reviewed for repeat infringement.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>Instagram forwards a valid counter-notification to the person who reported, and your contact details go with it. If they do not file a court action, the content can be restored. Content restored this way is not counted against you if your account is reviewed for repeat infringement.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Filing is the same as any copy: send Emera the link and your original and we prepare the notice. For a claim against you, we cannot respond for you, so talk to a lawyer if the stakes are high.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2445,10 +2225,6 @@
       {
         "q": "What if the claim is about a song?",
         "a": "Check whether the song was licensed in Instagram's music library. A different rule applies to music you add from outside the app."
-      },
-      {
-        "q": "Can someone falsely claim my work?",
-        "a": "Yes. A knowingly false notice can make the sender liable (section 512(f)). Counter-notify if you have the rights."
       }
     ],
     "sources": [
@@ -2476,18 +2252,18 @@
       "dmca-takedown-notice-template"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the Instagram link and your original. We prepare the claim and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
     "slug": "copyright-claim-on-tiktok",
     "kind": "answer",
     "q": "Copyright claim on TikTok: file one, or answer one you received",
-    "title": "Copyright claim on TikTok: file one, or answer one you received",
+    "title": "Copyright claim on TikTok: file or dispute one",
     "description": "How to file a copyright claim on TikTok against a copy, and what to do when a claim removed your own video: the counter-notification step.",
-    "short": "To file: use TikTok's copyright report form as the owner or an authorized agent. To answer one: use TikTok's counter notification form only if you believe the claim was a mistake. TikTok's policy warns that missing information can lead to a counter-notification being denied and that false reports can create liability.",
+    "short": "To file: use TikTok's copyright report form as the owner or an authorized agent.  To answer one: use TikTok's counter notification form only if you believe the claim was a mistake.",
     "sections": [
       {
         "h": "If you want to file a claim",
@@ -2499,11 +2275,11 @@
       },
       {
         "h": "Strikes",
-        "html": "<p>TikTok has a repeat infringer policy and accounts that keep infringing can be banned. TikTok does not publish how many strikes lead to a ban.</p><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<p>TikTok has a repeat infringer policy and accounts that keep infringing can be banned. TikTok does not publish how many strikes lead to a ban.</p><p>General information, not legal advice.</p>"
       },
       {
-        "h": "How Emera handles this",
-        "html": "<p>Filing is the same as any copy: send Emera the TikTok link and your original. For a claim against you, ask a lawyer if the account or money is at stake.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2514,10 +2290,6 @@
       {
         "q": "Does deleting the video clear the claim?",
         "a": "Check the notice. Deleting the video yourself does not necessarily cancel a strike."
-      },
-      {
-        "q": "Can someone file a claim to harm me?",
-        "a": "A knowingly false notice is a legal risk for the sender (section 512(f))."
       }
     ],
     "sources": [
@@ -2541,9 +2313,9 @@
       "song-used-without-permission"
     ],
     "cta": {
-      "h": "Skip the form",
-      "p": "Send us the TikTok link and your original. We prepare the claim and track it.",
-      "label": "Report the copy free"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2552,7 +2324,7 @@
     "q": "Content protection for video creators",
     "title": "Content protection for video creators",
     "description": "Where reposts of videos show up, how to save the proof and how to take them down on TikTok, Instagram, YouTube and the open web.",
-    "short": "Video gets re-uploaded whole, cropped, mirrored and inside compilations. Keep your project file and first-post date, report each copy through the platform's copyright form and ask for payment when a business used it. Emera Protect files the takedowns and tracks them.",
+    "short": "Video gets re-uploaded whole, cropped, mirrored and inside compilations. Keep your project file and first-post date, report each copy through the platform's copyright form and ask for payment when a business used it.",
     "sections": [
       {
         "h": "Where video creators work gets taken",
@@ -2560,15 +2332,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check the same clip on the other platforms: reposters post to several</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check the same clip on the other platforms: reposters post to several</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Post the original first on a channel you control, with the date visible</li><li>Keep the project file and raw takes</li><li>Register the best work (<a href=\"/answers/how-to-register-copyright-us/\">US registration</a>) before copies appear</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2598,9 +2370,9 @@
       "someone-reposted-my-video-on-tiktok"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your video you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2609,7 +2381,7 @@
     "q": "Content protection for illustrators and artists",
     "title": "Content protection for illustrators and artists",
     "description": "Where art gets copied: print-on-demand shops, AI outputs, reposts without credit. What to do and what Emera Protect does.",
-    "short": "Art gets copied onto shirts, into AI outputs and onto reposts with the credit cropped out. Report listings through the store's notice process, report reposts through the platform and keep dated originals. Registering your work raises what a court can award.",
+    "short": "Art gets copied onto shirts, into AI outputs and onto reposts with the credit cropped out.  Report listings through the store's notice process, report reposts through the platform and keep dated originals.",
     "sections": [
       {
         "h": "Where illustrators and artists work gets taken",
@@ -2617,15 +2389,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check the stores: a repost is often also a shirt</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check the stores: a repost is often also a shirt</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Keep layered files with dates, they prove you made it</li><li>Sign the image where a crop cannot remove it</li><li>Think about <a href=\"/answers/my-art-was-stolen-by-ai/\">Glaze for work you post online</a> and register the best pieces</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2655,9 +2427,9 @@
       "someone-selling-my-designs-on-etsy"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your artwork you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2666,7 +2438,7 @@
     "q": "Content protection for photographers",
     "title": "Content protection for photographers",
     "description": "Where photos get used without a license: sites, stores, social posts, AI. What to do, and how a license fee claim works.",
-    "short": "Photos get used by blogs, businesses and stores with no license. Find uses with a reverse image search, ask the site to remove it or pay, and send a copyright notice to its host. A US registration before the use is what makes a lawsuit worth it.",
+    "short": "Photos get used by blogs, businesses and stores with no license.  Find uses with a reverse image search, ask the site to remove it or pay, and send a copyright notice to its host.",
     "sections": [
       {
         "h": "Where photographers work gets taken",
@@ -2674,15 +2446,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Find the page's host and send the notice to the host too, not only the site</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Find the page's host and send the notice to the host too, not only the site</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Keep raw files and metadata, they prove who shot it</li><li>Put contact details in the file metadata</li><li><a href=\"/answers/how-to-register-copyright-us/\">Register</a> your best photos, and in groups to save money</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2716,9 +2488,9 @@
       "statutory-damages-for-copyright-infringement"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your photo you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2727,7 +2499,7 @@
     "q": "Content protection for designers",
     "title": "Content protection for designers",
     "description": "Where designs get copied: knockoff shops, templates, mockups. What to do and what each notice needs.",
-    "short": "Designs get copied into knockoff products, template marketplaces and ads. Report each listing to the store, send a notice to its host and print provider, and keep dated source files. Copyright covers the design as drawn, a trademark covers a brand name.",
+    "short": "Designs get copied into knockoff products, template marketplaces and ads.  Report each listing to the store, send a notice to its host and print provider, and keep dated source files.",
     "sections": [
       {
         "h": "Where designers work gets taken",
@@ -2735,15 +2507,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Send the same notice to the print provider behind the product</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Send the same notice to the print provider behind the product</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Keep source files with version history</li><li>Mark delivered files and send previews, not finals</li><li><a href=\"/answers/how-to-register-copyright-us/\">Register</a> signature designs, and a trademark covers a brand name</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2768,14 +2540,15 @@
     ],
     "checked": "2026-11-26",
     "related": [
+      "copyright-representation-for-creatives",
       "someone-selling-my-designs-on-amazon",
       "print-on-demand-t-shirt-site-selling-my-design",
       "how-to-register-copyright-us"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your design you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2784,7 +2557,7 @@
     "q": "Content protection for musicians",
     "title": "Content protection for musicians",
     "description": "Where songs get used without permission: videos, ads, re-uploads, AI covers. What to do and which rights you own.",
-    "short": "Songs get used in videos and ads, re-uploaded as audio and cloned by AI. Know whether you own the recording, the composition or both, document the exact use, and report it. A business that used the song to sell something is the case for a license fee.",
+    "short": "Songs get used in videos and ads, re-uploaded as audio and cloned by AI.  Know whether you own the recording, the composition or both, document the exact use, and report it.",
     "sections": [
       {
         "h": "Where musicians work gets taken",
@@ -2792,15 +2565,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check which right is yours: the recording, the composition or both</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check which right is yours: the recording, the composition or both</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Keep session files and dated bounces</li><li>Register the recording and the composition</li><li>Know who owns what if a label or publisher is involved</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2830,9 +2603,9 @@
       "copyright-claim-on-instagram"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your song you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   },
   {
@@ -2841,7 +2614,7 @@
     "q": "Content protection for tattoo artists",
     "title": "Content protection for tattoo artists",
     "description": "Where tattoo flash and designs get copied: other shops, stores, reposts. What to do and what copyright covers.",
-    "short": "Flash sheets and custom designs get reposted by other shops, sold on shirts and stickers and copied by AI. A design you drew is your copyright even when the tattoo is on a client, so report copies like any art. A client's rights to the tattoo on their skin are a separate matter.",
+    "short": "Flash sheets and custom designs get reposted by other shops, sold on shirts and stickers and copied by AI.  A design you drew is your copyright even when the tattoo is on a client, so report copies like any art.",
     "sections": [
       {
         "h": "Where tattoo artists work gets taken",
@@ -2849,15 +2622,15 @@
       },
       {
         "h": "What to do when you find a copy",
-        "html": "<ol><li>Save the link, a screenshot or screen recording and the date</li><li>Keep your original with its date: the file, the project folder, the first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check for the same design on shirts and stickers</li><li>If the copier earned money, ask to be paid</li></ol><p>This page is general information, not legal advice. For your own case, talk to a copyright lawyer.</p>"
+        "html": "<ol><li>Save the URL, a screenshot and the date</li><li>Keep your dated original file or first post</li><li>Report it to the platform with its copyright form (<a href=\"/answers/dmca-takedown-notice-template/\">template</a>)</li><li>Check for the same design on shirts and stickers</li><li>If the copier earned money, ask to be paid</li></ol><p>General information, not legal advice.</p>"
       },
       {
         "h": "Protect it before it gets taken",
         "html": "<ul><li>Date your sketches and keep the originals</li><li>Put your name where a crop cannot remove it</li><li>Put ownership in your client forms, and register signature flash</li></ul>"
       },
       {
-        "h": "What Emera Protect does",
-        "html": "<p>Report any copy free and we file the takedown and track it to a Removed receipt. The Creator plan is $10 a month and watches up to 100 posts weekly; Pro is $100 a month with unlimited posts checked daily, fake accounts using your name or face and automatic filing. Get paid sends a claim letter and partner US copyright lawyers sue if the copier does not pay: no win, no fee, and you keep up to 80%. Checks cover the open web and what you report.</p>"
+        "h": "Free representation with Emera",
+        "html": "<p><a href=\"/protect/\">Emera Protect</a> acts as your free takedown agent: monthly open-web scans on 10 posts, one-tap notices, and no-win no-fee recovery with US partner lawyers (50/50 Free, 80% yours on paid plans).</p>"
       }
     ],
     "faqs": [
@@ -2887,9 +2660,123 @@
       "someone-selling-my-designs-on-redbubble"
     ],
     "cta": {
-      "h": "Protect what you make",
-      "p": "Send us one copy of your tattoo design you found. We file the takedown for free and show every step.",
-      "label": "Start a free report"
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
+    }
+  },
+  {
+    "slug": "free-representation-for-creators",
+    "kind": "answer",
+    "q": "Free representation for creators: how to protect your work",
+    "title": "Free representation for creators: how it works",
+    "description": "Big studios have agents and lawyers. AI and software now give independent creators free representation to spot copies, file takedowns and recover money.",
+    "short": "Free representation means authorizing a takedown agent to act for you when people steal your work. Using AI and software, Emera scans your 10 newest posts monthly on the open web, files DMCA takedowns as your agent and works with partner US copyright lawyers to go after commercial infringers on a no-win, no-fee basis.",
+    "sections": [
+      {
+        "h": "Why representation used to cost thousands",
+        "html": "<p>Major studios, labels and agencies pay retainers for monitoring software and legal teams. Independent video creators, artists, designers and musicians had to hunt down copies by hand, fill out a different form on every platform and pay hourly legal fees just to send a demand letter.</p>"
+      },
+      {
+        "h": "How AI-powered representation works",
+        "html": "<ol><li><strong>Sign your originals:</strong> upload or link your work so each piece carries a dated C2PA record.</li><li><strong>Automated open-web watch:</strong> software checks the open web for matches, alongside copies you or your fans report from inside social apps.</li><li><strong>Agent takedowns:</strong> with your one-tap authorization under <a href=\"https://www.law.cornell.edu/uscode/text/17/512\" rel=\"noopener\">17 U.S.C. 512</a>, Emera files notices with the host and rechecks daily until you get a Removed receipt.</li><li><strong>Money recovery:</strong> when a business profited from your work, we send a claim. If they refuse to pay, partner US copyright lawyers can take it to court, no win no fee.</li></ol><p>General information, not legal advice. Emera is your authorized takedown agent, not a law firm.</p>"
+      },
+      {
+        "h": "What Free covers vs paid plans",
+        "html": "<ul><li><strong>Free ($0):</strong> 10 newest posts scanned monthly, one-tap takedowns, fan-spotted reports, 50/50 split on money recovered.</li><li><strong>Creator ($10/mo):</strong> 100 posts scanned weekly, unlimited takedowns, you keep 80% of recoveries.</li><li><strong>Pro ($100/mo):</strong> unlimited posts scanned daily, full-clip video checks, fake-account watch on your name or face, auto-filing, you keep 80%.</li></ul>"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Emera a law firm?",
+        "a": "No. Emera acts as your authorized agent for copyright notices and claims. When a US case needs court action, partner copyright lawyers handle litigation."
+      },
+      {
+        "q": "Do I give up ownership of my work?",
+        "a": "No. You keep 100% of your rights and can turn off representation any time in one tap."
+      },
+      {
+        "q": "Do I need a credit card for free representation?",
+        "a": "No. Sign in with your email and opt in to Emera Protect."
+      }
+    ],
+    "sources": [
+      {
+        "label": "17 U.S.C. 512, DMCA takedown agent authorization (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/17/512"
+      },
+      {
+        "label": "17 U.S.C. 504, copyright remedies and damages (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/17/504"
+      }
+    ],
+    "checked": "2026-12-03",
+    "related": [
+      "copyright-representation-for-creatives",
+      "what-to-do-if-someone-steals-your-artwork",
+      "how-much-can-you-sue-for-copyright-infringement"
+    ],
+    "cta": {
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
+    }
+  },
+  {
+    "slug": "copyright-representation-for-creatives",
+    "kind": "answer",
+    "q": "Copyright representation for creatives and independent pros",
+    "title": "Copyright representation for creatives and pros",
+    "description": "How illustrators, designers, photographers, musicians and video pros get copyright representation without a retainer, via AI and takedown agents.",
+    "short": "Independent creatives do not need a $4,000/month agency retainer to enforce copyright. Under US law (17 U.S.C. 512), you can authorize an agent to file takedowns on your behalf, and contingency copyright lawyers handle commercial claims with no upfront fee.",
+    "sections": [
+      {
+        "h": "Who needs copyright representation",
+        "html": "<ul><li><strong>Designers and illustrators</strong> whose work shows up on print-on-demand shirts, Etsy, Amazon or Temu.</li><li><strong>Photographers</strong> whose images appear in brand ads, blogs and commercial listings without a license.</li><li><strong>Video creators and musicians</strong> whose reels, clips or tracks are re-uploaded or dropped into ads.</li><li><strong>Independent professionals</strong> dealing with fake accounts using their name or face.</li></ul>"
+      },
+      {
+        "h": "Takedown agent vs copyright lawyer",
+        "html": "<p>A takedown agent handles volume: spotting copies on the open web, verifying matches against your signed original, filing DMCA notices and chasing removals to a receipt. A copyright lawyer steps in when an infringer made real money and refuses to settle, or when a case goes to federal court or the <a href=\"/answers/copyright-small-claims-court/\">Copyright Claims Board</a>.</p><p>General information, not legal advice.</p>"
+      },
+      {
+        "h": "Free representation with Emera",
+        "html": "<p>Sign in and turn on <a href=\"/protect/\">Emera Protect</a> for free representation. AI scans your 10 newest posts monthly on the open web, we file takedowns as your authorized agent, and partner US copyright lawyers pursue commercial recoveries on a no-win, no-fee split (50/50 on Free, 80% yours on paid plans).</p>"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does representation work outside the US?",
+        "a": "Takedowns work globally with major hosts and platforms. Money recovery with partner lawyers starts with US cases first."
+      },
+      {
+        "q": "Should I register my work with the US Copyright Office?",
+        "a": "Yes for high-value work. Registration is not required for takedowns, but timely US registration lets you claim statutory damages up to $150,000 per willful infringement under 17 U.S.C. 504."
+      }
+    ],
+    "sources": [
+      {
+        "label": "U.S. Copyright Office: Registration Portal",
+        "url": "https://www.copyright.gov/registration/"
+      },
+      {
+        "label": "17 U.S.C. 504, remedies for infringement (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/17/504"
+      },
+      {
+        "label": "17 U.S.C. 512, takedown notices (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/17/512"
+      }
+    ],
+    "checked": "2026-12-03",
+    "related": [
+      "free-representation-for-creators",
+      "how-to-register-copyright-us",
+      "copyright-small-claims-court"
+    ],
+    "cta": {
+      "h": "Get free representation",
+      "p": "Sign in, turn it on, no card. We watch your 10 newest posts and file takedowns as your agent.",
+      "label": "Get free representation"
     }
   }
 ]

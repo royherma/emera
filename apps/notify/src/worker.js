@@ -212,7 +212,7 @@ async function sendCase(env, r) {
 }
 
 const PLAN_PRICE = { creator: "$10/mo", pro: "$100/mo" };
-const userOf = (env, id) => (id ? env.API_DB.prepare("SELECT email, handle FROM users WHERE id = ?").bind(id).first() : null);
+const userOf = (env, id) => (id ? env.API_DB.prepare("SELECT email, handle, protect_instagram_url, protect_note FROM users WHERE id = ?").bind(id).first() : null);
 const ago = (from, to) => { const d = Math.round((to - from) / 86400000); return d <= 0 ? "same day" : `${d} day${d === 1 ? "" : "s"}`; };
 
 async function sendPlanEvent(env, r) {
@@ -220,10 +220,15 @@ async function sendPlanEvent(env, r) {
   const email = u?.email || r.email;
   if (r.kind === "opt_in") {
     const on = await env.API_DB.prepare("SELECT COUNT(*) AS n FROM users WHERE protect_opt_in_at IS NOT NULL").first();
+    const rows = [
+      u?.protect_instagram_url && `📸 Instagram: <${u.protect_instagram_url}|${esc(u.protect_instagram_url.replace(/^https?:\/\//, ""))}>`,
+      u?.protect_note && `💬 ${esc(u.protect_note)}`,
+    ].filter(Boolean);
     return slack(env, {
       icon: "🛡️",
-      title: "Turned on free protection",
+      title: "Turned on free representation",
       detail: u?.handle ? `*@${esc(u.handle)}*` : esc(email || "?"),
+      rows,
       facts: [esc(email || ""), `*${on?.n ?? "?"}* protected accounts`, stamp(r.created_at)],
       links: [profileLink(env, u?.handle), adminLink(env)],
       test: isTest(env, email),
