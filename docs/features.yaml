@@ -474,8 +474,8 @@ features:
     usage: "Saving is how people keep references and ideas"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: partial, bluesky: partial, cara: yes, pixelfed: yes, vsco: yes}
     emera:
-      twist: "Private by default"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Private and never counted: the author is not told and nobody sees a total"
+      maps_to: {screens: ["/saved"], endpoints: ["POST /v1/posts/:id/save", "DELETE /v1/posts/:id/save", "GET /v1/me/saved"], stories: []}
       help_wanted: true
       effort: M
   - id: jobs-board

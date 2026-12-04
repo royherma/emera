@@ -85,7 +85,7 @@ const posts: Post[] = seeds.map(([handle, caption, w, h, ago, kind], i) => {
     likeCount: 0,
     commentCount: 0,
     viewCount: 0,
-    viewer: { liked: false },
+    viewer: { liked: false, saved: false },
     media: [makeMedia(handle, w * 400, h * 400, photoFor[id] ? "image" : (kind ?? "image"), photoFor[id] ? `mock:photo/${photoFor[id]}` : `mock:art/${id}`, createdAt)],
   };
 });
@@ -159,6 +159,7 @@ const pageOf = (handles: string[], cursor?: string | null): UserPage => {
 };
 
 const likes = new Map<string, Set<string>>();
+const saves = new Map<string, Map<string, number>>();
 const views = new Map<string, Map<string, number>>();
 const plays = new Map<string, number>();
 const VIEW_RULE = "A view is one signed-in person who watched at least 2 seconds with half the video on screen. Each person counts once and the maker's own plays don't count. Watching again a minute or more later adds a play to that person's row, not a view.";
@@ -191,7 +192,7 @@ seedComments.forEach(([i, handle, body, ago, parentId], n) => {
 
 const view = (p: Post): Post => {
   const me = token ? sessions.get(token) : undefined;
-  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, viewer: { liked: !!me && !!likes.get(p.id)?.has(me) } };
+  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, viewer: { liked: !!me && !!likes.get(p.id)?.has(me), saved: !!me && !!saves.get(me)?.has(p.id) } };
 };
 
 const userById = (id: string) => [...users.values()].find((u) => u.id === id)!;
@@ -369,7 +370,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const id = `p_${++counter}`;
     const media = pending.filter((m) => mediaIds.includes(m.id)).map((m) => ({ ...m, alt: alt?.[m.id]?.trim() ?? "" }));
     if (!media.length) throw new ApiError("bad_request", "Add at least one photo or video.");
-    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, viewer: { liked: false } };
+    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, viewer: { liked: false, saved: false } };
     posts.unshift(post);
     return view(post);
   },
@@ -604,6 +605,27 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     set?.delete(me.id);
     return { liked: false, likeCount: set?.size ?? 0 };
   },
+  async save(postId) {
+    await wait(120);
+    const me = current();
+    if (!posts.some((p) => p.id === postId)) throw new ApiError("not_found", "That post isn't here anymore.");
+    const mine = saves.get(me.id) ?? new Map<string, number>();
+    if (!mine.has(postId)) mine.set(postId, Date.now());
+    saves.set(me.id, mine);
+    return { saved: true };
+  },
+  async unsave(postId) {
+    await wait(120);
+    saves.get(current().id)?.delete(postId);
+    return { saved: false };
+  },
+  async saved(cursor) {
+    await wait();
+    const me = current();
+    const mine = [...(saves.get(me.id) ?? [])].sort((a, b) => b[1] - a[1]).map(([id]) => posts.find((p) => p.id === id)).filter((p): p is Post => !!p && !blocked.has(handleOf(p.author)));
+    const start = cursor ? Number(cursor) : 0;
+    return { posts: mine.slice(start, start + 24).map(view), cursor: start + 24 < mine.length ? String(start + 24) : null };
+  },
   async view(postId) {
     await wait(60);
     const me = current();
@@ -711,7 +733,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       if (imported.has(it.id)) continue;
       const src = posts.find((p) => `mock:${p.id}` === it.id)!;
       const id = `p_${++counter}`;
-      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewer: { liked: false } });
+      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewer: { liked: false, saved: false } });
       imported.add(it.id);
       n++;
     }
