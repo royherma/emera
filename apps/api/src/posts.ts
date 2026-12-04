@@ -7,6 +7,7 @@ import { feedFilter, viewerOf } from './viewer';
 import { indexPostStatement } from './search';
 import { decodeCursor, encodeCursor, loadPosts, userJson, usersJson, type PostRow } from './serialize';
 import { capDailyPosts } from './limits';
+import { writeAltText } from './alttext';
 
 const PAGE = 24;
 
@@ -74,7 +75,12 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
     indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
   ]);
   const row = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
-  return c.json({ post: (await loadPosts(c, [row]))[0] }, 201);
+  const post = (await loadPosts(c, [row]))[0];
+  if (c.env.AI) {
+    const job = writeAltText(c.env, id);
+    try { c.executionCtx.waitUntil(job); } catch { await job; }
+  }
+  return c.json({ post }, 201);
 });
 
 postRoutes.get('/v1/posts/:id', async (c) => {
