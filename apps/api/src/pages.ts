@@ -56,6 +56,16 @@ h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
 .tile .play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--bg);background:var(--ink)}
+.tile.sens img,.tile.sens .play{filter:blur(22px);transform:scale(1.15)}
+.tile .sl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;background:rgba(14,10,8,.25)}
+.sens{position:relative;margin:0 auto 12px;overflow:hidden;border-radius:12px}
+.sens input{position:absolute;opacity:0;width:0;height:0}
+.sens .wrap{filter:blur(32px);pointer-events:none;transform:scale(1.08)}
+.sens .wrap .media{margin:0 auto}
+.sens label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;background:rgba(14,10,8,.3);cursor:pointer}
+.sens input:checked~.wrap{filter:none;pointer-events:auto;transform:none}
+.sens input:checked~label{display:none}
+.aitag{display:inline-block;margin:0 0 8px;color:var(--soft);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
 .empty{color:var(--soft);text-align:center;padding:48px 0}
 .post{max-width:720px;margin:0 auto}
 .post .media{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;display:block;height:auto;max-width:100%;margin:0 auto 12px;border-radius:12px;background:#140f0b;object-fit:contain}
@@ -137,7 +147,8 @@ function tile(p: Post) {
     ? `<img src="${esc(pic.url)}" width="${pic.width}" height="${pic.height}" alt="${m.alt ? esc(trim(m.alt, 120)) : label}" loading="lazy">${m.kind === 'video' ? '<span class="badge">▶</span>' : ''}`
     : `<span class="play">▶</span>`;
   const badge = p.media.length > 1 ? `<span class="badge">${p.media.length}</span>` : '';
-  return `<a class="tile" href="/p/${esc(p.id)}">${inner}${badge}</a>`;
+  const sens = p.labels.sensitive;
+  return `<a class="tile${sens ? ' sens' : ''}" href="/p/${esc(p.id)}">${inner}${badge}${sens ? '<span class="sl">Sensitive</span>' : ''}</a>`;
 }
 
 export function notFoundPage(message = 'We could not find that page.') {
@@ -234,21 +245,24 @@ pages.get('/p/:id', async (c) => {
   const mediaHtml = post.media.map((m) => m.kind === 'image'
     ? `<img class="media" src="${esc(m.url)}" width="${m.width}" height="${m.height}" style="${fitted(m)}" draggable="false" alt="${esc(m.alt || trim(post.caption || `Photo by @${a.handle}`, 120))}">`
     : `<video class="media" src="${esc(m.url)}"${m.posterUrl ? ` poster="${esc(m.posterUrl)}"` : ''} width="${m.width}" height="${m.height}" style="${fitted(m)}"${m.alt ? ` aria-label="${esc(m.alt)}"` : ''} controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata">${m.captionsUrl ? `<track kind="captions" src="${esc(m.captionsUrl)}" label="Captions">` : ''}</video>`).join('');
+  const mediaBlock = post.labels.sensitive
+    ? `<div class="sens"><input type="checkbox" id="sv" aria-label="Show sensitive post"><div class="wrap">${mediaHtml}</div><label for="sv">Sensitive</label></div>`
+    : mediaHtml;
   const proof = first?.proof;
   const transcript = await transcriptOf(c, post.media);
   const proofHtml = proof?.sha256
     ? `<div class="proof"><strong>Proof of origin.</strong> Uploaded by @${esc(proof.signer)} on ${esc(day(proof.signedAt!))}, signed by ${esc(BRAND.name)}.<br><code>sha256 ${esc(proof.sha256)}</code></div>`
     : '';
-  const body = `<article class="post">${mediaHtml}
+  const body = `<article class="post">${mediaBlock}
 <a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b><span>@${esc(a.handle)}</span></div></a>
-${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
+${post.labels.aiMade ? '<p class="aitag">Made with AI</p>' : ''}${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
   const snippet = post.caption ? trim(post.caption.replace(/\s+/g, ' '), 90) : '';
   return layout({
     title: snippet ? `${snippet} - ${name} on ${BRAND.name}` : `A post by ${name} on ${BRAND.name}`,
     description: post.caption ? trim(post.caption.replace(/\s+/g, ' '), 200) : `Shared by @${a.handle} on ${BRAND.name}. ${BRAND.tagline}`,
     url: post.url,
     image: { url: `${post.url}/card.png`, width: 1200, height: 630 },
-    video: post.media.find((m) => m.kind === 'video'),
+    video: post.labels.sensitive ? undefined : post.media.find((m) => m.kind === 'video'),
     type: 'article',
     extraHead: postLd(post, name, transcript, siteOrigin(c)) + `<link rel="alternate" type="application/json+oembed" href="${esc(`${siteOrigin(c)}/oembed?format=json&url=${encodeURIComponent(post.url)}`)}" title="${esc(`${name} on ${BRAND.name}`)}">`,
   }, body);

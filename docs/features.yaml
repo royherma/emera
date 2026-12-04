@@ -251,8 +251,8 @@ features:
     usage: "Lets people choose what they open"
     platforms: {instagram: yes, tiktok: partial, youtube: partial, pinterest: no, bluesky: yes, cara: yes, pixelfed: yes, vsco: no}
     emera:
-      twist: ""
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "The maker marks it, anyone can tap to show it, and the link preview never shows the picture"
+      maps_to: {screens: ["/upload", "/p/:id"], endpoints: ["POST /v1/posts", "PATCH /v1/posts/:id/labels"], stories: []}
       help_wanted: true
       effort: M
   - id: ai-content-label
@@ -262,8 +262,8 @@ features:
     usage: "People want to know how a piece was made"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: partial, cara: partial, pixelfed: no, vsco: no}
     emera:
-      twist: "Label states how it was made, backed by the signed record"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "The maker says it, the proof sheet repeats it as their statement, never a detector guess"
+      maps_to: {screens: ["/upload", "/p/:id"], endpoints: ["POST /v1/posts", "PATCH /v1/posts/:id/labels"], stories: []}
       help_wanted: true
       effort: M
   - id: music-library

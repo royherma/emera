@@ -7,7 +7,7 @@ import { useToast } from "@/state/toast";
 import type { SheetAction } from "@/state/sheet";
 import type { Post } from "@/lib/types";
 
-export function usePostMenu(onDeleted?: (id: string) => void) {
+export function usePostMenu(onDeleted?: (id: string) => void, onChanged?: (post: Post) => void) {
   const router = useRouter();
   const toast = useToast();
   const sheet = useSheet();
@@ -25,6 +25,18 @@ export function usePostMenu(onDeleted?: (id: string) => void) {
       { label: "Copy link", icon: "link", onPress: async () => (await copyText(post.url), toast("Link copied")) },
     ];
     if (own) {
+      const setLabel = async (labels: { aiMade?: boolean; sensitive?: boolean }, done: string) => {
+        onChanged?.(await api.setPostLabels(post.id, labels));
+        toast(done);
+      };
+      actions.push(
+        post.labels.aiMade
+          ? { label: "Remove AI label", icon: "auto", onPress: () => setLabel({ aiMade: false }, "AI label removed") }
+          : { label: "Mark as made with AI", icon: "auto", onPress: () => setLabel({ aiMade: true }, "Marked as made with AI") },
+        post.labels.sensitive
+          ? { label: "Remove sensitive", icon: "eye", onPress: () => setLabel({ sensitive: false }, "Sensitive removed") }
+          : { label: "Mark sensitive", icon: "eye", onPress: () => setLabel({ sensitive: true }, "Marked sensitive") },
+      );
       actions.push({
         label: "Delete post",
         icon: "trash",

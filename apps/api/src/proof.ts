@@ -8,7 +8,7 @@ export const proofRoutes = new Hono<AppEnv>();
 
 proofRoutes.get('/v1/posts/:id/proof', async (c) => {
   const id = c.req.param('id');
-  const post = await c.env.DB.prepare('SELECT id, user_id, created_at FROM posts WHERE id = ?').bind(id).first<{ id: string; user_id: string; created_at: number }>();
+  const post = await c.env.DB.prepare('SELECT id, user_id, created_at, ai_made FROM posts WHERE id = ?').bind(id).first<{ id: string; user_id: string; created_at: number; ai_made: number }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
   const [author, media, imp] = await Promise.all([
     c.env.DB.prepare('SELECT handle, display_name, role FROM users WHERE id = ?').bind(post.user_id).first<{ handle: string | null; display_name: string; role: string | null }>(),
@@ -32,6 +32,7 @@ proofRoutes.get('/v1/posts/:id/proof', async (c) => {
       author: { handle: author?.handle ?? null, displayName: author?.display_name ?? '', role: author?.role ?? null, verifiedBy: 'email' as const },
       firstPostedAt: iso(firstUpload ?? post.created_at),
       files: { total: files.length, intact },
+      aiMade: !!post.ai_made,
       imported: imp ? { from: importedFrom, link: imp.item_url, originalDate: iso(post.created_at) } : null,
     },
   });

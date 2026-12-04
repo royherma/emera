@@ -92,7 +92,7 @@ function messageJson(r: MsgRow, body: string, me: string, post: unknown = null) 
 async function postsById(c: Context<AppEnv>, ids: (string | null | undefined)[]) {
   const want = [...new Set(ids.filter((x): x is string => !!x))];
   if (!want.length) return new Map<string, unknown>();
-  const rows = (await c.env.DB.prepare(`SELECT id, user_id, caption, created_at FROM posts WHERE id IN (${want.map(() => '?').join(',')})`).bind(...want).all<PostRow>()).results;
+  const rows = (await c.env.DB.prepare(`SELECT id, user_id, caption, created_at, ai_made, sensitive FROM posts WHERE id IN (${want.map(() => '?').join(',')})`).bind(...want).all<PostRow>()).results;
   return new Map((await loadPosts(c, rows)).map((p) => [p.id, p as unknown]));
 }
 

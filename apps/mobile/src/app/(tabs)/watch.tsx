@@ -115,7 +115,7 @@ function Item({ post, height, room, wide, onComments, onDeleted }: { post: Post;
     <View style={[{ height, flexDirection: "row", alignItems: "center", justifyContent: "center" }, web ? ({ scrollSnapAlign: "start", scrollSnapStop: "always" } as object) : null]}>
       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: space[3] }}>
       <View style={{ width: box.width, height: box.height, borderRadius: wide ? radius.media : 0, overflow: "hidden", backgroundColor: "#000" }}>
-        <InlineVideo media={m} style={{ width: box.width, height: box.height, backgroundColor: "#000" }} fit={fit} tapToPause onWatched={() => watched(post.id)} />
+        <InlineVideo media={m} style={{ width: box.width, height: box.height, backgroundColor: "#000" }} fit={fit} tapToPause onWatched={() => watched(post.id)} sensitive={post.labels.sensitive} />
         <LinearGradient pointerEvents="none" colors={["transparent", "rgba(0,0,0,0.55)"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 160 }} />
         <View pointerEvents="box-none" style={{ position: "absolute", left: space[4], right: wide ? 96 : 76, bottom }}>
           <Pressable accessibilityRole="link" accessibilityLabel={`${post.author.displayName}'s profile`} onPress={() => router.push({ pathname: "/u/[handle]", params: { handle: post.author.handle } })} style={{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>

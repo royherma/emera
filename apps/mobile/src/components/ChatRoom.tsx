@@ -141,7 +141,7 @@ function PostCard({ post, mine }: { post: Post | null; mine: boolean }) {
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={`Post by @${post.author.handle}`} onPress={() => router.push({ pathname: "/p/[id]", params: { id: post.id } })} style={{ width: 220, borderRadius: 18, overflow: "hidden", backgroundColor: c.surface, borderWidth: 1, borderColor: c.hair, alignSelf: mine ? "flex-end" : "flex-start" }}>
       <Text numberOfLines={1} style={[type.meta, { color: c.ink, fontFamily: font.body.semibold, paddingHorizontal: 12, paddingVertical: 8 }]}>@{post.author.handle}</Text>
-      {post.media[0] ? <MediaImage media={post.media[0]} playSize={36} style={{ width: 220, height: post.media[0].height > 0 ? Math.min(300, (220 * post.media[0].height) / post.media[0].width) : 220, backgroundColor: c.sunk }} /> : null}
+      {post.media[0] ? <MediaImage media={post.media[0]} playSize={36} sensitive={post.labels?.sensitive} style={{ width: 220, height: post.media[0].height > 0 ? Math.min(300, (220 * post.media[0].height) / post.media[0].width) : 220, backgroundColor: c.sunk }} /> : null}
       {post.caption ? <Text numberOfLines={1} style={[type.bodySm, { color: c.ink2, paddingHorizontal: 12, paddingVertical: 8 }]}>{post.caption}</Text> : null}
     </Pressable>
   );

@@ -42,10 +42,13 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | POST | `/v1/posts` | `{ mediaIds: [], caption, alt?, createdAt? }` | `{ post }` - `alt` is an object `{ "<mediaId>": "description" }`, up to 1000 characters each, only for files in this post (`bad_alt` otherwise) | `createdAt` (ISO, past only) is for imports.
 | GET | `/v1/posts/:id` | - | `{ post }` |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
+| PATCH | `/v1/posts/:id/labels` | `{ aiMade?, sensitive? }` (booleans) | `{ post }` - owner only (404 for anyone else, 401 signed out); omitted keys stay as they were |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
 
 `post` = `{ id, author: user, caption, media: [media], createdAt, url }`
+
+Labels: every `post` also carries `labels: { aiMade, sensitive }` (both default false). `POST /v1/posts` takes optional `aiMade` and `sensitive` booleans (`bad_labels` if not boolean). They are what the maker says, never a detection result. `GET /v1/posts/:id/proof` adds `aiMade` (the maker said it was made with AI). Sensitive posts render blurred with a tap to show on the app and `/p/:id`; their link-preview card and embed carry no picture of the post.
 
 ## Reports (copies of your work)
 

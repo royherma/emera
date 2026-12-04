@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
@@ -10,11 +10,39 @@ import { Banner, Button, type PS } from "@/components/ui";
 import { api } from "@/lib/api";
 import { alpha, radius, space, type } from "@/lib/theme";
 import { ApiError, PickedFile } from "@/lib/types";
+import { useSheetBody, type SheetBody } from "@/state/sheet";
 import { useTheme } from "@/state/theme";
 
 const MAX = 10;
 const MAX_VIDEO_SECONDS = 600;
 const MB = 1024 * 1024;
+
+type Labels = { aiMade: boolean; sensitive: boolean };
+
+function LabelsBody({ initial, onChange }: { initial: Labels; onChange: (l: Labels) => void }) {
+  const { c } = useTheme();
+  const [labels, setLabels] = useState(initial);
+  const rows: [keyof Labels, string][] = [["aiMade", "Made with AI"], ["sensitive", "Sensitive"]];
+  return (
+    <View style={{ paddingHorizontal: space[3], paddingBottom: space[2] }}>
+      {rows.map(([key, label]) => (
+        <View key={key} style={{ height: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <Text style={[type.body, { color: c.ink }]}>{label}</Text>
+          <Switch
+            accessibilityLabel={label}
+            value={labels[key]}
+            trackColor={{ true: c.sun }}
+            onValueChange={(v) => {
+              const next = { ...labels, [key]: v };
+              setLabels(next);
+              onChange(next);
+            }}
+          />
+        </View>
+      ))}
+    </View>
+  );
+}
 
 export default function Upload() {
   const router = useRouter();
@@ -23,6 +51,9 @@ export default function Upload() {
   const [caption, setCaption] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [labels, setLabels] = useState<Labels>({ aiMade: false, sensitive: false });
+  const openSheet = useSheetBody();
+  const marked = labels.aiMade || labels.sensitive;
 
   const pick = async () => {
     setError(null);
@@ -57,9 +88,10 @@ export default function Upload() {
         ids.push((await api.uploadMedia(files[i], (share) => setBusy(`${label} · ${Math.round(share * 100)}%`))).id);
       }
       setBusy("Signing and posting");
-      const created = await api.createPost({ mediaIds: ids, caption });
+      const created = await api.createPost({ mediaIds: ids, caption, ...labels });
       setFiles([]);
       setCaption("");
+      setLabels({ aiMade: false, sensitive: false });
       router.push({ pathname: "/p/[id]", params: { id: created.id } });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
@@ -118,8 +150,14 @@ export default function Upload() {
       </View>
 
       {error && <View style={{ marginTop: space[4] }}><Banner text={error} /></View>}
-      <View style={{ marginTop: space[5] }}>
-        <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={post} />
+      <View style={{ marginTop: space[5], flexDirection: "row", alignItems: "center", gap: space[3] }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Post options" onPress={() => openSheet((() => <LabelsBody initial={labels} onChange={setLabels} />) as SheetBody)} style={{ width: 52, height: 52, borderRadius: radius.field, backgroundColor: c.sunk, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="dots" size={22} color={c.ink} />
+          {marked && <View style={{ position: "absolute", top: 12, right: 12, width: 8, height: 8, borderRadius: 4, backgroundColor: c.sun }} />}
+        </Pressable>
+        <View style={{ flex: 1 }}>
+          <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={post} />
+        </View>
       </View>
     </Screen>
   );

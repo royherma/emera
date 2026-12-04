@@ -66,6 +66,7 @@ function ProofBody({ post, close }: { post: Post; close: (then?: () => void) => 
           ) : (
             <Row good={false} icon="flag" title="File does not match" line={`${proof.files.total - proof.files.intact} of ${proof.files.total} files no longer match what was uploaded.`} />
           )}
+          {proof.aiMade && <Row icon="auto" title="The maker says this was made with AI" line="This is the maker's statement. Emera does not detect it." />}
           {proof.imported ? (
             <Row icon="link" title={`Brought over from ${proof.imported.from ?? "another site"}`} line={`Originally posted ${fullDate(proof.imported.originalDate)}.`} />
           ) : (

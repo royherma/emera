@@ -92,7 +92,7 @@ cardRoutes.get('/p/:id/card.png', async (c) => {
   const line = first?.signed_at && first.sha256
     ? `Proof of origin: signed on ${day(first.signed_at)}`
     : `Shared on ${BRAND.name} on ${day(post.created_at)}`;
-  const back = await backdrop(c.env, media.results);
+  const back = post.sensitive ? null : await backdrop(c.env, media.results);
   const narrow = back?.layout.mode === 'framed';
   const png = await renderCard(cardSvg({
     photo: back?.photo ?? null,
