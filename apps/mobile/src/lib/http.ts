@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import { ApiError, Backend, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, PostProof, SpottedCopy, Suggestion } from "./types";
+import { ApiError, Backend, FeedRule, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, PostProof, SpottedCopy, Suggestion } from "./types";
 
 let token: string | null = null;
 export const setToken = (t: string | null) => {
@@ -153,6 +153,7 @@ export const http: Backend = {
   },
   updateProfile: async (input) => (await send<{ user: User }>("PATCH", "/v1/me", input)).user,
   flag: async (input) => void (await send("POST", "/v1/flags", input)),
+  feedRules: async () => (await send<{ rules: FeedRule[] }>("GET", "/v1/feed/rules")).rules,
   fund: async () => {
     try {
       const r = await send<{ banners?: Sponsor[]; feedCards?: FundCards["feedCards"] }>("GET", "/v1/fund");

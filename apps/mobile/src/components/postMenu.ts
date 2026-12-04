@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { copyText, confirmAsk, shareLink } from "@/lib/share";
 import { useAuth } from "@/state/auth";
 import { useSheet } from "@/state/sheet";
+import { useWhySheet } from "./WhySheet";
 import { useToast } from "@/state/toast";
 import type { SheetAction } from "@/state/sheet";
 import { useCaptionSheet } from "./CaptionSheet";
@@ -14,6 +15,7 @@ export function usePostMenu(onDeleted?: (id: string) => void, onEdited?: (post: 
   const sheet = useSheet();
   const { user } = useAuth();
   const editCaption = useCaptionSheet((p) => onEdited?.(p));
+  const openWhy = useWhySheet();
 
   return (post: Post) => {
     const own = user?.id === post.author.id;
@@ -23,6 +25,7 @@ export function usePostMenu(onDeleted?: (id: string) => void, onEdited?: (post: 
         ? { label: "Report a copy", icon: "flag" as const, onPress: () => router.push({ pathname: "/report", params: { id: post.id } }) }
         : { label: "This copies my work", icon: "flag" as const, onPress: () => router.push({ pathname: "/report", params: { url: post.url } }) },
       ...(own ? [] : [{ label: "Report", icon: "flag" as const, onPress: () => router.push({ pathname: "/flag", params: { type: "post", id: post.id } }) }]),
+      ...(post.why ? [{ label: "Why am I seeing this", icon: "eye" as const, onPress: () => openWhy(post.why!) }] : []),
       { label: "Share", icon: "share", onPress: async () => (await shareLink(post.url, `A post by @${post.author.handle}`)) === "copied" && toast("Link copied") },
       { label: "Copy link", icon: "link", onPress: async () => (await copyText(post.url), toast("Link copied")) },
     ];

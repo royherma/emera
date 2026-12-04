@@ -9,6 +9,7 @@ import { decodeCursor, encodeCursor, loadPosts, userJson, usersJson, type PostRo
 import { capDailyPosts } from './limits';
 import { writeAltText } from './alttext';
 import { TAG_PARAM_RE, notifyMentions, tagStatements } from './mentions';
+import { whyFollowing, whyNewest, whyProfile } from './why';
 
 const PAGE = 24;
 
@@ -32,7 +33,11 @@ export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { user
   const rows = (await c.env.DB.prepare(sql).bind(...args, limit + 1).all<PostRow>()).results;
   const more = rows.length > limit;
   const slice = rows.slice(0, limit);
-  return { posts: await loadPosts(c, slice), cursor: more ? encodeCursor(slice[slice.length - 1]) : null };
+  const posts = (await loadPosts(c, slice)).map((p) => ({
+    ...p,
+    why: opts.userId ? whyProfile(p.author.handle ?? '') : opts.mode === 'following' ? whyFollowing(p.author.handle ?? '') : whyNewest(),
+  }));
+  return { posts, cursor: more ? encodeCursor(slice[slice.length - 1]) : null };
 }
 
 export const postRoutes = new Hono<AppEnv>();

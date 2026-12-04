@@ -46,7 +46,10 @@ export type Post = {
   commentCount: number;
   viewCount: number;
   viewer: { liked: boolean; saved: boolean };
+  why?: { rule: string; text: string };
 };
+
+export type FeedRule = { id: string; template: string; source: string; emittedBy: "api" | "app" };
 
 export type ViewLedger = {
   postId: string;
@@ -243,6 +246,7 @@ export interface Backend {
   search(q: string, kind: SearchKind, cursor?: string | null): Promise<{ users: User[]; posts: Post[]; cursor: string | null }>;
   updateProfile(input: { displayName?: string; bio?: string; links?: string[]; avatarMediaId?: string | null }): Promise<User>;
   fund(): Promise<FundCards | null>;
+  feedRules(): Promise<FeedRule[]>;
   flag(input: { targetType: "post" | "user"; targetId: string; reason: FlagReason; note: string }): Promise<void>;
   channels(): Promise<Channel[]>;
   roomMessages(room: ChatRoomRef, page?: { after?: string | null; before?: string | null }): Promise<ChatPage>;
