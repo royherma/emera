@@ -9,12 +9,12 @@ import type { SheetAction } from "@/state/sheet";
 import { useCaptionSheet } from "./CaptionSheet";
 import type { Post } from "@/lib/types";
 
-export function usePostMenu(onDeleted?: (id: string) => void, onEdited?: (post: Post) => void) {
+export function usePostMenu(onDeleted?: (id: string) => void, onChanged?: (post: Post) => void) {
   const router = useRouter();
   const toast = useToast();
   const sheet = useSheet();
   const { user } = useAuth();
-  const editCaption = useCaptionSheet((p) => onEdited?.(p));
+  const editCaption = useCaptionSheet((p) => onChanged?.(p));
   const openWhy = useWhySheet();
 
   return (post: Post) => {
@@ -29,8 +29,20 @@ export function usePostMenu(onDeleted?: (id: string) => void, onEdited?: (post: 
       { label: "Share", icon: "share", onPress: async () => (await shareLink(post.url, `A post by @${post.author.handle}`)) === "copied" && toast("Link copied") },
       { label: "Copy link", icon: "link", onPress: async () => (await copyText(post.url), toast("Link copied")) },
     ];
-    if (own && onEdited) actions.push({ label: "Edit caption", icon: "edit", onPress: () => editCaption(post) });
+    if (own && onChanged) actions.push({ label: "Edit caption", icon: "edit", onPress: () => editCaption(post) });
     if (own) {
+      const setLabel = async (labels: { aiMade?: boolean; sensitive?: boolean }, done: string) => {
+        onChanged?.(await api.setPostLabels(post.id, labels));
+        toast(done);
+      };
+      actions.push(
+        post.labels.aiMade
+          ? { label: "Remove AI label", icon: "auto", onPress: () => setLabel({ aiMade: false }, "AI label removed") }
+          : { label: "Mark as made with AI", icon: "auto", onPress: () => setLabel({ aiMade: true }, "Marked as made with AI") },
+        post.labels.sensitive
+          ? { label: "Remove sensitive", icon: "eye", onPress: () => setLabel({ sensitive: false }, "Sensitive removed") }
+          : { label: "Mark sensitive", icon: "eye", onPress: () => setLabel({ sensitive: true }, "Marked sensitive") },
+      );
       actions.push({
         label: "Delete post",
         icon: "trash",

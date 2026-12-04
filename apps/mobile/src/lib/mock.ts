@@ -87,6 +87,7 @@ const posts: Post[] = seeds.map(([handle, caption, w, h, ago, kind], i) => {
     viewCount: 0,
     repostCount: 0,
     viewer: { liked: false, saved: false, reposted: false },
+    labels: { aiMade: false, sensitive: false },
     media: [makeMedia(handle, w * 400, h * 400, photoFor[id] ? "image" : (kind ?? "image"), photoFor[id] ? `mock:photo/${photoFor[id]}` : `mock:art/${id}`, createdAt)],
   };
 });
@@ -381,6 +382,14 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     p.editedAt = new Date().toISOString();
     return view(p);
   },
+  async setPostLabels(id, labels) {
+    await wait();
+    const me = current();
+    const p = posts.find((x) => x.id === id);
+    if (!p || p.author.id !== me.id) throw new ApiError("not_found", "That post isn't here anymore.");
+    p.labels = { aiMade: labels.aiMade ?? p.labels.aiMade, sensitive: labels.sensitive ?? p.labels.sensitive };
+    return view(p);
+  },
   async deletePost(id) {
     await wait();
     const me = current();
@@ -399,13 +408,13 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const me = current();
     return makeMedia(me.handle, file.width || 1200, file.height || 1200, file.kind, file.uri, new Date().toISOString(), file.mimeType);
   },
-  async createPost({ mediaIds, caption, alt }) {
+  async createPost({ mediaIds, caption, alt, aiMade, sensitive }) {
     await wait();
     const me = current();
     const id = `p_${++counter}`;
     const media = pending.filter((m) => mediaIds.includes(m.id)).map((m) => ({ ...m, alt: alt?.[m.id]?.trim() ?? "" }));
     if (!media.length) throw new ApiError("bad_request", "Add at least one photo or video.");
-    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false } };
+    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false }, labels: { aiMade: !!aiMade, sensitive: !!sensitive } };
     posts.unshift(post);
     return view(post);
   },
@@ -533,6 +542,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       via: p.via ?? "app",
       firstPostedAt: p.media[0].proof.signedAt,
       files: { total: p.media.length, intact: p.media.length },
+      aiMade: p.labels.aiMade,
       imported: imp ? { from: imp.from, link: imp.link, originalDate: p.createdAt } : null,
     };
   },

@@ -43,6 +43,7 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | GET | `/v1/posts/:id` | - | `{ post }` |
 | PATCH | `/v1/posts/:id` | `{ caption }` | `{ post }` - owner only (404 for anyone else), same caption rules as create (`bad_caption`); sets `editedAt`, re-indexes search |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
+| PATCH | `/v1/posts/:id/labels` | `{ aiMade?, sensitive? }` (booleans) | `{ post }` - owner only (404 for anyone else, 401 signed out); omitted keys stay as they were |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
 | GET | `/v1/feed/rules` | - | `{ rules: [{ id, template, source, emittedBy }] }` public, cacheable (1 hour). Every reason a post can be in a feed, in plain words, with a link to the source file on GitHub. `emittedBy` is `api` or `app` (the app places sponsor cards itself) |
@@ -50,6 +51,8 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 `post` = `{ id, author: user, caption, media: [media], createdAt, editedAt, url }` - `editedAt` is an ISO time after the owner changed the caption, else `null`; the app and `/p/:id` show a small "Edited" mark. The signed proof covers the files, never the caption, so edits do not touch it.
 
 Posts from `GET /v1/feed`, `GET /v1/search?type=posts` and `GET /v1/users/:handle` also carry `why: { rule, text }`: the rule that put the post there (`following`, `newest`, `search`, `profile`; the app adds `sponsor` for sponsor cards) and a plain sentence that is true for that code path, e.g. `You follow @maker`. Nothing is ranked, so no text says "recommended". Single-post responses carry no `why`.
+
+Labels: every `post` also carries `labels: { aiMade, sensitive }` (both default false). `POST /v1/posts` takes optional `aiMade` and `sensitive` booleans (`bad_labels` if not boolean). They are what the maker says, never a detection result. `GET /v1/posts/:id/proof` adds `aiMade` (the maker said it was made with AI). Sensitive posts render blurred with a tap to show on the app and `/p/:id`; their link-preview card and embed carry no picture of the post.
 
 ## Reports (copies of your work)
 

@@ -53,13 +53,13 @@ export function PostRow({ post, width, onDeleted, list }: { post: Post; width: n
               <Text numberOfLines={1} style={[type.name, { color: c.ink, flexShrink: 1 }]}>{post.author.displayName}</Text>
               <RoleBadge role={post.author.role} automated={post.author.automated} />
             </View>
-            <Text numberOfLines={1} style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}</Text>
+            <Text numberOfLines={1} style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}{post.labels.aiMade ? " · Made with AI" : ""}</Text>
           </View>
         </Pressable>
         <IconButton icon="dots" label="More" filled={false} tint={c.ink2} onPress={() => menu(post)} />
       </View>
       <Pressable ref={watchRef} accessibilityRole="link" accessibilityLabel={`Open post by ${post.author.displayName}`} onPress={open} style={({ pressed }: PS) => [{ width: box.width, height: box.height, alignSelf: "center", borderRadius: radius.media, overflow: "hidden", transform: [{ scale: pressed ? 0.992 : 1 }] }, web ? ({ boxShadow: elevation.media } as object) : null]}>
-        {m.kind === "video" ? <InlineVideo media={m} style={{ flex: 1 }} onWatched={() => watched(post.id)} /> : <MediaImage media={m} style={{ flex: 1 }} playSize={56} />}
+        {m.kind === "video" ? <InlineVideo media={m} style={{ flex: 1 }} onWatched={() => watched(post.id)} sensitive={post.labels.sensitive} /> : <MediaImage media={m} style={{ flex: 1 }} playSize={56} sensitive={post.labels.sensitive} />}
         <View style={{ position: "absolute", left: 10, top: 10 }}>
           <SignedMark post={post} />
         </View>
@@ -99,7 +99,7 @@ export function PostTile({ post, w, h, radiusPx = radius.tile, list }: { post: P
       onPress={open}
       style={({ hovered, pressed }: PS) => ({ width: w, height: h, borderRadius: radiusPx, overflow: "hidden", transform: [{ scale: pressed ? 0.98 : hovered ? 1.01 : 1 }] })}
     >
-      <MediaImage media={post.media[0]} style={{ flex: 1 }} playSize={0} />
+      <MediaImage media={post.media[0]} style={{ flex: 1 }} playSize={0} sensitive={post.labels.sensitive} />
       {(post.media.length > 1 || post.media[0].kind === "video") && (
         <View style={{ position: "absolute", top: 7, right: 7 }}>
           <Glass style={{ width: 22, height: 22, borderRadius: 11, paddingLeft: post.media.length > 1 ? 0 : 2 }}>

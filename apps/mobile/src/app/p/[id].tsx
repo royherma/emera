@@ -151,7 +151,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
                 onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / mediaW))}
               >
                 {post.media.map((m) => (
-                  <MediaFull key={m.id} media={m} style={{ width: mediaW, height: mediaH }} onWatched={() => watched(post.id)} />
+                  <MediaFull key={m.id} media={m} style={{ width: mediaW, height: mediaH }} onWatched={() => watched(post.id)} sensitive={post.labels.sensitive} />
                 ))}
               </ScrollView>
               <View style={{ position: "absolute", left: 12, top: 12 }}>
@@ -188,7 +188,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
                   <Text style={[type.name, { fontSize: 15, color: c.ink }]}>{post.author.displayName}</Text>
                   <RoleBadge role={post.author.role} automated={post.author.automated} />
                 </View>
-                <Text style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}{post.editedAt ? " · Edited" : ""}</Text>
+                <Text style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}{post.editedAt ? " · Edited" : ""}{post.labels.aiMade ? " · Made with AI" : ""}</Text>
               </View>
               <IconButton icon="dots" label="More" filled={false} tint={c.ink2} onPress={() => menu(post)} />
             </Pressable>

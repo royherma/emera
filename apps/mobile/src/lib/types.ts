@@ -51,6 +51,7 @@ export type Post = {
   viewer: { liked: boolean; saved: boolean; reposted: boolean };
   why?: { rule: string; text: string };
   repostedBy?: { handle: string; name: string };
+  labels: { aiMade: boolean; sensitive: boolean };
 };
 
 export type FeedRule = { id: string; template: string; source: string; emittedBy: "api" | "app" };
@@ -203,7 +204,8 @@ export interface Backend {
   tag(tag: string, cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
   profile(handle: string, cursor?: string | null): Promise<{ user: User; posts: Post[]; cursor: string | null }>;
   uploadMedia(file: PickedFile, onProgress?: (share: number) => void): Promise<Media>;
-  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string> }): Promise<Post>;
+  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string>; aiMade?: boolean; sensitive?: boolean }): Promise<Post>;
+  setPostLabels(id: string, labels: { aiMade?: boolean; sensitive?: boolean }): Promise<Post>;
   listInvites(): Promise<{ invites: Invite[]; limit: number; open?: boolean }>;
   createInvite(maxUses?: number): Promise<{ code: string; url: string }>;
   report(input: { postId: string; url: string; note: string }): Promise<{ id: string }>;
@@ -329,5 +331,6 @@ export type PostProof = {
   via?: "app" | "agent";
   firstPostedAt: string;
   files: { total: number; intact: number };
+  aiMade?: boolean;
   imported: { from: string | null; link: string | null; originalDate: string } | null;
 };

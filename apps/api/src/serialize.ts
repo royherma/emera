@@ -12,7 +12,7 @@ export type MediaRow = {
   poster_key?: string | null;
   captions_key?: string | null;
 };
-export type PostRow = { id: string; user_id: string; caption: string; created_at: number; edited_at?: number | null; via?: string | null };
+export type PostRow = { id: string; user_id: string; caption: string; created_at: number; edited_at?: number | null; via?: string | null; ai_made?: number; sensitive?: number };
 
 export const iso = (ms: number) => new Date(ms).toISOString();
 
@@ -85,6 +85,7 @@ export async function loadPosts(c: Context<AppEnv>, rows: PostRow[]) {
     author: byUser.get(p.user_id)!,
     caption: p.caption,
     media: byPost.get(p.id) ?? [],
+    labels: { aiMade: !!p.ai_made, sensitive: !!p.sensitive },
     createdAt: iso(p.created_at),
     editedAt: p.edited_at ? iso(p.edited_at) : null,
     via: p.via === 'mcp' ? 'agent' as const : 'app' as const,

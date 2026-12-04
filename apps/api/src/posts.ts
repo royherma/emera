@@ -78,6 +78,13 @@ async function pageFollowing(c: Parameters<typeof loadPosts>[0], me: string, cur
 
 export const postRoutes = new Hono<AppEnv>();
 
+function parseLabels(body: Record<string, unknown>) {
+  for (const k of ['aiMade', 'sensitive']) {
+    if (body[k] !== undefined && typeof body[k] !== 'boolean') throw fail(400, 'bad_labels', `${k} must be true or false.`);
+  }
+  return { aiMade: body.aiMade as boolean | undefined, sensitive: body.sensitive as boolean | undefined };
+}
+
 postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   const me = c.get('user');
   const body = await readJson(c);
@@ -97,6 +104,7 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
     alts.set(k, v.trim());
   }
 
+  const labels = parseLabels(body);
   const ph = mediaIds.map(() => '?').join(',');
   const found = await c.env.DB.prepare(
     `SELECT id FROM media WHERE id IN (${ph}) AND user_id = ? AND status = 'done' AND post_id IS NULL`,
@@ -115,7 +123,7 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   const sess = await c.env.DB.prepare('SELECT client_id FROM sessions WHERE token_hash = ?').bind(await sha256Hex((c.req.header('Authorization') ?? '').slice(7).trim())).first<{ client_id: string | null }>();
   const via = sess?.client_id && sess.client_id !== 'auto-import' ? 'mcp' : null;
   await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, via) VALUES (?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, via),
+    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, via, ai_made, sensitive) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, via, labels.aiMade ? 1 : 0, labels.sensitive ? 1 : 0),
     ...mediaIds.map((m, i) => c.env.DB.prepare('UPDATE media SET post_id = ?, position = ?, alt = ? WHERE id = ?').bind(id, i, alts.get(m) ?? '', m)),
     indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
     ...tagStatements(c.env.DB, id, caption.trim(), createdAt),
@@ -154,6 +162,17 @@ postRoutes.patch('/v1/posts/:id', requireAuth, async (c) => {
   ]);
   const fresh = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
   return c.json({ post: (await loadPosts(c, [fresh]))[0] });
+});
+
+postRoutes.patch('/v1/posts/:id/labels', requireAuth, async (c) => {
+  const id = c.req.param('id');
+  const labels = parseLabels(await readJson(c));
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  if (!row || row.user_id !== c.get('user').id) throw fail(404, 'not_found', 'No such post.');
+  const aiMade = labels.aiMade === undefined ? row.ai_made : labels.aiMade ? 1 : 0;
+  const sensitive = labels.sensitive === undefined ? row.sensitive : labels.sensitive ? 1 : 0;
+  await c.env.DB.prepare('UPDATE posts SET ai_made = ?, sensitive = ? WHERE id = ?').bind(aiMade, sensitive, id).run();
+  return c.json({ post: (await loadPosts(c, [{ ...row, ai_made: aiMade, sensitive }]))[0] });
 });
 
 postRoutes.delete('/v1/posts/:id', requireAuth, async (c) => {
