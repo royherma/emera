@@ -8,10 +8,10 @@ export const proofRoutes = new Hono<AppEnv>();
 
 proofRoutes.get('/v1/posts/:id/proof', async (c) => {
   const id = c.req.param('id');
-  const post = await c.env.DB.prepare('SELECT id, user_id, created_at FROM posts WHERE id = ?').bind(id).first<{ id: string; user_id: string; created_at: number }>();
+  const post = await c.env.DB.prepare('SELECT id, user_id, created_at, via FROM posts WHERE id = ?').bind(id).first<{ id: string; user_id: string; created_at: number; via: string | null }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
   const [author, media, imp] = await Promise.all([
-    c.env.DB.prepare('SELECT handle, display_name, role FROM users WHERE id = ?').bind(post.user_id).first<{ handle: string | null; display_name: string; role: string | null }>(),
+    c.env.DB.prepare('SELECT handle, display_name, role, automated, automated_by_mod FROM users WHERE id = ?').bind(post.user_id).first<{ handle: string | null; display_name: string; role: string | null; automated: number; automated_by_mod: number }>(),
     c.env.DB.prepare('SELECT * FROM media WHERE post_id = ? ORDER BY position').bind(id).all<MediaRow>(),
     c.env.DB.prepare('SELECT source, item_url FROM imported_items WHERE post_id = ?').bind(id).first<{ source: string; item_url: string | null }>(),
   ]);
@@ -29,7 +29,8 @@ proofRoutes.get('/v1/posts/:id/proof', async (c) => {
   return c.json({
     proof: {
       postId: id,
-      author: { handle: author?.handle ?? null, displayName: author?.display_name ?? '', role: author?.role ?? null, verifiedBy: 'email' as const },
+      author: { handle: author?.handle ?? null, displayName: author?.display_name ?? '', role: author?.role ?? null, verifiedBy: 'email' as const, automated: !!(author?.automated || author?.automated_by_mod) },
+      via: post.via === 'mcp' ? 'agent' as const : 'app' as const,
       firstPostedAt: iso(firstUpload ?? post.created_at),
       files: { total: files.length, intact },
       imported: imp ? { from: importedFrom, link: imp.item_url, originalDate: iso(post.created_at) } : null,

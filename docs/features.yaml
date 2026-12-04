@@ -765,8 +765,8 @@ features:
     usage: "People want to know who is a bot"
     platforms: {instagram: no, tiktok: no, youtube: no, pinterest: no, bluesky: yes, cara: no, pixelfed: no, vsco: no}
     emera:
-      twist: "Undeclared bots are labelled"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Accounts declare it, posts made by agents say so, moderators label the rest"
+      maps_to: {screens: ["/edit-profile", "/u/:handle"], endpoints: ["PATCH /v1/me", "PUT /v1/mod/users/:handle/automated"], stories: []}
       help_wanted: true
       effort: S
   - id: tips

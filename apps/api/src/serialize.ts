@@ -12,7 +12,7 @@ export type MediaRow = {
   poster_key?: string | null;
   captions_key?: string | null;
 };
-export type PostRow = { id: string; user_id: string; caption: string; created_at: number; edited_at?: number | null };
+export type PostRow = { id: string; user_id: string; caption: string; created_at: number; edited_at?: number | null; via?: string | null };
 
 export const iso = (ms: number) => new Date(ms).toISOString();
 
@@ -26,7 +26,7 @@ function parseLinks(raw: string | undefined): string[] {
 }
 
 export function userJson(u: UserRow, social?: SocialInfo) {
-  return { id: u.id, handle: u.handle, displayName: u.display_name, bio: u.bio, links: parseLinks(u.links), avatarUrl: u.avatar_url, role: u.role ?? null, createdAt: iso(u.created_at), onWall: u.on_wall !== 0, ...social };
+  return { id: u.id, handle: u.handle, displayName: u.display_name, bio: u.bio, links: parseLinks(u.links), avatarUrl: u.avatar_url, role: u.role ?? null, createdAt: iso(u.created_at), onWall: u.on_wall !== 0, automated: !!(u.automated || u.automated_by_mod), ...social };
 }
 
 export async function usersJson(c: Context<AppEnv>, rows: UserRow[]) {
@@ -87,6 +87,7 @@ export async function loadPosts(c: Context<AppEnv>, rows: PostRow[]) {
     media: byPost.get(p.id) ?? [],
     createdAt: iso(p.created_at),
     editedAt: p.edited_at ? iso(p.edited_at) : null,
+    via: p.via === 'mcp' ? 'agent' as const : 'app' as const,
     url: `${site}/p/${p.id}`,
     likeCount: engagement.likeCount.get(p.id) ?? 0,
     commentCount: engagement.commentCount.get(p.id) ?? 0,

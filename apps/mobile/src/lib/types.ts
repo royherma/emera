@@ -8,6 +8,7 @@ export type User = {
   createdAt: string;
   role?: Role | null;
   admin?: boolean;
+  automated?: boolean;
   category?: string;
   followers?: number;
   following?: number;
@@ -41,6 +42,7 @@ export type Post = {
   media: Media[];
   createdAt: string;
   editedAt?: string | null;
+  via?: "app" | "agent";
   url: string;
   likeCount: number;
   commentCount: number;
@@ -244,7 +246,7 @@ export interface Backend {
   unreadCount(): Promise<number>;
   markNotificationsRead(ids?: string[]): Promise<number>;
   search(q: string, kind: SearchKind, cursor?: string | null): Promise<{ users: User[]; posts: Post[]; cursor: string | null }>;
-  updateProfile(input: { displayName?: string; bio?: string; links?: string[]; avatarMediaId?: string | null }): Promise<User>;
+  updateProfile(input: { displayName?: string; bio?: string; links?: string[]; avatarMediaId?: string | null; automated?: boolean }): Promise<User>;
   fund(): Promise<FundCards | null>;
   feedRules(): Promise<FeedRule[]>;
   flag(input: { targetType: "post" | "user"; targetId: string; reason: FlagReason; note: string }): Promise<void>;
@@ -319,7 +321,8 @@ export type ReportStatus = "sent" | "filing" | "taken_down" | "not_removed";
 export type CopyReport = { id: string; postId: string; url: string; note: string; status: ReportStatus; createdAt: string; updatedAt: string; thumbUrl: string | null; reporter?: string };
 export type PostProof = {
   postId: string;
-  author: { handle: string | null; displayName: string; role: Role | null; verifiedBy: "email" };
+  author: { handle: string | null; displayName: string; role: Role | null; verifiedBy: "email"; automated?: boolean };
+  via?: "app" | "agent";
   firstPostedAt: string;
   files: { total: number; intact: number };
   imported: { from: string | null; link: string | null; originalDate: string } | null;

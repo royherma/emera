@@ -130,7 +130,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
                 <>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <Text style={[type.title, { fontSize: 19, color: c.ink }]}>{user.displayName}</Text>
-                    <RoleBadge role={user.role} />
+                    <RoleBadge role={user.role} automated={user.automated} />
                   </View>
                   <Text style={[type.meta, { color: c.ink3 }]}>@{user.handle}</Text>
                   {user.bio ? <Text style={[type.bodySm, { color: c.ink, maxWidth: 420, marginTop: 2 }]}>{user.bio}</Text> : null}
