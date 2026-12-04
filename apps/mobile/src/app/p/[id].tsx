@@ -1,3 +1,4 @@
+import { RichText } from "@/components/RichText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -191,7 +192,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
               </View>
               <IconButton icon="dots" label="More" filled={false} tint={c.ink2} onPress={() => menu(post)} />
             </Pressable>
-            {post.caption ? <Text style={[type.title, { fontFamily: type.body.fontFamily, fontSize: 17, lineHeight: 25, letterSpacing: 0, color: c.ink }]}>{post.caption}</Text> : null}
+            {post.caption ? <RichText text={post.caption} style={[type.title, { fontFamily: type.body.fontFamily, fontSize: 17, lineHeight: 25, letterSpacing: 0, color: c.ink }]} /> : null}
             <EngageBar post={post} />
             {post.author.category ? <CategoryTag label={post.author.category} color={creatorColors(post.author.handle).from} /> : null}
             {proof && (

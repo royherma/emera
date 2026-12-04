@@ -61,7 +61,7 @@ export type ViewLedger = {
 
 export type Comment = { id: string; postId: string; parentId: string | null; author: User; body: string; createdAt: string; replies: Comment[] };
 
-export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked";
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "mention";
 
 export type Notification = {
   id: string;
@@ -189,6 +189,7 @@ export interface Backend {
   feed(cursor?: string | null, mode?: FeedMode): Promise<{ posts: Post[]; cursor: string | null }>;
   post(id: string): Promise<Post>;
   deletePost(id: string): Promise<void>;
+  tag(tag: string, cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
   profile(handle: string, cursor?: string | null): Promise<{ user: User; posts: Post[]; cursor: string | null }>;
   uploadMedia(file: PickedFile, onProgress?: (share: number) => void): Promise<Media>;
   createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string> }): Promise<Post>;

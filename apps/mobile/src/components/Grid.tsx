@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Avatar } from "./Avatar";
 import { EngageBar } from "./Engage";
 import { Icon } from "./Icon";
+import { RichText } from "./RichText";
 import { IndexChip, InlineVideo, MediaImage, SignedMark } from "./Media";
 import { CategoryTag, Glass, IconButton, Pulse, type PS } from "./ui";
 import { usePostMenu } from "./postMenu";
@@ -67,7 +68,7 @@ export function PostRow({ post, width, onDeleted, list }: { post: Post; width: n
         {post.caption ? (
           <Text numberOfLines={2} style={[type.bodySm, { color: c.ink }]}>
             <Text style={{ fontFamily: type.name.fontFamily }}>{post.author.handle} </Text>
-            {post.caption}
+            <RichText text={post.caption} />
           </Text>
         ) : null}
         {tag ? <CategoryTag label={tag} color={creatorColors(post.author.handle).from} /> : null}

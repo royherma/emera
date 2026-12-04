@@ -46,6 +46,10 @@ export const http: Backend = {
     const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/feed${qs ? `?${qs}` : ""}`);
     return { posts: r.posts, cursor: r.cursor ?? null };
   },
+  tag: async (tag, cursor) => {
+    const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/tags/${encodeURIComponent(tag)}${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { posts: r.posts, cursor: r.cursor ?? null };
+  },
   post: async (id) => (await send<{ post: Post }>("GET", `/v1/posts/${encodeURIComponent(id)}`)).post,
   deletePost: async (id) => void (await send("DELETE", `/v1/posts/${encodeURIComponent(id)}`)),
   profile: async (handle, cursor) => {
