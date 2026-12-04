@@ -279,6 +279,10 @@ Design and rules: `docs/chat.md`. Everything needs sign-in; sending needs a hand
 
 Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `before` is for older history (50 per page). The live socket never carries message text, only that something changed; the app then calls `?after=latest`. `kind: "me"` is your own room: it pings whenever someone messages you, for the unread badge.
 
+## Download my data
+
+`GET /v1/me/export` (signed in, 401 otherwise): one JSON file sent as an attachment (`emera-<handle>-YYYY-MM-DD.json`). Fields: `format` ("emera-export"), `version` (1), `exportedAt`, `profile` (handle, displayName, bio, links, avatarUrl, your own email, createdAt), `posts` (id, caption, createdAt, url, media with absolute URLs, alt, kind, proof), `comments` you wrote, `likes` (post id, url, author handle), `following`, `followers`, `blocks`, `mutes` (handles and time), `messages` (your direct messages in both directions: `with` handle, `direction` sent or received, `text`, `at`), `channelMessages`, `reports` (`copies`, `flags`), `protect` (plan, optedIn, optedInAt), `sources`. Never includes other people's emails, session tokens or moderation notes. Each list is capped at 20000 items, newest first. 429 `slow_down` when the per-minute limiter trips.
+
 ## Limits
 
 Every write from the internet (POST, PUT, PATCH, DELETE) is limited to 120 a minute per sign-in (per network when signed out): 429 `slow_down`. `POST /v1/auth/start` and `/oauth/register` allow 5 a minute per network: 429 `slow_down`. Each account can share `POSTS_PER_DAY` posts dated within the last 24 hours (default 5; backdated imports don't count): 429 `daily_posts`. Uploads: `UPLOADS_PER_DAY` (default 300): 429 `daily_uploads`. Sign-in emails stop at `SIGNIN_EMAILS_PER_DAY` across everyone (default 20000): 503 `busy`. The Cloudflare zone also blocks an IP that sends more than 8 sign-in, site sign-up box or OAuth POSTs in 10 seconds.

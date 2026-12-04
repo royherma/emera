@@ -56,7 +56,7 @@ async function seal(env: Env, threadId: string, text: string): Promise<string> {
   return `v1.${b64u(iv)}.${b64u(new Uint8Array(ct))}`;
 }
 
-async function unseal(env: Env, threadId: string, sealed: string): Promise<string> {
+export async function unseal(env: Env, threadId: string, sealed: string): Promise<string> {
   const [v, iv, ct] = sealed.split('.');
   if (v !== 'v1' || !iv || !ct) return '';
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(iv), additionalData: new TextEncoder().encode(threadId) }, await chatKey(env), unb64u(ct));

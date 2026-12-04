@@ -7,7 +7,7 @@ import { Banner, Button, IconButton, Segmented } from "@/components/ui";
 import { api } from "@/lib/api";
 import brand from "@/lib/brand";
 import { API_URL, MOCK } from "@/lib/config";
-import { copyText, shareLink } from "@/lib/share";
+import { copyText, saveJsonFile, shareLink } from "@/lib/share";
 import { radius, space, type } from "@/lib/theme";
 import { ApiError } from "@/lib/types";
 import { useAuth } from "@/state/auth";
@@ -32,6 +32,7 @@ export default function Settings() {
   const { user, signOut, deleteAccount } = useAuth();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [invite, setInvite] = useState<{ code: string; url: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -156,6 +157,29 @@ export default function Settings() {
         </Section>
       ) : null}
 
+      <Section title="Your data">
+        <Text style={[type.body, { color: c.ink2 }]}>Everything you posted and said, as one file you keep.</Text>
+        <Button
+          label="Download my data"
+          icon="share"
+          kind="secondary"
+          busy={exporting}
+          style={{ alignSelf: "flex-start" }}
+          onPress={async () => {
+            setExporting(true);
+            try {
+              const file = await api.exportData();
+              await saveJsonFile(file.filename, file.json);
+            } catch (e) {
+              toast(e instanceof ApiError ? e.message : "Couldn't prepare your data. Try again.");
+            } finally {
+              setExporting(false);
+            }
+          }}
+        />
+      </Section>
+
+      <View style={{ height: 1, backgroundColor: c.hair }} />
       <Section title="Account">
         <Button label="Sign out" icon="logout" kind="secondary" onPress={() => (resetChatSettings(), signOut())} style={{ alignSelf: "flex-start" }} />
         {!confirmDelete ? (

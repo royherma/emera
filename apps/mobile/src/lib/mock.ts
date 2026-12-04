@@ -303,6 +303,21 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     if (token) sessions.delete(token);
     token = null;
   },
+  async exportData() {
+    const id = token ? sessions.get(token) : undefined;
+    const me = [...users.values()].find((u) => u.id === id);
+    const mine = posts.filter((p) => p.author.id === id);
+    const exportedAt = new Date().toISOString();
+    const doc = {
+      format: "emera-export",
+      version: 1,
+      exportedAt,
+      profile: { handle: me?.handle ?? null, displayName: me?.displayName ?? "", bio: me?.bio ?? "" },
+      posts: mine.map((p) => ({ id: p.id, caption: p.caption, createdAt: p.createdAt, url: p.url, media: p.media.map((m) => ({ url: m.url, alt: m.alt, kind: m.kind })) })),
+      comments: [], likes: [], following: [], followers: [], blocks: [], mutes: [], messages: [],
+    };
+    return { filename: `emera-${me?.handle ?? "me"}-${exportedAt.slice(0, 10)}.json`, json: JSON.stringify(doc, null, 2) };
+  },
   async deleteAccount() {
     const id = token ? sessions.get(token) : undefined;
     if (id) {

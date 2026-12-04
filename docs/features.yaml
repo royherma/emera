@@ -57,7 +57,7 @@ features:
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: yes, pixelfed: yes, vsco: yes}
     emera:
       twist: "Deleting removes files from storage, not just hides them"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      maps_to: {screens: ["/settings"], endpoints: ["DELETE /v1/me"], stories: []}
       help_wanted: true
       effort: M
   - id: profile-edit

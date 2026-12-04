@@ -24,3 +24,17 @@ export function confirmAsk(title: string, body: string, ok: string, onOk: () => 
   const { Alert } = require("react-native") as typeof import("react-native");
   Alert.alert(title, body, [{ text: "Cancel", style: "cancel" }, { text: ok, style: "destructive", onPress: onOk }]);
 }
+
+export async function saveJsonFile(filename: string, json: string): Promise<"saved" | "shared"> {
+  if (Platform.OS === "web") {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    return "saved";
+  }
+  await Share.share({ title: filename, message: json });
+  return "shared";
+}
