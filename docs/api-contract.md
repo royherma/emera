@@ -42,6 +42,9 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | POST | `/v1/posts` | `{ mediaIds: [], caption, alt?, createdAt? }` | `{ post }` - `alt` is an object `{ "<mediaId>": "description" }`, up to 1000 characters each, only for files in this post (`bad_alt` otherwise) | `createdAt` (ISO, past only) is for imports.
 | GET | `/v1/posts/:id` | - | `{ post }` |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
+| POST | `/v1/posts` with `draft: true` | `{ mediaIds: [], caption?, alt?, draft: true }` | `201 { post }` saved as a draft: no daily-cap count, not searchable, no notifications, `createdAt` is the save time and `createdAt` in the body is ignored |
+| GET | `/v1/me/drafts` | - | `{ posts: [post] }` your drafts, newest first (up to 100); `GET /v1/posts/:id` on a draft is 404 for everyone but you |
+| POST | `/v1/posts/:id/publish` | `{ caption? }` | `{ post }` owner only, draft only (404 `not_found` otherwise); sets `createdAt` to now, counts toward `POSTS_PER_DAY` (429 `daily_posts`), indexes it for search |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
 

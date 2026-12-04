@@ -326,16 +326,17 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
   },
   async post(id) {
     await wait(150);
-    const p = posts.find((x) => x.id === id);
+    const p = posts.find((x) => x.id === id) ?? drafts.find((x) => x.id === id && x.author.id === current().id);
     if (!p) throw new ApiError("not_found", "That post isn't here anymore.");
     return view(p);
   },
   async deletePost(id) {
     await wait();
     const me = current();
-    const i = posts.findIndex((p) => p.id === id);
-    if (i < 0 || posts[i].author.id !== me.id) throw new ApiError("forbidden", "You can only delete your own posts.");
-    posts.splice(i, 1);
+    const list = posts.some((p) => p.id === id) ? posts : drafts;
+    const i = list.findIndex((p) => p.id === id);
+    if (i < 0 || list[i].author.id !== me.id) throw new ApiError("forbidden", "You can only delete your own posts.");
+    list.splice(i, 1);
   },
   async profile(handle) {
     await wait();
@@ -348,14 +349,29 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const me = current();
     return makeMedia(me.handle, file.width || 1200, file.height || 1200, file.kind, file.uri, new Date().toISOString(), file.mimeType);
   },
-  async createPost({ mediaIds, caption, alt }) {
+  async drafts() {
+    await wait();
+    const me = current();
+    return drafts.filter((d) => d.author.id === me.id).map(view);
+  },
+  async publishDraft(id, caption) {
+    await wait();
+    const me = current();
+    const i = drafts.findIndex((d) => d.id === id && d.author.id === me.id);
+    if (i < 0) throw new ApiError("not_found", "That draft isn't here anymore.");
+    const [post] = drafts.splice(i, 1);
+    const live: Post = { ...post, caption: caption === undefined ? post.caption : caption.trim(), createdAt: new Date().toISOString() };
+    posts.unshift(live);
+    return view(live);
+  },
+  async createPost({ mediaIds, caption, alt, draft }) {
     await wait();
     const me = current();
     const id = `p_${++counter}`;
     const media = pending.filter((m) => mediaIds.includes(m.id)).map((m) => ({ ...m, alt: alt?.[m.id]?.trim() ?? "" }));
     if (!media.length) throw new ApiError("bad_request", "Add at least one photo or video.");
     const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, viewer: { liked: false } };
-    posts.unshift(post);
+    (draft ? drafts : posts).unshift(post);
     return view(post);
   },
   async listInvites() {
@@ -741,6 +757,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
 };
 
 const pending: Media[] = [];
+const drafts: Post[] = [];
 const imported = new Set<string>();
 const MOCK_AUTH_TEXT = [
   "I have a good faith belief that the use of my work at the web addresses I report is not authorized by me, my agent, or the law.",

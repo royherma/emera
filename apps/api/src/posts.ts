@@ -18,7 +18,7 @@ function pageLimit(raw: string | undefined) {
 export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { userId?: string; cursor?: string; limit?: number; viewerId?: string | null; mode?: 'all' | 'following' }) {
   const limit = opts.limit ?? PAGE;
   const cur = decodeCursor(opts.cursor);
-  const where: string[] = [];
+  const where: string[] = ['draft = 0'];
   const args: (string | number)[] = [];
   if (opts.userId) { where.push('user_id = ?'); args.push(opts.userId); }
   const filter = feedFilter(opts.viewerId ?? null, opts.mode ?? 'all');
@@ -59,26 +59,52 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   ).bind(...mediaIds, me.id).all<{ id: string }>();
   if (found.results.length !== mediaIds.length) throw fail(400, 'bad_media', 'Each file must be one of your finished uploads that is not in a post yet.');
 
+  const draft = body.draft === true;
   const now = Date.now();
   let createdAt = now;
-  if (body.createdAt !== undefined) {
+  if (body.createdAt !== undefined && !draft) {
     const t = typeof body.createdAt === 'string' ? Date.parse(body.createdAt) : NaN;
     if (!Number.isFinite(t) || t > now || t < Date.UTC(2000, 0, 1)) throw fail(400, 'bad_date', 'createdAt must be an ISO date in the past.');
     createdAt = t;
   }
-  await capDailyPosts(c.env, me.id, createdAt);
+  if (!draft) await capDailyPosts(c.env, me.id, createdAt);
   const id = newId(10);
   await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at) VALUES (?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt),
+    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, draft) VALUES (?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, draft ? 1 : 0),
     ...mediaIds.map((m, i) => c.env.DB.prepare('UPDATE media SET post_id = ?, position = ?, alt = ? WHERE id = ?').bind(id, i, alts.get(m) ?? '', m)),
-    indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
+    ...(draft ? [] : [indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? ''))]),
   ]);
   const row = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
   return c.json({ post: (await loadPosts(c, [row]))[0] }, 201);
 });
 
+postRoutes.get('/v1/me/drafts', requireAuth, async (c) => {
+  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? AND draft = 1 ORDER BY created_at DESC, id DESC LIMIT 100').bind(c.get('user').id).all<PostRow>()).results;
+  return c.json({ posts: await loadPosts(c, rows) });
+});
+
+postRoutes.post('/v1/posts/:id/publish', requireAuth, requireHandle, async (c) => {
+  const me = c.get('user');
+  const id = c.req.param('id');
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND user_id = ? AND draft = 1').bind(id, me.id).first<PostRow>();
+  if (!row) throw fail(404, 'not_found', 'No such draft.');
+  const raw = await c.req.json().catch(() => null);
+  const body: Record<string, unknown> = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const caption = body.caption === undefined ? row.caption : body.caption;
+  if (typeof caption !== 'string' || caption.length > 2200) throw fail(400, 'bad_caption', 'Captions can be up to 2200 characters.');
+  const now = Date.now();
+  await capDailyPosts(c.env, me.id, now);
+  const moved = await c.env.DB.prepare('UPDATE posts SET draft = 0, caption = ?, created_at = ? WHERE id = ? AND draft = 1').bind(caption.trim(), now, id).run();
+  if (!moved.meta.changes) throw fail(404, 'not_found', 'No such draft.');
+  const alts = (await c.env.DB.prepare('SELECT alt FROM media WHERE post_id = ? ORDER BY position').bind(id).all<{ alt: string }>()).results.map((m) => m.alt);
+  await indexPostStatement(c.env.DB, id, caption.trim(), alts).run();
+  const fresh = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
+  return c.json({ post: (await loadPosts(c, [fresh]))[0] });
+});
+
 postRoutes.get('/v1/posts/:id', async (c) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow & { draft: number }>();
+  if (row?.draft && row.user_id !== (await viewerOf(c))?.id) throw fail(404, 'not_found', 'No such post.');
   if (!row) throw fail(404, 'not_found', 'No such post.');
   return c.json({ post: (await loadPosts(c, [row]))[0] });
 });

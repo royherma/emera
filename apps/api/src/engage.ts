@@ -14,7 +14,7 @@ const REPLY_CAP = 200;
 type CommentRow = { id: string; post_id: string; user_id: string; parent_id: string | null; body: string; created_at: number };
 
 async function postRow(c: { env: AppEnv['Bindings'] }, id: string) {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(id).first<PostRow>();
   if (!row) throw fail(404, 'not_found', 'No such post.');
   return row;
 }

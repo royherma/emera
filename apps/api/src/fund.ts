@@ -207,7 +207,7 @@ fundRoutes.post('/v1/watch', fundOn, requireAuth, async (c) => {
 
   const db = c.env.DB;
   const post = await db.prepare(
-    `SELECT p.user_id, EXISTS (SELECT 1 FROM media m WHERE m.post_id = p.id AND m.kind = 'video') AS video FROM posts p WHERE p.id = ?`,
+    `SELECT p.user_id, EXISTS (SELECT 1 FROM media m WHERE m.post_id = p.id AND m.kind = 'video') AS video FROM posts p WHERE p.id = ? AND p.draft = 0`,
   ).bind(postId).first<{ user_id: string; video: number }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
 
@@ -252,7 +252,7 @@ fundRoutes.get('/v1/fund', fundOn, async (c) => {
     `SELECT p.name, p.url, p.line, SUM(s.amount_cents) AS cents FROM sponsors p JOIN sponsorships s ON s.sponsor_id = p.id
      WHERE p.banner = 'approved' AND s.status = 'paid' AND s.month = ? GROUP BY p.id ORDER BY cents DESC, p.name LIMIT 20`,
   ).bind(statement.month).all<{ name: string; url: string | null; line: string | null }>()).results;
-  const posts = (await db.prepare('SELECT COUNT(*) AS n FROM posts').first<{ n: number }>())?.n ?? 0;
+  const posts = (await db.prepare('SELECT COUNT(*) AS n FROM posts WHERE draft = 0').first<{ n: number }>())?.n ?? 0;
   return c.json({
     rules: rulesJson(),
     banners: banners.map(({ name, url, line }) => ({ name, url, line })),

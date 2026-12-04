@@ -86,6 +86,8 @@ export const http: Backend = {
     return (await call("POST", `${target}/complete`, JSON.stringify({ parts }), "application/json")).media as Media;
   },
   createPost: async (input) => (await send<{ post: Post }>("POST", "/v1/posts", input)).post,
+  drafts: async () => (await send<{ posts: Post[] }>("GET", "/v1/me/drafts")).posts,
+  publishDraft: async (id, caption) => (await send<{ post: Post }>("POST", `/v1/posts/${encodeURIComponent(id)}/publish`, caption === undefined ? {} : { caption })).post,
   listInvites: () => send("GET", "/v1/invites"),
   createInvite: (maxUses) => send("POST", "/v1/invites", maxUses ? { maxUses } : {}),
   report: async (input) => (await send<{ report: { id: string } }>("POST", "/v1/reports", input)).report,

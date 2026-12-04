@@ -47,7 +47,7 @@ export default function Upload() {
     setFiles((f) => [...f, ...next].slice(0, MAX));
   };
 
-  const post = async () => {
+  const post = async (draft = false) => {
     setError(null);
     try {
       const ids: string[] = [];
@@ -56,11 +56,11 @@ export default function Upload() {
         setBusy(label);
         ids.push((await api.uploadMedia(files[i], (share) => setBusy(`${label} · ${Math.round(share * 100)}%`))).id);
       }
-      setBusy("Signing and posting");
-      const created = await api.createPost({ mediaIds: ids, caption });
+      setBusy(draft ? "Saving" : "Signing and posting");
+      const created = await api.createPost({ mediaIds: ids, caption, draft });
       setFiles([]);
       setCaption("");
-      router.push({ pathname: "/p/[id]", params: { id: created.id } });
+      router.push(draft ? "/drafts" : { pathname: "/p/[id]", params: { id: created.id } });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
     } finally {
@@ -119,7 +119,12 @@ export default function Upload() {
 
       {error && <View style={{ marginTop: space[4] }}><Banner text={error} /></View>}
       <View style={{ marginTop: space[5] }}>
-        <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={post} />
+        <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={() => post()} />
+        {files.length > 0 && !busy && (
+          <Pressable accessibilityRole="button" onPress={() => post(true)} hitSlop={8} style={{ alignSelf: "center", paddingVertical: space[3] }}>
+            <Text style={[type.name, { color: c.ink2 }]}>Save draft</Text>
+          </Pressable>
+        )}
       </View>
     </Screen>
   );
