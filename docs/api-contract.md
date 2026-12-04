@@ -282,3 +282,13 @@ Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `befo
 ## Limits
 
 Every write from the internet (POST, PUT, PATCH, DELETE) is limited to 120 a minute per sign-in (per network when signed out): 429 `slow_down`. `POST /v1/auth/start` and `/oauth/register` allow 5 a minute per network: 429 `slow_down`. Each account can share `POSTS_PER_DAY` posts dated within the last 24 hours (default 5; backdated imports don't count): 429 `daily_posts`. Uploads: `UPLOADS_PER_DAY` (default 300): 429 `daily_uploads`. Sign-in emails stop at `SIGNIN_EMAILS_PER_DAY` across everyone (default 20000): 503 `busy`. The Cloudflare zone also blocks an IP that sends more than 8 sign-in, site sign-up box or OAuth POSTs in 10 seconds.
+
+## Saved posts
+
+Post JSON `viewer` also carries `saved` (false when the request has no sign-in). Saving is private: the author is never notified and no count is shown anywhere. Named collections do not exist yet.
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| POST | `/v1/posts/:id/save` | - | `{ saved: true }` - safe to repeat; 401 signed out; 404 unknown post or one from a blocked account |
+| DELETE | `/v1/posts/:id/save` | - | `{ saved: false }` - safe to repeat; 404 unknown post |
+| GET | `/v1/me/saved` | - | `{ posts: [post], cursor }` - newest saved first, `?cursor=&limit=` pages (limit up to 50, default 24); posts from blocked accounts and deleted posts are left out |

@@ -43,7 +43,7 @@ export type Post = {
   likeCount: number;
   commentCount: number;
   viewCount: number;
-  viewer: { liked: boolean };
+  viewer: { liked: boolean; saved: boolean };
 };
 
 export type ViewLedger = {
@@ -223,6 +223,9 @@ export interface Backend {
   mutes(cursor?: string | null): Promise<UserPage>;
   like(postId: string): Promise<{ liked: boolean; likeCount: number }>;
   unlike(postId: string): Promise<{ liked: boolean; likeCount: number }>;
+  save(postId: string): Promise<{ saved: boolean }>;
+  unsave(postId: string): Promise<{ saved: boolean }>;
+  saved(cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
   view(postId: string, device?: string): Promise<{ viewCount: number }>;
   views(postId: string): Promise<ViewLedger>;
   comments(postId: string, cursor?: string | null): Promise<{ comments: Comment[]; cursor: string | null; total: number }>;

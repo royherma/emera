@@ -100,6 +100,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
           {back ? <IconButton icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/feed"))} /> : <View />}
           {own && (
             <View style={{ flexDirection: "row", gap: space[2] }}>
+              {tabs && <IconButton icon="bookmark" label="Saved" onPress={() => router.push("/saved")} />}
               {onInvite && <IconButton icon="userplus" label="Invite people" onPress={onInvite} />}
               <IconButton icon="sliders" label="Settings" onPress={() => router.push("/settings")} />
             </View>

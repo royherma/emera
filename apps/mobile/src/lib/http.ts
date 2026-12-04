@@ -116,6 +116,12 @@ export const http: Backend = {
   blocks: async (cursor) => userPage(await send("GET", `/v1/me/blocks${pageQuery(cursor)}`)),
   mutes: async (cursor) => userPage(await send("GET", `/v1/me/mutes${pageQuery(cursor)}`)),
   like: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/like`),
+  save: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/save`),
+  unsave: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/save`),
+  saved: async (cursor) => {
+    const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/me/saved${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { posts: r.posts, cursor: r.cursor ?? null };
+  },
   unlike: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/like`),
   view: (postId, device) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/view`, { device }),
   views: (postId) => send("GET", `/v1/posts/${encodeURIComponent(postId)}/views`),

@@ -61,6 +61,43 @@ export function LikeButton({ post, stacked = false, light = false }: { post: Pos
   );
 }
 
+export function SaveButton({ post, light = false }: { post: Post; light?: boolean }) {
+  const { c } = useTheme();
+  const toast = useToast();
+  const [saved, setSaved] = useState(post.viewer.saved);
+  const busy = useRef(false);
+
+  useEffect(() => setSaved(post.viewer.saved), [post.viewer.saved]);
+
+  const toggle = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    const next = !saved;
+    setSaved(next);
+    try {
+      setSaved((await (next ? api.save(post.id) : api.unsave(post.id))).saved);
+    } catch (e) {
+      setSaved(!next);
+      toast(e instanceof ApiError ? e.message : "That didn't go through. Try again.");
+    } finally {
+      busy.current = false;
+    }
+  };
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={saved ? "Remove from saved" : "Save"}
+      accessibilityState={{ selected: saved }}
+      onPress={toggle}
+      hitSlop={6}
+      style={({ pressed, hovered }: PS) => ({ width: 44, height: 44, alignItems: "center", justifyContent: "center", opacity: hovered ? 0.8 : 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+    >
+      <Icon name="bookmark" size={23} color={saved ? sun.sun : light ? "#fff" : c.ink} fill={saved ? sun.sun : "none"} strokeWidth={saved ? 1.9 : 1.7} />
+    </Pressable>
+  );
+}
+
 export function CommentButton({ post }: { post: Post }) {
   const { c } = useTheme();
   const router = useRouter();
@@ -103,6 +140,8 @@ export function EngageBar({ post }: { post: Post }) {
       <LikeButton post={post} />
       <CommentButton post={post} />
       {video && <ViewCount post={post} />}
+      <View style={{ flex: 1 }} />
+      <SaveButton post={post} />
     </View>
   );
 }

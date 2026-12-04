@@ -90,7 +90,7 @@ export async function loadPosts(c: Context<AppEnv>, rows: PostRow[]) {
     likeCount: engagement.likeCount.get(p.id) ?? 0,
     commentCount: engagement.commentCount.get(p.id) ?? 0,
     viewCount: engagement.viewCount.get(p.id) ?? 0,
-    viewer: { liked: engagement.liked.has(p.id) },
+    viewer: { liked: engagement.liked.has(p.id), saved: engagement.saved.has(p.id) },
   }));
 }
 
