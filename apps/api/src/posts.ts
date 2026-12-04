@@ -7,6 +7,7 @@ import { feedFilter, viewerOf } from './viewer';
 import { indexPostStatement } from './search';
 import { decodeCursor, encodeCursor, loadPosts, userJson, usersJson, type PostRow } from './serialize';
 import { capDailyPosts } from './limits';
+import { TAG_PARAM_RE, notifyMentions, tagStatements } from './mentions';
 
 const PAGE = 24;
 
@@ -15,12 +16,13 @@ function pageLimit(raw: string | undefined) {
   return Number.isInteger(n) && n > 0 ? Math.min(n, 50) : PAGE;
 }
 
-export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { userId?: string; cursor?: string; limit?: number; viewerId?: string | null; mode?: 'all' | 'following' }) {
+export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { userId?: string; tag?: string; cursor?: string; limit?: number; viewerId?: string | null; mode?: 'all' | 'following' }) {
   const limit = opts.limit ?? PAGE;
   const cur = decodeCursor(opts.cursor);
   const where: string[] = [];
   const args: (string | number)[] = [];
   if (opts.userId) { where.push('user_id = ?'); args.push(opts.userId); }
+  if (opts.tag) { where.push('id IN (SELECT post_id FROM post_tags WHERE tag = ?)'); args.push(opts.tag); }
   const filter = feedFilter(opts.viewerId ?? null, opts.mode ?? 'all');
   where.push(...filter.where);
   args.push(...filter.args);
@@ -72,7 +74,9 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
     c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at) VALUES (?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt),
     ...mediaIds.map((m, i) => c.env.DB.prepare('UPDATE media SET post_id = ?, position = ?, alt = ? WHERE id = ?').bind(id, i, alts.get(m) ?? '', m)),
     indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
+    ...tagStatements(c.env.DB, id, caption.trim(), createdAt),
   ]);
+  await notifyMentions(c.env, { text: caption, actorId: me.id, postId: id });
   const row = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
   return c.json({ post: (await loadPosts(c, [row]))[0] }, 201);
 });
@@ -95,6 +99,14 @@ postRoutes.delete('/v1/posts/:id', requireAuth, async (c) => {
   ]);
   if (keys.length) await c.env.MEDIA.delete(keys);
   return c.json({ ok: true });
+});
+
+postRoutes.get('/v1/tags/:tag', async (c) => {
+  const tag = c.req.param('tag').replace(/^#/, '').toLowerCase();
+  if (!TAG_PARAM_RE.test(tag)) throw fail(400, 'bad_tag', 'Tags are letters, numbers or underscores.');
+  const viewer = await viewerOf(c);
+  const page = await pagePosts(c, { tag, cursor: c.req.query('cursor'), limit: pageLimit(c.req.query('limit')), viewerId: viewer?.id });
+  return c.json({ tag, ...page });
 });
 
 postRoutes.get('/v1/users/:handle', async (c) => {

@@ -121,7 +121,7 @@ Post JSON also carries `likeCount`, `commentCount`, `viewCount` (people who watc
 
 `comment` = `{ id, postId, parentId, author: user, body, createdAt, replies: [comment] }`. `body` is 1 to 500 characters after trimming. `parentId` must be a top-level comment on the same post, so threads are one level deep (`bad_parent` otherwise). More than 10 comments in a minute from one person returns 429 `slow_down`. Errors: `bad_comment`, `comment_too_long`, `bad_parent`.
 
-`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
+`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked"|"mention", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
 
 ## Spotted a copy, and the protected badge
 
@@ -278,6 +278,16 @@ Design and rules: `docs/chat.md`. Everything needs sign-in; sending needs a hand
 `thread` = `{ id, with, accepted, theyAccepted, muted, lastAt, last: { body, mine, deleted } \| null, unread }`. A message from someone the recipient doesn't follow is a request (`accepted: false` for them); the sender can send 3 until it's accepted (403 `request_pending`). `dmFrom` decides who can start a request: `following` lets only people you follow in, `nobody` stops every new conversation (403 `cant_message` with the reason). Existing accepted conversations keep working. Blocks hide the thread both ways and the error never says who blocked whom.
 
 Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `before` is for older history (50 per page). The live socket never carries message text, only that something changed; the app then calls `?after=latest`. `kind: "me"` is your own room: it pings whenever someone messages you, for the unread badge.
+
+## Hashtags and mentions
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/tags/:tag` | - | `{ tag, posts: [post], cursor }` newest first, `?cursor=&limit=` pages; blocked and muted authors are hidden for a signed-in viewer; 400 `bad_tag` |
+
+Tags in a post caption (`#Sunset`) are stored lowercased in `post_tags` when the post is created: letters, numbers and underscores (Unicode letters allowed), up to 50 characters each, up to 30 per post, digits-only tags and `#` inside links ignored. They go when the post goes. Existing captions are not backfilled.
+
+`@handle` in a caption or comment notifies that person once with `notification.kind = "mention"` (`postId`, plus `commentId` and `preview` for comments). Nobody is notified for mentioning themselves, for a handle that does not exist, across a block in either direction, past the first 10 handles in one caption or comment, or when they already get a `comment` or `reply` notification for that same comment. Public `/p/:id` pages link `@handle` in the caption to `/@handle`.
 
 ## Limits
 

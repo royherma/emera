@@ -196,8 +196,8 @@ features:
     usage: "How topics get found"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: no, cara: yes, pixelfed: yes, vsco: no}
     emera:
-      twist: ""
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Tag pages hide anyone you blocked or muted"
+      maps_to: {screens: ["/tags/:tag"], endpoints: ["GET /v1/tags/:tag"], stories: []}
       help_wanted: true
       effort: S
   - id: mentions-tags
@@ -207,8 +207,8 @@ features:
     usage: "Credit collaborators and pull in friends"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: yes, pixelfed: yes, vsco: partial}
     emera:
-      twist: ""
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "A mention never reaches someone across a block, and never twice"
+      maps_to: {screens: ["/notifications", "/tags/:tag"], endpoints: ["POST /v1/posts", "POST /v1/posts/:id/comments", "GET /v1/notifications"], stories: []}
       help_wanted: true
       effort: M
   - id: text-only-post
