@@ -430,8 +430,8 @@ features:
     usage: "New accounts need a first set of follows"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: yes, pixelfed: yes, vsco: no}
     emera:
-      twist: "Suggestions explained, never paid"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Each suggestion says why, and none are paid"
+      maps_to: {screens: ["/feed", "/search"], endpoints: ["GET /v1/suggestions"], stories: []}
       help_wanted: true
       effort: M
   - id: starter-packs

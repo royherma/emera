@@ -14,6 +14,7 @@ export type User = {
   viewer?: { following: boolean; blocked: boolean; muted: boolean };
 };
 
+export type Suggestion = User & { reason: string };
 export type FeedMode = "all" | "following";
 export type UserPage = { users: User[]; cursor: string | null };
 
@@ -211,6 +212,7 @@ export interface Backend {
   reports(): Promise<CopyReport[]>;
   modReports(): Promise<CopyReport[]>;
   setReportStatus(id: string, status: ReportStatus): Promise<CopyReport>;
+  suggestions(): Promise<Suggestion[]>;
   follow(handle: string): Promise<User>;
   unfollow(handle: string): Promise<User>;
   followers(handle: string, cursor?: string | null): Promise<UserPage>;

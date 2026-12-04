@@ -502,6 +502,20 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     r.report = { ...r.report, status, updatedAt: new Date().toISOString() };
     return { ...r.report, reporter: r.reporter };
   },
+  async suggestions() {
+    await wait();
+    const me = meHandle();
+    const mine = [...edges].filter((e) => e.startsWith(`${me}>`)).map((e) => e.split(">")[1]);
+    const rows = [...users.values()]
+      .filter((u) => u.handle && u.handle !== me && !edges.has(pairOf(me, u.handle)) && !blocked.has(u.handle) && !muted.has(u.handle))
+      .map((u) => {
+        const via = mine.filter((h) => edges.has(pairOf(h, u.handle)));
+        return { u, via };
+      })
+      .sort((a, b) => b.via.length - a.via.length || a.u.handle.localeCompare(b.u.handle))
+      .slice(0, 20);
+    return rows.map(({ u, via }) => ({ ...decorate(u), reason: via.length ? `Followed by @${via[0]}${via.length > 1 ? ` and ${via.length - 1} other${via.length > 2 ? "s" : ""}` : ""}` : "Posting this week" }));
+  },
   async follow(handle) {
     await wait(160);
     const user = target(handle);

@@ -71,6 +71,7 @@ All writes need a signed-in user with a handle. Each returns `{ user }` with fre
 | DELETE | `/v1/follows/:handle` | unfollow |
 | GET | `/v1/users/:handle/followers` | `{ users: [], cursor }` newest first, `?cursor=&limit=` pages |
 | GET | `/v1/users/:handle/following` | `{ users: [], cursor }` same shape |
+| GET | `/v1/suggestions` | sign-in required. `{ users: [] }` up to 20 people to follow, each a `user` plus one `reason` stating the rule that picked them: `Followed by @a` / `Followed by @a and N other(s)` (followed by people you follow, most shared first), then `Posting this week` (posted in the last 7 days, newest first), then `New on Emera` (joined in the last 30 days). Only people with a handle and at least one post; never you, people you follow, blocked either way, or muted |
 | POST | `/v1/blocks/:handle` | block: removes follows in both directions |
 | DELETE | `/v1/blocks/:handle` | unblock |
 | GET | `/v1/me/blocks` | `{ users: [], cursor }` accounts you blocked |
