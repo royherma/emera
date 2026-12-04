@@ -186,6 +186,7 @@ export interface Backend {
   setRole(handle: string, role: SettableRole): Promise<User>;
   logout(): Promise<void>;
   deleteAccount(): Promise<void>;
+  exportData(): Promise<{ filename: string; json: string }>;
   feed(cursor?: string | null, mode?: FeedMode): Promise<{ posts: Post[]; cursor: string | null }>;
   post(id: string): Promise<Post>;
   deletePost(id: string): Promise<void>;

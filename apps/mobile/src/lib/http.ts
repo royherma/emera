@@ -38,6 +38,10 @@ export const http: Backend = {
   setRole: async (handle, role) => (await send<{ user: User }>("PUT", `/v1/admin/users/${encodeURIComponent(handle)}/role`, { role })).user,
   logout: async () => void (await send("POST", "/v1/auth/logout")),
   deleteAccount: async () => void (await send("DELETE", "/v1/me")),
+  exportData: async () => {
+    const doc = await send<{ exportedAt: string; profile: { handle: string | null } }>("GET", "/v1/me/export");
+    return { filename: `emera-${doc.profile.handle ?? "me"}-${doc.exportedAt.slice(0, 10)}.json`, json: JSON.stringify(doc, null, 2) };
+  },
   feed: async (cursor, mode) => {
     const q = new URLSearchParams();
     if (cursor) q.set("cursor", cursor);

@@ -35,6 +35,7 @@ import { mcpRoutes } from './mcp';
 import { instagramRoutes } from './instagram';
 import { writeLimits } from './limits';
 import { accountRoutes } from './account';
+import { exportRoutes } from './export';
 import { spottedRoutes } from './spotted';
 import { badgeRoutes } from './badge';
 
@@ -81,6 +82,7 @@ app.route('/', oauthRoutes);
 app.route('/', mcpRoutes);
 app.route('/', instagramRoutes);
 app.route('/', accountRoutes);
+app.route('/', exportRoutes);
 app.route('/', spottedRoutes);
 app.route('/', badgeRoutes);
 app.route('/', wallRoutes);
