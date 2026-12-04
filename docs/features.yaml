@@ -364,7 +364,7 @@ features:
     platforms: {instagram: yes, tiktok: yes, youtube: partial, pinterest: partial, bluesky: partial, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "Every post states the real rule that put it in your feed"
-      maps_to: {screens: ["post menu: Why am I seeing this", "/feed-rules"], endpoints: ["GET /v1/feed", "GET /v1/search", "GET /v1/users/:handle", "GET /v1/feed/rules"], stories: []}
+      maps_to: {screens: ["/feed-rules"], endpoints: ["GET /v1/feed", "GET /v1/search", "GET /v1/users/:handle", "GET /v1/feed/rules"], stories: []}
       help_wanted: true
       effort: M
   - id: pick-your-feed
