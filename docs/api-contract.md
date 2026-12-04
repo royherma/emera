@@ -44,6 +44,9 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | PATCH | `/v1/posts/:id` | `{ caption }` | `{ post }` - owner only (404 for anyone else), same caption rules as create (`bad_caption`); sets `editedAt`, re-indexes search |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
 | PATCH | `/v1/posts/:id/labels` | `{ aiMade?, sensitive? }` (booleans) | `{ post }` - owner only (404 for anyone else, 401 signed out); omitted keys stay as they were |
+| POST | `/v1/posts` with `draft: true` | `{ mediaIds: [], caption?, alt?, draft: true }` | `201 { post }` saved as a draft: no daily-cap count, not searchable, no notifications, `createdAt` is the save time and `createdAt` in the body is ignored |
+| GET | `/v1/me/drafts` | - | `{ posts: [post] }` your drafts, newest first (up to 100); `GET /v1/posts/:id` on a draft is 404 for everyone but you |
+| POST | `/v1/posts/:id/publish` | `{ caption? }` | `{ post }` owner only, draft only (404 `not_found` otherwise); sets `createdAt` to now, counts toward `POSTS_PER_DAY` (429 `daily_posts`), indexes it for search |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
 | GET | `/v1/feed/rules` | - | `{ rules: [{ id, template, source, emittedBy }] }` public, cacheable (1 hour). Every reason a post can be in a feed, in plain words, with a link to the source file on GitHub. `emittedBy` is `api` or `app` (the app places sponsor cards itself) |

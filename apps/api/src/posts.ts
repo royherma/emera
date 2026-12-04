@@ -9,7 +9,7 @@ import { decodeCursor, encodeCursor, loadPosts, userJson, usersJson, type PostRo
 import { capDailyPosts } from './limits';
 import { writeAltText } from './alttext';
 import { TAG_PARAM_RE, notifyMentions, tagStatements } from './mentions';
-import { whyFollowing, whyNewest, whyProfile } from './why';
+import { whyFollowing, whyNewest, whyProfile, whyRepost } from './why';
 import { sha256Hex } from './crypto';
 
 const PAGE = 24;
@@ -23,7 +23,7 @@ export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { user
   const limit = opts.limit ?? PAGE;
   if (opts.mode === 'following' && opts.viewerId && !opts.userId) return pageFollowing(c, opts.viewerId, opts.cursor, limit);
   const cur = decodeCursor(opts.cursor);
-  const where: string[] = [];
+  const where: string[] = ['draft = 0'];
   const args: (string | number)[] = [];
   if (opts.userId) { where.push('user_id = ?'); args.push(opts.userId); }
   if (opts.tag) { where.push('id IN (SELECT post_id FROM post_tags WHERE tag = ?)'); args.push(opts.tag); }
@@ -57,7 +57,7 @@ async function pageFollowing(c: Parameters<typeof loadPosts>[0], me: string, cur
         (SELECT MAX(r.created_at) FROM reposts r WHERE ${reposter}) AS rt,
         (SELECT r.user_id FROM reposts r WHERE ${reposter} ORDER BY r.created_at DESC, r.user_id DESC LIMIT 1) AS rb,
         (p.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?)) AS fa
-      FROM posts p WHERE ${filter.where.map((w) => w.replace(/\buser_id\b/, 'p.user_id')).join(' AND ')}
+      FROM posts p WHERE p.draft = 0 AND ${filter.where.map((w) => w.replace(/\buser_id\b/, 'p.user_id')).join(' AND ')}
     ) WHERE (fa = 1 OR rt IS NOT NULL)`;
   const sortAt = 'MAX(CASE WHEN fa = 1 THEN created_at ELSE 0 END, COALESCE(rt, 0))';
   const where = cur ? ` AND (${sortAt} < ? OR (${sortAt} = ? AND id < ?))` : '';
@@ -71,7 +71,10 @@ async function pageFollowing(c: Parameters<typeof loadPosts>[0], me: string, cur
   const by = new Map(users.map((u) => [u.id, { handle: u.handle, name: u.display_name }]));
   const last = slice[slice.length - 1];
   return {
-    posts: posts.map((p, i) => ({ ...p, ...(by.has(slice[i].rb ?? '') ? { repostedBy: by.get(slice[i].rb!)! } : {}) })),
+    posts: posts.map((p, i) => {
+      const rb = by.get(slice[i].rb ?? '');
+      return rb ? { ...p, repostedBy: rb, why: whyRepost(rb.handle ?? '') } : { ...p, why: whyFollowing(p.author.handle ?? '') };
+    }),
     cursor: rows.length > limit ? encodeCursor({ id: last.id, created_at: at(last) } as PostRow) : null,
   };
 }
@@ -111,24 +114,24 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   ).bind(...mediaIds, me.id).all<{ id: string }>();
   if (found.results.length !== mediaIds.length) throw fail(400, 'bad_media', 'Each file must be one of your finished uploads that is not in a post yet.');
 
+  const draft = body.draft === true;
   const now = Date.now();
   let createdAt = now;
-  if (body.createdAt !== undefined) {
+  if (body.createdAt !== undefined && !draft) {
     const t = typeof body.createdAt === 'string' ? Date.parse(body.createdAt) : NaN;
     if (!Number.isFinite(t) || t > now || t < Date.UTC(2000, 0, 1)) throw fail(400, 'bad_date', 'createdAt must be an ISO date in the past.');
     createdAt = t;
   }
-  await capDailyPosts(c.env, me.id, createdAt);
+  if (!draft) await capDailyPosts(c.env, me.id, createdAt);
   const id = newId(10);
   const sess = await c.env.DB.prepare('SELECT client_id FROM sessions WHERE token_hash = ?').bind(await sha256Hex((c.req.header('Authorization') ?? '').slice(7).trim())).first<{ client_id: string | null }>();
   const via = sess?.client_id && sess.client_id !== 'auto-import' ? 'mcp' : null;
   await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, via, ai_made, sensitive) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, via, labels.aiMade ? 1 : 0, labels.sensitive ? 1 : 0),
+    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, via, ai_made, sensitive, draft) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, via, labels.aiMade ? 1 : 0, labels.sensitive ? 1 : 0, draft ? 1 : 0),
     ...mediaIds.map((m, i) => c.env.DB.prepare('UPDATE media SET post_id = ?, position = ?, alt = ? WHERE id = ?').bind(id, i, alts.get(m) ?? '', m)),
-    indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
-    ...tagStatements(c.env.DB, id, caption.trim(), createdAt),
+    ...(draft ? [] : [indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')), ...tagStatements(c.env.DB, id, caption.trim(), createdAt)]),
   ]);
-  await notifyMentions(c.env, { text: caption, actorId: me.id, postId: id });
+  if (!draft) await notifyMentions(c.env, { text: caption, actorId: me.id, postId: id });
   const row = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
   const post = (await loadPosts(c, [row]))[0];
   if (c.env.AI) {
@@ -138,8 +141,36 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   return c.json({ post }, 201);
 });
 
+postRoutes.get('/v1/me/drafts', requireAuth, async (c) => {
+  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? AND draft = 1 ORDER BY created_at DESC, id DESC LIMIT 100').bind(c.get('user').id).all<PostRow>()).results;
+  return c.json({ posts: await loadPosts(c, rows) });
+});
+
+postRoutes.post('/v1/posts/:id/publish', requireAuth, requireHandle, async (c) => {
+  const me = c.get('user');
+  const id = c.req.param('id');
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND user_id = ? AND draft = 1').bind(id, me.id).first<PostRow>();
+  if (!row) throw fail(404, 'not_found', 'No such draft.');
+  const raw = await c.req.json().catch(() => null);
+  const body: Record<string, unknown> = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const caption = body.caption === undefined ? row.caption : body.caption;
+  if (typeof caption !== 'string' || caption.length > 2200) throw fail(400, 'bad_caption', 'Captions can be up to 2200 characters.');
+  const now = Date.now();
+  await capDailyPosts(c.env, me.id, now);
+  const moved = await c.env.DB.prepare('UPDATE posts SET draft = 0, caption = ?, created_at = ? WHERE id = ? AND draft = 1').bind(caption.trim(), now, id).run();
+  if (!moved.meta.changes) throw fail(404, 'not_found', 'No such draft.');
+  const alts = (await c.env.DB.prepare('SELECT alt FROM media WHERE post_id = ? ORDER BY position').bind(id).all<{ alt: string }>()).results.map((m) => m.alt);
+  await indexPostStatement(c.env.DB, id, caption.trim(), alts).run();
+  const tags = tagStatements(c.env.DB, id, caption.trim(), now);
+  if (tags.length) await c.env.DB.batch(tags);
+  await notifyMentions(c.env, { text: caption, actorId: me.id, postId: id });
+  const fresh = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
+  return c.json({ post: (await loadPosts(c, [fresh]))[0] });
+});
+
 postRoutes.get('/v1/posts/:id', async (c) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow & { draft: number }>();
+  if (row?.draft && row.user_id !== (await viewerOf(c))?.id) throw fail(404, 'not_found', 'No such post.');
   if (!row) throw fail(404, 'not_found', 'No such post.');
   return c.json({ post: (await loadPosts(c, [row]))[0] });
 });

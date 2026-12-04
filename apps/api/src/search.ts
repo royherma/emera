@@ -39,7 +39,7 @@ searchRoutes.get('/v1/search', async (c) => {
   if (!match) return c.json({ posts: [], cursor: null });
   const rows = (await c.env.DB.prepare(
     `SELECT p.* FROM posts_fts f JOIN posts p ON p.id = f.post_id
-     WHERE posts_fts MATCH ?
+     WHERE posts_fts MATCH ? AND p.draft = 0
      ORDER BY bm25(posts_fts, 0.0, 5.0, 2.0), p.created_at DESC LIMIT ? OFFSET ?`,
   ).bind(match, LIMIT + 1, offset).all<PostRow>()).results;
   const posts = (await loadPosts(c, rows.slice(0, LIMIT))).map((p) => ({ ...p, why: whySearch(q) }));

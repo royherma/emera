@@ -78,7 +78,7 @@ export default function Upload() {
     setFiles((f) => [...f, ...next].slice(0, MAX));
   };
 
-  const post = async () => {
+  const post = async (draft = false) => {
     setError(null);
     try {
       const ids: string[] = [];
@@ -87,12 +87,12 @@ export default function Upload() {
         setBusy(label);
         ids.push((await api.uploadMedia(files[i], (share) => setBusy(`${label} · ${Math.round(share * 100)}%`))).id);
       }
-      setBusy("Signing and posting");
-      const created = await api.createPost({ mediaIds: ids, caption, ...labels });
+      setBusy(draft ? "Saving" : "Signing and posting");
+      const created = await api.createPost({ mediaIds: ids, caption, ...labels, draft });
       setFiles([]);
       setCaption("");
       setLabels({ aiMade: false, sensitive: false });
-      router.push({ pathname: "/p/[id]", params: { id: created.id } });
+      router.push(draft ? "/drafts" : { pathname: "/p/[id]", params: { id: created.id } });
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
     } finally {
@@ -150,14 +150,21 @@ export default function Upload() {
       </View>
 
       {error && <View style={{ marginTop: space[4] }}><Banner text={error} /></View>}
-      <View style={{ marginTop: space[5], flexDirection: "row", alignItems: "center", gap: space[3] }}>
+      <View style={{ marginTop: space[5] }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space[3] }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Post options" onPress={() => openSheet((() => <LabelsBody initial={labels} onChange={setLabels} />) as SheetBody)} style={{ width: 52, height: 52, borderRadius: radius.field, backgroundColor: c.sunk, alignItems: "center", justifyContent: "center" }}>
           <Icon name="dots" size={22} color={c.ink} />
           {marked && <View style={{ position: "absolute", top: 12, right: 12, width: 8, height: 8, borderRadius: 4, backgroundColor: c.sun }} />}
         </Pressable>
         <View style={{ flex: 1 }}>
-          <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={post} />
+          <Button label={busy ?? "Post"} size="lg" busy={!!busy} disabled={files.length === 0} onPress={() => post()} />
         </View>
+        </View>
+        {files.length > 0 && !busy && (
+          <Pressable accessibilityRole="button" onPress={() => post(true)} hitSlop={8} style={{ alignSelf: "center", paddingVertical: space[3] }}>
+            <Text style={[type.name, { color: c.ink2 }]}>Save draft</Text>
+          </Pressable>
+        )}
       </View>
     </Screen>
   );

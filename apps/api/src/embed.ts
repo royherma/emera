@@ -12,7 +12,7 @@ const MIN_WIDTH = 240;
 const FOOTER = 96;
 
 const postFrom = async (c: Context<AppEnv>, id: string) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(id).first<PostRow>();
   return row ? (await loadPosts(c, [row]))[0] : null;
 };
 

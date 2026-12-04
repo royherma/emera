@@ -611,7 +611,7 @@ features:
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: partial, cara: partial, pixelfed: partial, vsco: yes}
     emera:
       twist: "Synced across devices"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      maps_to: {screens: ["/upload", "/drafts"], endpoints: ["GET /v1/me/drafts", "POST /v1/posts/:id/publish"], stories: []}
       help_wanted: true
       effort: M
   - id: video-views

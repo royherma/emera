@@ -8,7 +8,7 @@ export const proofRoutes = new Hono<AppEnv>();
 
 proofRoutes.get('/v1/posts/:id/proof', async (c) => {
   const id = c.req.param('id');
-  const post = await c.env.DB.prepare('SELECT id, user_id, created_at, via, ai_made FROM posts WHERE id = ?').bind(id).first<{ id: string; user_id: string; created_at: number; via: string | null; ai_made: number }>();
+  const post = await c.env.DB.prepare('SELECT id, user_id, created_at, via, ai_made FROM posts WHERE id = ? AND draft = 0').bind(id).first<{ id: string; user_id: string; created_at: number; via: string | null; ai_made: number }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
   const [author, media, imp] = await Promise.all([
     c.env.DB.prepare('SELECT handle, display_name, role, automated, automated_by_mod FROM users WHERE id = ?').bind(post.user_id).first<{ handle: string | null; display_name: string; role: string | null; automated: number; automated_by_mod: number }>(),

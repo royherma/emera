@@ -81,7 +81,7 @@ export async function renderCard(svg: string): Promise<Uint8Array> {
 export const cardRoutes = new Hono<AppEnv>();
 
 cardRoutes.get('/p/:id/card.png', async (c) => {
-  const post = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const post = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(c.req.param('id')).first<PostRow>();
   if (!post) return notFoundPage('We could not find that post.');
   const [author, media] = await Promise.all([
     c.env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(post.user_id).first<UserRow>(),

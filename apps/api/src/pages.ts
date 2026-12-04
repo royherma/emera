@@ -213,9 +213,9 @@ pages.get('/:seg{@[A-Za-z0-9_]+}', async (c) => {
   const handle = c.req.param('seg').slice(1).toLowerCase();
   const user = await c.env.DB.prepare('SELECT * FROM users WHERE handle = ?').bind(handle).first<UserRow>();
   if (!user) return notFoundPage('We could not find that creator.');
-  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 60').bind(user.id).all<PostRow>()).results;
+  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? AND draft = 0 ORDER BY created_at DESC, id DESC LIMIT 60').bind(user.id).all<PostRow>()).results;
   const posts = await loadPosts(c, rows);
-  const total = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ?').bind(user.id).first<{ n: number }>())?.n ?? 0;
+  const total = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND draft = 0').bind(user.id).first<{ n: number }>())?.n ?? 0;
   const origin = siteOrigin(c);
   const links = (() => { try { const v = JSON.parse(user.links ?? '[]'); return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && /^https?:\/\//.test(x)) : []; } catch { return []; } })();
   const avatar = user.avatar_url ? `<img src="${esc(user.avatar_url)}" alt="">` : initial(user.display_name || handle);
@@ -250,7 +250,7 @@ ${user.bio ? `<p class="bio">${esc(user.bio)}</p>` : ''}${links.map((l) => `<p c
 });
 
 pages.get('/p/:id', async (c) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(c.req.param('id')).first<PostRow>();
   if (!row) return notFoundPage('We could not find that post.');
   const [post] = await loadPosts(c, [row]);
   const a = post.author;
@@ -292,7 +292,7 @@ const spottedMeta = (c: Context<AppEnv>, id: string): Meta => ({ title: `Spotted
 
 pages.get('/p/:id/spotted', async (c) => {
   const id = c.req.param('id');
-  const row = await c.env.DB.prepare('SELECT id FROM posts WHERE id = ?').bind(id).first();
+  const row = await c.env.DB.prepare('SELECT id FROM posts WHERE id = ? AND draft = 0').bind(id).first();
   if (!row) return notFoundPage('We could not find that post.');
   return layout(spottedMeta(c, id), spottedForm(id));
 });
@@ -338,8 +338,8 @@ function postLd(post: Post, name: string, transcript: string, origin: string) {
 
 pages.get('/sitemap-creators.xml', async (c) => {
   const origin = siteOrigin(c);
-  const users = (await c.env.DB.prepare('SELECT u.handle, MAX(p.created_at) AS last FROM users u JOIN posts p ON p.user_id = u.id WHERE u.handle IS NOT NULL GROUP BY u.id ORDER BY last DESC LIMIT 5000').all<{ handle: string; last: number }>()).results;
-  const posts = (await c.env.DB.prepare('SELECT p.id, p.created_at FROM posts p JOIN users u ON u.id = p.user_id WHERE u.handle IS NOT NULL ORDER BY p.created_at DESC LIMIT 45000').all<{ id: string; created_at: number }>()).results;
+  const users = (await c.env.DB.prepare('SELECT u.handle, MAX(p.created_at) AS last FROM users u JOIN posts p ON p.user_id = u.id AND p.draft = 0 WHERE u.handle IS NOT NULL GROUP BY u.id ORDER BY last DESC LIMIT 5000').all<{ handle: string; last: number }>()).results;
+  const posts = (await c.env.DB.prepare('SELECT p.id, p.created_at FROM posts p JOIN users u ON u.id = p.user_id WHERE p.draft = 0 AND u.handle IS NOT NULL ORDER BY p.created_at DESC LIMIT 45000').all<{ id: string; created_at: number }>()).results;
   const url = (loc: string, at: number) => `<url><loc>${esc(loc)}</loc><lastmod>${new Date(at).toISOString().slice(0, 10)}</lastmod></url>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...users.map((u) => url(`${origin}/@${u.handle}`, u.last)), ...posts.map((p) => url(`${origin}/p/${p.id}`, p.created_at))].join('\n')}\n</urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });

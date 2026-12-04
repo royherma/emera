@@ -220,8 +220,10 @@ export interface Backend {
   tag(tag: string, cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
   profile(handle: string, cursor?: string | null): Promise<{ user: User; posts: Post[]; cursor: string | null }>;
   uploadMedia(file: PickedFile, onProgress?: (share: number) => void): Promise<Media>;
-  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string>; aiMade?: boolean; sensitive?: boolean }): Promise<Post>;
+  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string>; aiMade?: boolean; sensitive?: boolean; draft?: boolean }): Promise<Post>;
   setPostLabels(id: string, labels: { aiMade?: boolean; sensitive?: boolean }): Promise<Post>;
+  drafts(): Promise<Post[]>;
+  publishDraft(id: string, caption?: string): Promise<Post>;
   listInvites(): Promise<{ invites: Invite[]; limit: number; open?: boolean }>;
   createInvite(maxUses?: number): Promise<{ code: string; url: string }>;
   report(input: { postId: string; url: string; note: string }): Promise<{ id: string }>;

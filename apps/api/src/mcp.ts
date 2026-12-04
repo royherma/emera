@@ -36,7 +36,7 @@ async function call(x: Ctx, name: string, a: Record<string, any>) {
     return text(s.connected ? `Instagram is connected as @${s.username}. Use preview_import with from: "instagram" to see the reels.` : `Open this link to sign in with Instagram (good for 15 minutes): ${s.connectUrl}\nEmera only reads your posts there and never posts to Instagram.`, s);
   }
   if (name === 'whoami') {
-    const n = await x.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ?').bind(x.user.id).first<{ n: number }>();
+    const n = await x.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND draft = 0').bind(x.user.id).first<{ n: number }>();
     return text(x.user.handle ? `Connected as @${x.user.handle} (${x.user.display_name}). ${n?.n ?? 0} posts. Profile: ${x.site}/@${x.user.handle}` : 'Signed in, but no handle yet. Finish sign-up in the Emera app first.', { handle: x.user.handle, posts: n?.n ?? 0 });
   }
   if (name === 'preview_import') {
@@ -76,7 +76,7 @@ async function call(x: Ctx, name: string, a: Record<string, any>) {
     return text(`Posted: ${postLink(x, post.id)}`, { id: post.id, url: postLink(x, post.id) });
   }
   if (name === 'list_my_posts') {
-    const rows = await x.env.DB.prepare('SELECT id, caption, created_at FROM posts WHERE user_id = ? ORDER BY created_at DESC LIMIT ?').bind(x.user.id, Math.min(50, Number(a.limit) || 10)).all<{ id: string; caption: string; created_at: number }>();
+    const rows = await x.env.DB.prepare('SELECT id, caption, created_at FROM posts WHERE user_id = ? AND draft = 0 ORDER BY created_at DESC LIMIT ?').bind(x.user.id, Math.min(50, Number(a.limit) || 10)).all<{ id: string; caption: string; created_at: number }>();
     return text(rows.results.map((p) => `- ${new Date(p.created_at).toISOString().slice(0, 10)} ${postLink(x, p.id)} ${p.caption.replace(/\s+/g, ' ').slice(0, 60)}`).join('\n') || 'No posts yet.', { posts: rows.results });
   }
   throw new RpcError(-32602, `Unknown tool ${name}`);
