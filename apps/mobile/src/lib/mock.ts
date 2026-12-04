@@ -85,7 +85,8 @@ const posts: Post[] = seeds.map(([handle, caption, w, h, ago, kind], i) => {
     likeCount: 0,
     commentCount: 0,
     viewCount: 0,
-    viewer: { liked: false, saved: false },
+    repostCount: 0,
+    viewer: { liked: false, saved: false, reposted: false },
     media: [makeMedia(handle, w * 400, h * 400, photoFor[id] ? "image" : (kind ?? "image"), photoFor[id] ? `mock:photo/${photoFor[id]}` : `mock:art/${id}`, createdAt)],
   };
 });
@@ -160,6 +161,7 @@ const pageOf = (handles: string[], cursor?: string | null): UserPage => {
 
 const likes = new Map<string, Set<string>>();
 const saves = new Map<string, Map<string, number>>();
+const reposts = new Map<string, Map<string, number>>();
 const views = new Map<string, Map<string, number>>();
 const plays = new Map<string, number>();
 const VIEW_RULE = "A view is one signed-in person who watched at least 2 seconds with half the video on screen. Each person counts once and the maker's own plays don't count. Watching again a minute or more later adds a play to that person's row, not a view.";
@@ -192,7 +194,7 @@ seedComments.forEach(([i, handle, body, ago, parentId], n) => {
 
 const view = (p: Post): Post => {
   const me = token ? sessions.get(token) : undefined;
-  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, viewer: { liked: !!me && !!likes.get(p.id)?.has(me), saved: !!me && !!saves.get(me)?.has(p.id) } };
+  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, repostCount: reposts.get(p.id)?.size ?? 0, viewer: { liked: !!me && !!likes.get(p.id)?.has(me), saved: !!me && !!saves.get(me)?.has(p.id), reposted: !!me && !!reposts.get(p.id)?.has(me) } };
 };
 
 const userById = (id: string) => [...users.values()].find((u) => u.id === id)!;
@@ -332,13 +334,27 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
   async feed(cursor, mode?: FeedMode) {
     await wait();
     const me = token && sessions.has(token) ? meHandle() : null;
+    const sharer = (p: Post) => {
+      if (mode !== "following" || !me) return null;
+      const hit = [...(reposts.get(p.id) ?? [])]
+        .map(([id, at]) => ({ u: userById(id), at }))
+        .filter(({ u }) => u && edges.has(pairOf(me, u.handle)) && !blocked.has(u.handle) && !muted.has(u.handle))
+        .sort((a, b) => b.at - a.at)[0];
+      return hit ?? null;
+    };
+    const when = (p: Post) => Math.max(edges.has(pairOf(me ?? "", handleOf(p.author))) ? +new Date(p.createdAt) : 0, sharer(p)?.at ?? 0);
     const all = sorted().filter((p) => {
       const h = handleOf(p.author);
       if (me && (blocked.has(h) || muted.has(h))) return false;
-      return mode === "following" ? !!me && edges.has(pairOf(me, h)) : true;
+      return mode === "following" ? !!me && (edges.has(pairOf(me, h)) || !!sharer(p)) : true;
     });
+    if (mode === "following") all.sort((a, b) => when(b) - when(a));
     const start = cursor ? Number(cursor) : 0;
-    const page = all.slice(start, start + 20).map(view).map((p) => ({ ...p, why: mode === "following" ? { rule: "following", text: `You follow @${p.author.handle}` } : { rule: "newest", text: "Newest posts from everyone, in time order. Nothing is boosted or paid" } }));
+    const page = all.slice(start, start + 20).map((p) => {
+      const s = sharer(p);
+      const own = edges.has(pairOf(me ?? "", handleOf(p.author))) ? +new Date(p.createdAt) : 0;
+      return s && s.at > own ? { ...view(p), repostedBy: { handle: s.u.handle, name: s.u.displayName } } : view(p);
+    }).map((p) => ({ ...p, why: mode === "following" ? { rule: "following", text: `You follow @${p.author.handle}` } : { rule: "newest", text: "Newest posts from everyone, in time order. Nothing is boosted or paid" } }));
     return { posts: page, cursor: start + 20 < all.length ? String(start + 20) : null };
   },
   async tag(tag, cursor) {
@@ -389,7 +405,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const id = `p_${++counter}`;
     const media = pending.filter((m) => mediaIds.includes(m.id)).map((m) => ({ ...m, alt: alt?.[m.id]?.trim() ?? "" }));
     if (!media.length) throw new ApiError("bad_request", "Add at least one photo or video.");
-    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, viewer: { liked: false, saved: false } };
+    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false } };
     posts.unshift(post);
     return view(post);
   },
@@ -646,6 +662,24 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const start = cursor ? Number(cursor) : 0;
     return { posts: mine.slice(start, start + 24).map(view), cursor: start + 24 < mine.length ? String(start + 24) : null };
   },
+  async repost(postId) {
+    await wait(120);
+    const me = current();
+    const post = posts.find((p) => p.id === postId);
+    if (!post) throw new ApiError("not_found", "That post isn't here anymore.");
+    if (post.author.id === me.id) throw new ApiError("own_post", "You can't repost your own post.");
+    const map = reposts.get(postId) ?? new Map<string, number>();
+    if (!map.has(me.id)) map.set(me.id, Date.now());
+    reposts.set(postId, map);
+    return { reposted: true, repostCount: map.size };
+  },
+  async unrepost(postId) {
+    await wait(120);
+    const me = current();
+    const map = reposts.get(postId);
+    map?.delete(me.id);
+    return { reposted: false, repostCount: map?.size ?? 0 };
+  },
   async view(postId) {
     await wait(60);
     const me = current();
@@ -755,7 +789,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       if (imported.has(it.id)) continue;
       const src = posts.find((p) => `mock:${p.id}` === it.id)!;
       const id = `p_${++counter}`;
-      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewer: { liked: false, saved: false } });
+      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false } });
       imported.add(it.id);
       n++;
     }

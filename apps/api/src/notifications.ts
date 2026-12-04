@@ -5,7 +5,7 @@ import { newId } from './crypto';
 import { originOf } from './http';
 import { decodeCursor, encodeCursor, iso, userJson, type PostRow } from './serialize';
 
-export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked' | 'mention';
+export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked' | 'mention' | 'repost';
 
 export const checkedText = (found: number, posts = 10) =>
   found > 0 ? `We checked your ${posts} newest posts for copies. Found ${found}.` : `We checked your ${posts} newest posts. No copies found.`;
@@ -23,10 +23,10 @@ function limitOf(raw: string | undefined) {
 export async function notify(env: Env, n: { userId: string; kind: NotifyKind; actorId: string; postId?: string | null; commentId?: string | null }) {
   if (n.userId === n.actorId) return;
   const now = Date.now();
-  if (n.kind === 'like' && n.postId) {
+  if ((n.kind === 'like' || n.kind === 'repost') && n.postId) {
     const open = await env.DB.prepare(
-      `SELECT id, actor_id FROM notifications WHERE user_id = ? AND kind = 'like' AND post_id = ? AND read_at IS NULL`,
-    ).bind(n.userId, n.postId).first<{ id: string; actor_id: string }>();
+      `SELECT id, actor_id FROM notifications WHERE user_id = ? AND kind = ? AND post_id = ? AND read_at IS NULL`,
+    ).bind(n.userId, n.kind, n.postId).first<{ id: string; actor_id: string }>();
     if (open) {
       if (open.actor_id !== n.actorId) {
         await env.DB.prepare('UPDATE notifications SET count = count + 1, actor_id = ?, created_at = ? WHERE id = ?').bind(n.actorId, now, open.id).run();

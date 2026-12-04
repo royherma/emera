@@ -133,6 +133,8 @@ export const http: Backend = {
     return { posts: r.posts, cursor: r.cursor ?? null };
   },
   unlike: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/like`),
+  repost: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/repost`),
+  unrepost: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/repost`),
   view: (postId, device) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/view`, { device }),
   views: (postId) => send("GET", `/v1/posts/${encodeURIComponent(postId)}/views`),
   comments: async (postId, cursor) => {

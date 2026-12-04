@@ -39,6 +39,12 @@ export function PostRow({ post, width, onDeleted, list }: { post: Post; width: n
   const watchRef = useWatchTime(post);
   return (
     <View style={{ width, gap: space[2] }}>
+      {post.repostedBy && (
+        <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: "/u/[handle]", params: { handle: post.repostedBy!.handle } })} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 2 }}>
+          <Icon name="repost" size={14} color={c.ink3} />
+          <Text numberOfLines={1} style={[type.meta, { color: c.ink3 }]}>Reposted by @{post.repostedBy.handle}</Text>
+        </Pressable>
+      )}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 }}>
         <Pressable accessibilityRole="link" accessibilityLabel={`${post.author.displayName}'s profile`} onPress={() => router.push({ pathname: "/u/[handle]", params: { handle: post.author.handle } })} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minWidth: 0 }}>
           <Avatar user={post.author} size={38} />

@@ -128,6 +128,17 @@ Post JSON also carries `likeCount`, `commentCount`, `viewCount` (people who watc
 
 `notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked"|"mention", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
 
+## Reposts
+
+Post JSON also carries `repostCount` and `viewer.reposted`. Reposting puts someone else's post in your followers' Following feed, always credited to the maker and never copied. No quote-posts.
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| POST | `/v1/posts/:id/repost` | - | `{ reposted: true, repostCount }` - safe to repeat; `401` signed out; `404` unknown post or one whose author blocked you or you blocked; `400 own_post` for your own post |
+| DELETE | `/v1/posts/:id/repost` | - | `{ reposted: false, repostCount }` - safe to repeat |
+
+`GET /v1/feed?mode=following` also returns posts reposted by people you follow. Each item is the original post (`author` is always the maker) and, when the repost is why it is there, carries `repostedBy: { handle, name }` (the most recent follower who reposted it). An item shows once, ordered by the newest of its post time (if you follow the maker) and its latest repost time; `cursor` pages that order. Reposts by blocked or muted people, and posts by blocked or muted makers, are left out. The Everyone feed (`mode=all`), profiles and search do not change. The maker gets a `repost` notification (`kind: "repost"`, folded per post like likes); deleting the post or the account removes the reposts.
+
 ## Spotted a copy, and the protected badge
 
 Fans are the best way to find copies inside other apps. Anyone can tell a creator where they saw a copy; nothing is filed until the creator confirms.

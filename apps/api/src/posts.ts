@@ -21,6 +21,7 @@ function pageLimit(raw: string | undefined) {
 
 export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { userId?: string; tag?: string; cursor?: string; limit?: number; viewerId?: string | null; mode?: 'all' | 'following' }) {
   const limit = opts.limit ?? PAGE;
+  if (opts.mode === 'following' && opts.viewerId && !opts.userId) return pageFollowing(c, opts.viewerId, opts.cursor, limit);
   const cur = decodeCursor(opts.cursor);
   const where: string[] = [];
   const args: (string | number)[] = [];
@@ -39,6 +40,40 @@ export async function pagePosts(c: Parameters<typeof loadPosts>[0], opts: { user
     why: opts.userId ? whyProfile(p.author.handle ?? '') : opts.mode === 'following' ? whyFollowing(p.author.handle ?? '') : whyNewest(),
   }));
   return { posts, cursor: more ? encodeCursor(slice[slice.length - 1]) : null };
+}
+
+// Newest of: a followed author's post time, or the latest repost by someone you follow (not blocked or muted).
+async function pageFollowing(c: Parameters<typeof loadPosts>[0], me: string, cursor: string | undefined, limit: number) {
+  const cur = decodeCursor(cursor);
+  const reposter = `r.post_id = p.id AND r.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?)
+    AND r.user_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?)
+    AND r.user_id NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id = ?)
+    AND r.user_id NOT IN (SELECT muted_id FROM mutes WHERE muter_id = ?)`;
+  const mine = [me, me, me, me];
+  const filter = feedFilter(me, 'all');
+  const args: (string | number)[] = [...mine, ...mine, me];
+  const sql = `SELECT * FROM (
+      SELECT p.*,
+        (SELECT MAX(r.created_at) FROM reposts r WHERE ${reposter}) AS rt,
+        (SELECT r.user_id FROM reposts r WHERE ${reposter} ORDER BY r.created_at DESC, r.user_id DESC LIMIT 1) AS rb,
+        (p.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?)) AS fa
+      FROM posts p WHERE ${filter.where.map((w) => w.replace(/\buser_id\b/, 'p.user_id')).join(' AND ')}
+    ) WHERE (fa = 1 OR rt IS NOT NULL)`;
+  const sortAt = 'MAX(CASE WHEN fa = 1 THEN created_at ELSE 0 END, COALESCE(rt, 0))';
+  const where = cur ? ` AND (${sortAt} < ? OR (${sortAt} = ? AND id < ?))` : '';
+  const all = [...args, ...filter.args, ...(cur ? [cur.at, cur.at, cur.id] : [])];
+  const rows = (await c.env.DB.prepare(`${sql}${where} ORDER BY ${sortAt} DESC, id DESC LIMIT ?`).bind(...all, limit + 1).all<PostRow & { rt: number | null; rb: string | null; fa: number }>()).results;
+  const slice = rows.slice(0, limit);
+  const at = (r: (typeof rows)[number]) => Math.max(r.fa ? r.created_at : 0, r.rt ?? 0);
+  const posts = await loadPosts(c, slice);
+  const ids = [...new Set(slice.filter((r) => r.rb && r.rt! > (r.fa ? r.created_at : 0)).map((r) => r.rb!))];
+  const users = ids.length ? (await c.env.DB.prepare(`SELECT * FROM users WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all<UserRow>()).results : [];
+  const by = new Map(users.map((u) => [u.id, { handle: u.handle, name: u.display_name }]));
+  const last = slice[slice.length - 1];
+  return {
+    posts: posts.map((p, i) => ({ ...p, ...(by.has(slice[i].rb ?? '') ? { repostedBy: by.get(slice[i].rb!)! } : {}) })),
+    cursor: rows.length > limit ? encodeCursor({ id: last.id, created_at: at(last) } as PostRow) : null,
+  };
 }
 
 export const postRoutes = new Hono<AppEnv>();

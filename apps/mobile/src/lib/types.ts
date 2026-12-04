@@ -47,8 +47,10 @@ export type Post = {
   likeCount: number;
   commentCount: number;
   viewCount: number;
-  viewer: { liked: boolean; saved: boolean };
+  repostCount: number;
+  viewer: { liked: boolean; saved: boolean; reposted: boolean };
   why?: { rule: string; text: string };
+  repostedBy?: { handle: string; name: string };
 };
 
 export type FeedRule = { id: string; template: string; source: string; emittedBy: "api" | "app" };
@@ -68,7 +70,7 @@ export type ViewLedger = {
 
 export type Comment = { id: string; postId: string; parentId: string | null; author: User; body: string; createdAt: string; replies: Comment[] };
 
-export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "mention";
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "mention" | "repost";
 
 export type Notification = {
   id: string;
@@ -237,6 +239,8 @@ export interface Backend {
   save(postId: string): Promise<{ saved: boolean }>;
   unsave(postId: string): Promise<{ saved: boolean }>;
   saved(cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
+  repost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
+  unrepost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
   view(postId: string, device?: string): Promise<{ viewCount: number }>;
   views(postId: string): Promise<ViewLedger>;
   comments(postId: string, cursor?: string | null): Promise<{ comments: Comment[]; cursor: string | null; total: number }>;

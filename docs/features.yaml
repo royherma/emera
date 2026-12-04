@@ -532,9 +532,9 @@ features:
     usage: "Spreads work beyond a maker's followers"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: partial, bluesky: yes, cara: yes, pixelfed: yes, vsco: partial}
     emera:
-      twist: "Reposts always point to the original maker"
-      maps_to: {screens: [], endpoints: [], stories: []}
-      help_wanted: true
+      twist: "Credit always stays with the maker"
+      maps_to: {screens: ["/feed", "/notifications"], endpoints: ["POST /v1/posts/:id/repost", "DELETE /v1/posts/:id/repost"], stories: []}
+      help_wanted: false
       effort: M
   - id: private-accounts
     name: "Private accounts and follow requests"
