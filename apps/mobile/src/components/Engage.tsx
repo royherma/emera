@@ -8,6 +8,7 @@ import { ApiError, type Post } from "@/lib/types";
 import { space, sun, type } from "@/lib/theme";
 import { useToast } from "@/state/toast";
 import { useTheme } from "@/state/theme";
+import { useAuth } from "@/state/auth";
 import { useUnread } from "@/state/unread";
 import { useViewCount } from "@/state/views";
 
@@ -61,6 +62,53 @@ export function LikeButton({ post, stacked = false, light = false }: { post: Pos
   );
 }
 
+export function RepostButton({ post }: { post: Post }) {
+  const { c } = useTheme();
+  const toast = useToast();
+  const [on, setOn] = useState(post.viewer.reposted);
+  const [n, setN] = useState(post.repostCount);
+  const busy = useRef(false);
+
+  useEffect(() => {
+    setOn(post.viewer.reposted);
+    setN(post.repostCount);
+  }, [post.viewer.reposted, post.repostCount]);
+
+  const toggle = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    const next = !on;
+    setOn(next);
+    setN((v) => Math.max(0, v + (next ? 1 : -1)));
+    try {
+      const r = await (next ? api.repost(post.id) : api.unrepost(post.id));
+      setOn(r.reposted);
+      setN(r.repostCount);
+      if (next) toast("Reposted. Your followers see it, credited to " + post.author.displayName + ".");
+    } catch (e) {
+      setOn(!next);
+      setN((v) => Math.max(0, v + (next ? -1 : 1)));
+      toast(e instanceof ApiError ? e.message : "That didn't go through. Try again.");
+    } finally {
+      busy.current = false;
+    }
+  };
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={on ? "Undo repost" : "Repost"}
+      accessibilityState={{ selected: on }}
+      onPress={toggle}
+      hitSlop={6}
+      style={({ pressed, hovered }: PS) => ({ flexDirection: "row", alignItems: "center", gap: 6, height: 44, paddingRight: space[2], opacity: hovered ? 0.8 : 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+    >
+      <Icon name="repost" size={24} color={on ? sun.sun : c.ink} strokeWidth={on ? 2 : 1.7} />
+      <Text style={[type.name, { color: on ? c.sunInk : c.ink2 }]}>{count(n)}</Text>
+    </Pressable>
+  );
+}
+
 export function CommentButton({ post }: { post: Post }) {
   const { c } = useTheme();
   const router = useRouter();
@@ -97,11 +145,13 @@ export function ViewCount({ post, stacked = false, light = false }: { post: Post
 }
 
 export function EngageBar({ post }: { post: Post }) {
+  const { user } = useAuth();
   const video = post.media.some((m) => m.kind === "video");
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: space[2], marginLeft: -2 }}>
       <LikeButton post={post} />
       <CommentButton post={post} />
+      {user?.id !== post.author.id && <RepostButton post={post} />}
       {video && <ViewCount post={post} />}
     </View>
   );

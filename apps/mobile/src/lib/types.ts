@@ -43,7 +43,9 @@ export type Post = {
   likeCount: number;
   commentCount: number;
   viewCount: number;
-  viewer: { liked: boolean };
+  repostCount: number;
+  viewer: { liked: boolean; reposted: boolean };
+  repostedBy?: { handle: string; name: string };
 };
 
 export type ViewLedger = {
@@ -61,7 +63,7 @@ export type ViewLedger = {
 
 export type Comment = { id: string; postId: string; parentId: string | null; author: User; body: string; createdAt: string; replies: Comment[] };
 
-export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked";
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "repost";
 
 export type Notification = {
   id: string;
@@ -223,6 +225,8 @@ export interface Backend {
   mutes(cursor?: string | null): Promise<UserPage>;
   like(postId: string): Promise<{ liked: boolean; likeCount: number }>;
   unlike(postId: string): Promise<{ liked: boolean; likeCount: number }>;
+  repost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
+  unrepost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
   view(postId: string, device?: string): Promise<{ viewCount: number }>;
   views(postId: string): Promise<ViewLedger>;
   comments(postId: string, cursor?: string | null): Promise<{ comments: Comment[]; cursor: string | null; total: number }>;

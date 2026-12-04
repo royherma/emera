@@ -25,6 +25,7 @@ function sentence(n: Notification) {
   if (n.kind === "spotted") return { names: "Someone", rest: n.count > 1 ? `spotted ${n.count} copies of your post` : "spotted a copy of your post" };
   if (n.kind === "checked") return { names: "Emera", rest: n.count > 0 ? `checked your 10 newest posts and found ${n.count} possible ${n.count === 1 ? "copy" : "copies"}` : "checked your 10 newest posts. No copies found" };
   if (n.kind === "like") return { names, rest: "liked your post" };
+  if (n.kind === "repost") return { names, rest: "reposted your post" };
   if (n.kind === "comment") return { names, rest: "commented on your post" };
   if (n.kind === "reply") return { names, rest: "replied to your comment" };
   return { names, rest: "started following you" };
@@ -58,7 +59,7 @@ export default function Notifications() {
     if (n.kind === "spotted" || n.kind === "checked") return router.push("/protect");
     if (n.kind === "follow") return router.push({ pathname: "/u/[handle]", params: { handle: n.actor.handle } });
     if (!n.postId) return;
-    if (n.kind === "like") return router.push({ pathname: "/p/[id]", params: { id: n.postId } });
+    if (n.kind === "like" || n.kind === "repost") return router.push({ pathname: "/p/[id]", params: { id: n.postId } });
     router.push({ pathname: "/comments/[id]", params: { id: n.postId } });
   };
 
