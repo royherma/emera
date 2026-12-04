@@ -123,7 +123,7 @@ Post JSON also carries `likeCount`, `commentCount`, `viewCount` (people who watc
 
 `comment` = `{ id, postId, parentId, author: user, body, createdAt, replies: [comment] }`. `body` is 1 to 500 characters after trimming. `parentId` must be a top-level comment on the same post, so threads are one level deep (`bad_parent` otherwise). More than 10 comments in a minute from one person returns 429 `slow_down`. Errors: `bad_comment`, `comment_too_long`, `bad_parent`.
 
-`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
+`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked"|"mention", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
 
 ## Spotted a copy, and the protected badge
 
@@ -284,6 +284,16 @@ Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `befo
 ## Download my data
 
 `GET /v1/me/export` (signed in, 401 otherwise): one JSON file sent as an attachment (`emera-<handle>-YYYY-MM-DD.json`). Fields: `format` ("emera-export"), `version` (1), `exportedAt`, `profile` (handle, displayName, bio, links, avatarUrl, your own email, createdAt), `posts` (id, caption, createdAt, url, media with absolute URLs, alt, kind, proof), `comments` you wrote, `likes` (post id, url, author handle), `following`, `followers`, `blocks`, `mutes` (handles and time), `messages` (your direct messages in both directions: `with` handle, `direction` sent or received, `text`, `at`), `channelMessages`, `reports` (`copies`, `flags`), `protect` (plan, optedIn, optedInAt), `sources`. Never includes other people's emails, session tokens or moderation notes. Each list is capped at 20000 items, newest first. 429 `slow_down` when the per-minute limiter trips.
+
+## Hashtags and mentions
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/tags/:tag` | - | `{ tag, posts: [post], cursor }` newest first, `?cursor=&limit=` pages; blocked and muted authors are hidden for a signed-in viewer; 400 `bad_tag` |
+
+Tags in a post caption (`#Sunset`) are stored lowercased in `post_tags` when the post is created: letters, numbers and underscores (Unicode letters allowed), up to 50 characters each, up to 30 per post, digits-only tags and `#` inside links ignored. They go when the post goes. Existing captions are not backfilled.
+
+`@handle` in a caption or comment notifies that person once with `notification.kind = "mention"` (`postId`, plus `commentId` and `preview` for comments). Nobody is notified for mentioning themselves, for a handle that does not exist, across a block in either direction, past the first 10 handles in one caption or comment, or when they already get a `comment` or `reply` notification for that same comment. Public `/p/:id` pages link `@handle` in the caption to `/@handle`.
 
 ## Limits
 

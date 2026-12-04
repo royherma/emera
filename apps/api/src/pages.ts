@@ -14,6 +14,18 @@ type Media = Post['media'][number];
 
 const { colors } = BRAND;
 
+const MENTION_LINK = /(?<![\p{L}\p{N}_@])@([a-z0-9_]{3,20})(?![a-z0-9_])/giu;
+
+export function captionHtml(text: string) {
+  let out = '';
+  let at = 0;
+  for (const m of text.matchAll(MENTION_LINK)) {
+    out += esc(text.slice(at, m.index)) + `<a href="/@${esc(m[1].toLowerCase())}">@${esc(m[1])}</a>`;
+    at = m.index! + m[0].length;
+  }
+  return out + esc(text.slice(at));
+}
+
 export const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 
@@ -241,7 +253,7 @@ pages.get('/p/:id', async (c) => {
     : '';
   const body = `<article class="post">${mediaHtml}
 <a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b><span>@${esc(a.handle)}</span></div></a>
-${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}${post.editedAt ? ' · Edited' : ''}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
+${post.caption ? `<h1 class="caption">${captionHtml(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}${post.editedAt ? ' · Edited' : ''}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
   const snippet = post.caption ? trim(post.caption.replace(/\s+/g, ' '), 90) : '';
   return layout({
     title: snippet ? `${snippet} - ${name} on ${BRAND.name}` : `A post by ${name} on ${BRAND.name}`,

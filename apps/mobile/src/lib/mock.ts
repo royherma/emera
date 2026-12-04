@@ -41,15 +41,15 @@ const seeds: Seed[] = [
   ["ila_makes", "Madder root, indigo and a lot of patience.", 1, 1, 520],
   ["odd_type", "Lowercase g, version nine. The ear finally sits right.", 4, 3, 700],
   ["bram", "Walnut stool, oiled this morning. Joined without a single screw.", 3, 4, 910],
-  ["mina", "Market stairs, golden hour.", 4, 5, 1200],
+  ["mina", "Market stairs, golden hour. #goldenhour", 4, 5, 1200],
   ["tamsin", "Sketchbook spread, fresh out of the studio.", 4, 3, 1500],
   ["koji", "Behind the scenes: the rooftop scene.", 1, 1, 1800, "video"],
   ["jonas_w", "Salt-fired bowls, drying.", 4, 5, 2200],
   ["noor", "Morning render test. Soft shadows are finally working.", 3, 4, 2800],
-  ["ila_makes", "Woven sample for the autumn series.", 4, 5, 3300],
+  ["ila_makes", "Woven sample for the autumn series. #weaving", 4, 5, 3300],
   ["bram", "The tree it came from, a year ago.", 4, 3, 4100],
   ["odd_type", "Specimen sheet, first proof.", 3, 4, 5000],
-  ["mina", "Blue hour from the ferry.", 1, 1, 6100],
+  ["mina", "Blue hour from the ferry. #goldenhour with @mina", 1, 1, 6100],
   ["tamsin", "Cover study for a children's book.", 4, 5, 7200],
   ["koji", "Rooftop at dusk, one take on the phone.", 9, 16, 30, "video"],
 ];
@@ -213,6 +213,7 @@ pushNote("like", "jonas_w", posts[0].id, null, 12, 3);
 pushNote("comment", "tamsin", posts[0].id, "c_3", 35);
 pushNote("reply", "jonas_w", posts[0].id, "c_5", 25);
 pushNote("like", "noor", posts[8].id, null, 180, 2);
+pushNote("mention", "tamsin", posts[0].id, null, 50);
 pushNote("follow", "ila_makes", null, null, 900);
 pushNote("follow", "koji", null, null, 300);
 
@@ -339,6 +340,14 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const start = cursor ? Number(cursor) : 0;
     const page = all.slice(start, start + 20).map(view);
     return { posts: page, cursor: start + 20 < all.length ? String(start + 20) : null };
+  },
+  async tag(tag, cursor) {
+    await wait();
+    const me = token && sessions.has(token) ? meHandle() : null;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_&#/])#${tag.toLowerCase()}(?![\\p{L}\\p{N}_])`, "iu");
+    const all = sorted().filter((p) => re.test(p.caption) && !(me && (blocked.has(handleOf(p.author)) || muted.has(handleOf(p.author)))));
+    const start = cursor ? Number(cursor) : 0;
+    return { posts: all.slice(start, start + 20).map(view), cursor: start + 20 < all.length ? String(start + 20) : null };
   },
   async post(id) {
     await wait(150);

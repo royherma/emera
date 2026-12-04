@@ -69,6 +69,7 @@ function Routes() {
               <Stack.Screen name="comments/[id]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="views/[id]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="notifications" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="tags/[tag]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="u/[handle]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="followers/[handle]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="following/[handle]" options={{ animation: "slide_from_right" }} />

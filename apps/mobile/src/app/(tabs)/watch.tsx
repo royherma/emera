@@ -1,3 +1,4 @@
+import { RichText } from "@/components/RichText";
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -124,7 +125,7 @@ function Item({ post, height, room, wide, onComments, onDeleted }: { post: Post;
           </Pressable>
           {!!post.caption && (
             <Text numberOfLines={2} style={[type.bodySm, { color: "#fff", marginTop: 6 }]}>
-              {post.caption}
+              <RichText text={post.caption} linkColor="#fff" />
             </Text>
           )}
         </View>

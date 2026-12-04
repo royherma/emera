@@ -5,7 +5,7 @@ import { newId } from './crypto';
 import { originOf } from './http';
 import { decodeCursor, encodeCursor, iso, userJson, type PostRow } from './serialize';
 
-export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked';
+export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked' | 'mention';
 
 export const checkedText = (found: number, posts = 10) =>
   found > 0 ? `We checked your ${posts} newest posts for copies. Found ${found}.` : `We checked your ${posts} newest posts. No copies found.`;
