@@ -61,6 +61,19 @@ Only the post's author can report a copy of it (403 `forbidden` otherwise). `url
 
 `user` also carries `followers`, `following` and, when the request is signed in, `viewer: { following, blocked, muted }`.
 
+## Moderation log and appeals
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/mod/log` | - | public, newest first, `?cursor=&limit=` (max 50): `{ actions: [{ id, action, targetKind, target, rule, reason, moderator, createdAt, appealOf, appeal }], cursor }` |
+| GET | `/v1/mod/actions/:id` | - | `{ action, canAppeal }`; only the affected person (404 for anyone else) |
+| POST | `/v1/mod/actions/:id/appeal` | `{ text }` | `201 { appeal: { id, actionId, status: "open" } }`; 401 signed out, 403 not the affected person, 409 already appealed or a decision (`already_appealed`, `not_appealable`), 400 `bad_text` (3 to 1000 characters) |
+| GET | `/v1/mod/appeals` | - | `{ appeals: [{ id, text, createdAt, action }] }` open ones, oldest first; admin or mod only |
+| POST | `/v1/mod/appeals/:id` | `{ decision, reason }` | `{ appeal: { id, status, decidedAt, decisionReason }, restored }`; `decision` is `upheld` or `reversed`; 409 `already_decided`; admin or mod only |
+| POST | `/v1/mod/queue/flag/:id` | `{ action: "remove", rule, reason }` | removes the flagged post and its files, resolves its open flags, writes the log row, notifies the author; `rule` is one flag reason (`bad_rule`), `reason` 3 to 500 characters (`bad_reason`); returns `{ item, modActionId }` |
+
+`action` is `remove_post`, `appeal_upheld` or `appeal_reversed`. `target` reads "a post by @handle": removed content, reporters, appeal text and moderator identity (only `moderator`: `mod` or `admin`) are never in the log. `appeal` is `null` or `{ status: "open"|"upheld"|"reversed", decidedAt }`; a decision is its own row with `appealOf` set to the original. A removal deletes the post and its files like an author delete, so `restored` is always `false`: a `reversed` decision is recorded, logged and sent to the person, but nothing is put back.
+
 ## Follow, block and mute
 
 All writes need a signed-in user with a handle. Each returns `{ user }` with fresh counts and `viewer` flags. Repeating a call is safe.
@@ -121,7 +134,7 @@ Post JSON also carries `likeCount`, `commentCount`, `viewCount` (people who watc
 
 `comment` = `{ id, postId, parentId, author: user, body, createdAt, replies: [comment] }`. `body` is 1 to 500 characters after trimming. `parentId` must be a top-level comment on the same post, so threads are one level deep (`bad_parent` otherwise). More than 10 comments in a minute from one person returns 429 `slow_down`. Errors: `bad_comment`, `comment_too_long`, `bad_parent`.
 
-`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
+`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked"|"mod_action", actor: user, count, postId, thumbUrl, commentId, modActionId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post). `mod_action` tells the affected person a moderator acted or decided their appeal: `actor` is the person themselves (the moderator is never named), `modActionId` opens the action, `preview` is the reason.
 
 ## Spotted a copy, and the protected badge
 
