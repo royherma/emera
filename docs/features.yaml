@@ -878,7 +878,7 @@ features:
     platforms: {instagram: no, tiktok: partial, youtube: partial, pinterest: partial, bluesky: partial, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "Every takedown and label logged with its reason"
-      maps_to: {screens: ["apps/mobile/src/app/mod-log.tsx"], endpoints: ["GET /v1/mod/log", "POST /v1/mod/queue/:kind/:id"], stories: []}
+      maps_to: {screens: ["/mod-log"], endpoints: ["GET /v1/mod/log", "POST /v1/mod/queue/:kind/:id"], stories: []}
       help_wanted: true
       effort: M
   - id: appeal-decision
@@ -889,7 +889,7 @@ features:
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: no, pixelfed: yes, vsco: no}
     emera:
       twist: "Appeal path shown with every action"
-      maps_to: {screens: ["apps/mobile/src/app/mod-action/[id].tsx", "apps/mobile/src/app/notifications.tsx"], endpoints: ["GET /v1/mod/actions/:id", "POST /v1/mod/actions/:id/appeal", "GET /v1/mod/appeals", "POST /v1/mod/appeals/:id"], stories: []}
+      maps_to: {screens: ["/mod-action/:id", "/notifications"], endpoints: ["GET /v1/mod/actions/:id", "POST /v1/mod/actions/:id/appeal", "GET /v1/mod/appeals", "POST /v1/mod/appeals/:id"], stories: []}
       help_wanted: true
       effort: M
   - id: web-and-mobile-app
