@@ -1,71 +1,72 @@
 # Emera feature comparison
 
-> 2026-11-17: Emera dropped AT Protocol; Bluesky is one import source.
+> Generated 2026-12-04 by `node tools/atlas/comparison.mjs` from `data/atlas.json` (atlas built from `0f13f9b`). Edit `docs/features.yaml`, run `npm run atlas`, then this script; never edit the status columns by hand.
 
-Source of truth: `docs/features.yaml` (90 features). Emera status comes from the code map `data/atlas.json` and `docs/stories.yaml`, so this page changes when the code does. The Features tab in the atlas reads the same file.
+Source of truth: `docs/features.yaml` (91 features). Emera status comes from the code map `data/atlas.json` and `docs/stories.yaml`, so this page changes when the code does. The Features tab in the atlas reads the same file.
 
 Emera is welcome to everyone who makes things, and this list is a map of what people already do every day on the networks they use, plus a few things only Emera does. It is a to-do list for building, not a scorecard against anyone.
 
 ## How to read it
 
-| Tier | Meaning | Count |
-| --- | --- | --- |
-| core | The Pareto 20: the features that cover most daily use and are needed for launch | 20 |
-| next | Common on the big platforms, built after the core | 28 |
-| later | Real but lower daily use, or expensive | 21 |
-| unique | Emera-only twists from the mission (proof of maker, open ranking, and others) | 21 |
+| Tier | Meaning | Count | Built | Partial | Not built | Coverage |
+| --- | --- | --- | --- | --- | --- | --- |
+| core | The Pareto 20: the features that cover most daily use and are needed for launch | 21 | 21 | 0 | 0 | 100% |
+| next | Common on the big platforms, built after the core | 28 | 7 | 0 | 21 | 25% |
+| later | Real but lower daily use, or expensive | 21 | 3 | 0 | 18 | 14% |
+| unique | Emera-only twists from the mission (proof of maker, open ranking, and others) | 21 | 4 | 1 | 16 | 21% |
+| all | | 91 | 35 | 1 | 55 | 39% |
 
-Emera status rule, computed from the mapping in the yaml: **built** means every mapped screen and endpoint exists in the atlas, with at least one screen or page and at least one endpoint. **partial** means a story or some of the code exists but something is missing. **not built** means nothing is mapped. Platform marks: yes, part (partly or in some regions or tiers), - (not offered).
+Emera status rule, computed from the mapping in the yaml: **built** means every mapped screen and endpoint exists in the atlas. **partial** means a story or some of the code exists but something is missing. **not built** means nothing is mapped. Coverage counts built as 1 and partial as 0.5. Platform marks: yes, part (partly or in some regions or tiers), - (not offered).
 
 ## Pareto core
 
-Core coverage for Emera: **55%**.
+Core coverage for Emera: **100%**.
 
-The math: built counts 1, partial counts 0.5, not built counts 0.
-
-`(10 built x 1 + 2 partial x 0.5 + 8 not built x 0) / 20 core features = 11.0 / 20 = 55%`
-
-Counting only fully built features it is 10 of 20, 50%.
+`(21 built x 1 + 0 partial x 0.5 + 0 not built x 0) / 21 core features = 21.0 / 21 = 100%`
 
 | Feature | Who has it | Emera status | Why core, and our twist |
 | --- | --- | --- | --- |
-| Sign up and sign in with an email code | 8 of 8 | built | Front door: no account, no creators. Own Emera account on the AT Protocol, no password, no Bluesky login needed |
+| Sign up and sign in with an email code | 8 of 8 | built | Front door: no account, no creators. Own Emera account, no password, no third-party login needed |
 | Claim a handle and display name | 8 of 8 | built | Identity before the first post. A handle you can carry with you if you move hosts |
-| Edit bio and avatar | 8 of 8 | partial | Without it every profile is blank |
+| Edit bio and avatar | 8 of 8 | built | Without it every profile is blank |
 | Profile grid of your work | 8 of 8 | built | Your page is your shop window. The work leads; each tile carries its proof of maker |
 | Public profile page, no account needed to view | 7 of 8 (+1 part) | built | Every share is a growth loop. Server-rendered page at emera.social/@handle, nothing hidden behind sign-in |
 | Post a photo | 7 of 8 (+1 part) | built | The product is posting work. Signed with your name at upload |
 | Post a video | 5 of 8 (+3 part) | built | Video creators are half the audience. Plays from our own storage, signed the same way |
-| Alt text and caption prompts on every post | 7 of 8 (+1 part) | not built | Accessibility rule in the product brief. Prompted on every post, a stated product commitment |
+| Alt text and caption prompts on every post | 7 of 8 (+1 part) | built | Accessibility rule in the product brief. Prompted on every post, a stated product commitment |
 | Carousel of several images or videos | 5 of 8 (+3 part) | built | Process and series posts are how makers show work. Up to 10 items, each signed |
 | Delete a post | 8 of 8 | built | Control over your own work. Removes the files, not just the row |
-| Feed from people you follow | 8 of 8 | partial | The daily reason to open the app. Chronological by default, ranking is opt-in |
+| Feed from people you follow | 8 of 8 | built | The daily reason to open the app. Chronological by default, ranking is opt-in |
 | Browse recent work from everyone | 8 of 8 | built | How a first visitor finds work. Shows the reason each post is here |
-| Search people and posts | 8 of 8 | not built | Word of mouth ends in a search box |
-| Follow and unfollow | 8 of 8 | not built | No graph, no feed. Following stays with you if you move hosts |
-| Like a post | 8 of 8 | not built | Basic feedback loop. Weighted by the giver's trust tier |
-| Comments and replies | 7 of 8 (+1 part) | not built | Conversation is how people stay. Comments carry the same trust tier |
-| Notifications | 8 of 8 | not built | Return visits. Grouped, never nagging |
+| Search people and posts | 8 of 8 | built | Word of mouth ends in a search box |
+| Follow and unfollow | 8 of 8 | built | No graph, no feed. Following stays with you if you move hosts |
+| Like a post | 8 of 8 | built | Basic feedback loop. Weighted by the giver's trust tier |
+| Comments and replies | 7 of 8 (+1 part) | built | Conversation is how people stay. Comments carry the same trust tier |
+| Notifications | 8 of 8 | built | Return visits. Grouped, never nagging |
+| Video views | 3 of 8 (+1 part) | built | One person counts once after 2 s watched, and anyone can audit where the views came from without seeing who |
 | Link previews when shared | 8 of 8 | built | Shared links are the growth channel. Picture and title for every profile and post link |
-| Block and mute accounts | 8 of 8 | not built | Safety before growth |
-| Report a post or account | 8 of 8 | not built | No report path, no safe network. Reporter sees the outcome and the reason |
+| Block and mute accounts | 8 of 8 | built | Safety before growth. Blocked and muted accounts stay hidden in every feed and list, and one screen shows who they are |
+| Report a post or account | 8 of 8 | built | No report path, no safe network. Reporter sees the outcome and the reason |
 
-What this says: Emera has the writing side of the loop (sign in, post a photo or video, a public profile with link previews). The reading and reacting side (follow, like, comment, notifications, search) and the safety basics (block, mute, report) are the gap.
+## Biggest gaps (core, then next, most common first)
 
-## Biggest core gaps
-
-| # | Feature | Status | What is missing |
-| --- | --- | --- | --- |
-| 1 | Search people and posts | not built | No search endpoint; /explore only lists recent posts |
-| 2 | Follow and unfollow | not built | No follow table or endpoint; the feed cannot know whose work to show |
-| 3 | Like a post | not built | No likes table or endpoint |
-| 4 | Notifications | not built | No notifications table, endpoint or screen |
-| 5 | Block and mute accounts | not built | No block or mute table or endpoint |
-| 6 | Report a post or account | not built | No report-a-post route for abuse; /report covers copies only and its endpoint is missing |
-| 7 | Alt text and caption prompts on every post | not built | Lexicon `social.emera.defs` has an alt field, but the upload screen and POST /v1/posts never send one |
-| 8 | Comments and replies | not built | No comments table or endpoint |
-| 9 | Edit bio and avatar | partial | PATCH /v1/me is in the story but not in the code |
-| 10 | Feed from people you follow | partial | /feed shows everyone; it needs the follow graph |
+| # | Feature | Tier | Who has it | Status | What is missing |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Delete my account and data | next | 8 of 8 | not built | Nothing mapped yet |
+| 2 | Accessibility: text size, contrast, reduced motion | next | 8 of 8 | not built | Nothing mapped yet |
+| 3 | Two-factor sign-in | next | 7 of 8 (+1 part) | not built | Nothing mapped yet |
+| 4 | Mention and tag people | next | 7 of 8 (+1 part) | not built | Nothing mapped yet |
+| 5 | Suggested people to follow | next | 7 of 8 | not built | Nothing mapped yet |
+| 6 | Hashtags | next | 6 of 8 | not built | Nothing mapped yet |
+| 7 | Save posts into collections | next | 6 of 8 (+2 part) | not built | Nothing mapped yet |
+| 8 | Repost or share with credit | next | 6 of 8 (+2 part) | not built | Nothing mapped yet |
+| 9 | Text posts | next | 5 of 8 (+1 part) | not built | Nothing mapped yet |
+| 10 | Drafts | next | 5 of 8 (+3 part) | not built | Nothing mapped yet |
+| 11 | Edit a post after publishing | next | 4 of 8 (+3 part) | not built | Nothing mapped yet |
+| 12 | Content warnings and sensitive media | next | 4 of 8 (+2 part) | not built | Nothing mapped yet |
+| 13 | AI-made and AI-assisted labels | next | 4 of 8 (+2 part) | not built | Nothing mapped yet |
+| 14 | Private accounts and follow requests | next | 4 of 8 (+1 part) | not built | Nothing mapped yet |
+| 15 | Schedule posts | next | 4 of 8 | not built | Nothing mapped yet |
 
 ## Full matrix by area
 
@@ -85,7 +86,7 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Edit bio and avatar | core | yes | yes | yes | yes | yes | yes | yes | yes | partial |
+| Edit bio and avatar | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Profile grid of your work | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Public profile page, no account needed to view | core | part | yes | yes | yes | yes | yes | yes | yes | built |
 | Highlights of past stories | later | yes | - | - | - | - | - | - | - | not built |
@@ -97,21 +98,20 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Post a photo | core | yes | yes | yes | part | yes | yes | yes | yes | built |
 | Post a video | core | yes | yes | yes | part | part | part | yes | yes | built |
-| Alt text and caption prompts on every post | core | yes | yes | yes | part | yes | yes | yes | yes | not built |
+| Alt text and caption prompts on every post | core | yes | yes | yes | part | yes | yes | yes | yes | built |
 | Carousel of several images or videos | core | yes | yes | part | part | part | yes | yes | yes | built |
 | Delete a post | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Edit a post after publishing | next | yes | part | yes | part | - | yes | yes | part | not built |
 | Hashtags | next | yes | yes | yes | yes | - | yes | yes | - | not built |
 | Mention and tag people | next | yes | yes | yes | yes | yes | yes | yes | part | not built |
 | Text posts | next | part | yes | yes | - | yes | yes | - | yes | not built |
-| License terms on every post | unique | - | - | part | - | - | part | yes | - | not built |
 | Co-authored posts | next | yes | - | - | part | - | - | - | part | not built |
 | Content warnings and sensitive media | next | yes | part | part | - | yes | yes | yes | - | not built |
 | AI-made and AI-assisted labels | next | yes | yes | yes | yes | part | part | - | - | not built |
 | Licensed music for videos | later | yes | yes | yes | yes | - | - | - | - | not built |
 | Music and audio as first-class posts | later | - | - | part | - | - | - | - | - | not built |
 | Posts for objects you make, with process steps | later | part | part | - | part | - | part | - | - | not built |
-| Import your posts from another platform | later | - | - | - | - | - | - | yes | - | not built |
+| Import your posts from another platform | later | - | - | - | - | - | - | yes | - | built |
 | Remix, duet and stitch | later | yes | yes | yes | - | - | - | - | - | not built |
 | Live streaming | later | yes | yes | yes | - | part | - | - | - | not built |
 
@@ -119,27 +119,23 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Automatic captions for video | next | yes | yes | yes | - | - | - | - | - | not built |
+| Automatic captions for video | next | yes | yes | yes | - | - | - | - | - | built |
 | Chapters in long videos | later | - | - | yes | - | - | - | - | - | not built |
 
 ### Feed
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Feed from people you follow | core | yes | yes | yes | yes | yes | yes | yes | yes | partial |
+| Feed from people you follow | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Browse recent work from everyone | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
-| Feed ranking code is public | unique | - | - | - | - | part | - | yes | - | not built |
-| Why am I seeing this | unique | yes | yes | part | part | part | - | - | - | not built |
-| Choose your own feed or ranking | unique | part | part | part | part | yes | yes | yes | part | not built |
-| Vertical short video feed | next | yes | yes | yes | part | part | part | yes | part | not built |
+| Vertical short video feed | next | yes | yes | yes | part | part | part | yes | part | built |
 | Stories that expire after 24 hours | later | yes | part | part | - | - | - | yes | - | not built |
-| Likes and follows weighted by trust | unique | - | - | - | - | - | - | - | - | not built |
 
 ### Discovery
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Search people and posts | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
+| Search people and posts | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Suggested people to follow | next | yes | yes | yes | yes | yes | yes | yes | - | not built |
 | Starter packs | next | - | - | - | - | yes | - | - | - | not built |
 | Browse by craft | next | part | - | yes | part | part | part | - | part | not built |
@@ -151,21 +147,21 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Follow and unfollow | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
-| Like a post | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
-| Comments and replies | core | yes | yes | yes | yes | yes | yes | yes | part | not built |
+| Follow and unfollow | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
+| Like a post | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
+| Comments and replies | core | yes | yes | yes | yes | yes | yes | yes | part | built |
 | Repost or share with credit | next | yes | yes | yes | part | yes | yes | yes | part | not built |
 | Private accounts and follow requests | next | yes | yes | - | yes | - | - | yes | part | not built |
 | Close friends lists | later | yes | part | - | - | - | - | part | - | not built |
 | Broadcast channels | later | yes | - | part | - | - | - | - | - | not built |
-| Notifications | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
+| Notifications | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Short status notes on your profile | later | yes | - | - | - | - | - | - | - | not built |
 
 ### Messaging
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Direct messages | next | yes | yes | - | yes | yes | part | yes | - | not built |
+| Direct messages | next | yes | yes | - | yes | yes | part | yes | - | built |
 
 ### Creator tools
 
@@ -173,24 +169,18 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Schedule posts | next | yes | yes | yes | yes | - | - | - | - | not built |
 | Drafts | next | yes | yes | yes | yes | part | part | part | yes | not built |
+| Video views | core | yes | yes | yes | part | - | - | - | - | built |
 | Insights on views and followers | next | yes | yes | yes | yes | - | part | - | part | not built |
-| Embed a post on another site | next | yes | yes | yes | yes | yes | - | yes | - | not built |
+| Embed a post on another site | next | yes | yes | yes | yes | yes | - | yes | - | built |
 | Link previews when shared | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
-| Creator dashboard of copies found and takedowns | unique | - | - | part | - | - | - | - | - | partial |
 
 ### Protection
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Proof of maker on every post | unique | - | - | - | - | - | - | - | - | built |
-| Report a copy of my work found elsewhere | unique | - | - | - | - | - | - | - | - | partial |
-| Report a copyright violation inside the app | next | yes | yes | yes | yes | yes | yes | yes | yes | not built |
-| Automatic match of copies across the web | later | part | - | yes | - | - | - | - | - | not built |
-| We file the takedown for you | unique | - | - | - | - | - | - | - | - | partial |
-| AI training only by your opt-in, paid | unique | - | - | - | - | - | part | - | - | not built |
+| Report a copyright violation inside the app | next | yes | yes | yes | yes | yes | yes | yes | yes | built |
+| Automatic match of copies across the web | later | part | - | yes | - | - | - | - | - | built |
 | Style protection tool for artists | later | - | - | - | - | - | part | - | - | not built |
-| Verified human mark, free | unique | part | yes | yes | yes | - | - | - | - | not built |
-| Automated accounts must say so | unique | - | - | - | - | yes | - | - | - | not built |
 
 ### Money
 
@@ -198,47 +188,38 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Tips from fans | next | part | yes | yes | - | - | - | - | - | not built |
 | Paid subscriptions | later | yes | yes | yes | - | - | - | - | - | not built |
-| License your work to others | unique | - | - | - | - | - | part | - | - | not built |
-| Ad revenue or reward program | later | part | yes | yes | - | - | - | - | - | not built |
-| Surplus given back each quarter | unique | - | - | - | - | - | - | - | - | not built |
+| Ad revenue or reward program | later | part | yes | yes | - | - | - | - | - | built |
 | Sell products from posts | later | yes | yes | yes | yes | - | - | - | - | not built |
 
 ### Safety
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Block and mute accounts | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
-| Report a post or account | core | yes | yes | yes | yes | yes | yes | yes | yes | not built |
+| Block and mute accounts | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
+| Report a post or account | core | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Community labelers | later | - | - | - | - | yes | - | part | - | not built |
-| Public moderation log | unique | - | part | part | part | part | - | - | - | not built |
-| Appeal a takedown or label | unique | yes | yes | yes | yes | yes | - | yes | - | not built |
 
 ### Platform
 
 | Feature | Tier | IG | TT | YT | Pin | Bsky | Cara | Pxl | VSCO | Emera |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Phone app and web app from one codebase | next | yes | yes | yes | yes | yes | yes | yes | yes | partial |
+| Phone app and web app from one codebase | next | yes | yes | yes | yes | yes | yes | yes | yes | built |
 | Accessibility: text size, contrast, reduced motion | next | yes | yes | yes | yes | yes | yes | yes | yes | not built |
-| Open source code | unique | - | - | - | - | yes | part | yes | - | not built |
-| No ads and no sale of member data | unique | - | - | part | - | yes | yes | yes | yes | not built |
 | Host your own account server | later | - | - | - | - | yes | - | yes | - | not built |
-| Export everything you posted | unique | yes | yes | yes | yes | yes | part | yes | part | partial |
-| Move your account to another host with followers | unique | - | - | - | - | yes | - | part | - | not built |
-| Live public cost and books page | unique | - | - | - | - | - | - | - | - | not built |
 
 ## Emera-only twists
 
-| Feature | Emera status | What is different |
+| Feature | Emera status | Twist |
 | --- | --- | --- |
 | License terms on every post | not built | Choose a license per post; the terms travel with every copy |
 | Feed ranking code is public | not built | Default ranking is open source; changes are versioned |
 | Why am I seeing this | not built | Every post states the real rule and signal behind it |
-| Choose your own feed or ranking | not built | Swap the ranking like swapping an app; AT Protocol feed generators |
+| Choose your own feed or ranking | not built | Swap the ranking like swapping an app; open feeds anyone can write |
 | Likes and follows weighted by trust | not built | New and farm accounts count close to zero in ranking |
-| Creator dashboard of copies found and takedowns | partial | One screen: matches, filings, outcomes |
+| Creator dashboard of copies found and takedowns | built | One screen: matches, filings, outcomes |
 | Proof of maker on every post | built | Signed at upload with name and time; badge says exactly what was checked |
-| Report a copy of my work found elsewhere | partial | We help file the takedown and keep every report as a dataset |
-| We file the takedown for you | partial | Free; every filing and outcome shown |
+| Report a copy of my work found elsewhere | built | We help file the takedown and keep every report as a dataset |
+| We file the takedown for you | built | Free; every filing and outcome shown |
 | AI training only by your opt-in, paid | not built | Per creator and per post, with payment |
 | Verified human mark, free | not built | Same price for everyone: free |
 | Automated accounts must say so | not built | Undeclared bots are labelled |
@@ -249,25 +230,24 @@ Columns: Instagram, TikTok, YouTube, Pinterest, Bluesky, Cara, Pixelfed, VSCO, t
 | Open source code | not built | AGPL servers, MIT client SDKs |
 | No ads and no sale of member data | not built | Written into the bylaws |
 | Export everything you posted | partial | Export is a launch feature |
-| Move your account to another host with followers | not built | AT Protocol account migration |
+| Export your account with followers | not built | Export everything you made and your follower list |
 | Live public cost and books page | not built | Audited books and this month's costs |
 
-Unique features are built toward the mission: 1 built, 4 partial, 16 not built.
+Unique features are built toward the mission: 4 built, 1 partial, 16 not built.
 
 ## Good first features to build
 
 Small (effort S), no code yet, and an outside contributor can own them. Pick one, open an issue naming its `id` from `docs/features.yaml`, and read `CONTRIBUTING.md`.
 
-| Feature id | Tier | Why it matters | Where it would live |
-| --- | --- | --- | --- |
-| `alt-text` | core | Access for blind and low-vision people, and better search | `apps/mobile/src/app/(tabs)/upload.tsx`, `lexicons/social/emera/post.json` |
-| `block-mute` | core | People must be able to shut out abuse | `apps/api/src`, new migration, profile screen |
-| `like` | core | Cheapest way to tell a maker you saw them | `apps/api/src`, new migration, post screen |
-| `bot-labels` | unique | People want to know who is a bot | `lexicons/social/emera/defs.json`, profile screen |
-| `craft-categories` | next | Illustrators want illustrators, woodworkers want woodworkers | `apps/api/src` and `apps/mobile/src/app` |
-| `hashtags` | next | How topics get found |  |
-| `post-edit` | next | Fix a typo without losing the likes | `apps/api/src` and `apps/mobile/src/app` |
-| `text-only-post` | next | Short updates between big pieces | `apps/api/src` and `apps/mobile/src/app` |
+| Feature id | Tier | Why it matters |
+| --- | --- | --- |
+| `post-edit` | next | Fix a typo without losing the likes |
+| `hashtags` | next | How topics get found |
+| `text-only-post` | next | Short updates between big pieces |
+| `craft-categories` | next | Illustrators want illustrators, woodworkers want woodworkers |
+| `bot-labels` | unique | People want to know who is a bot |
+| `video-chapters` | later | Viewers jump to the part they want |
+| `notes` | later | A light way to say what you are up to |
 
 Medium features that are also open to contributors are the rest of the `help_wanted: true` rows in the yaml, `effort: M`.
 

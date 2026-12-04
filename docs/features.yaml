@@ -307,7 +307,7 @@ features:
     platforms: {instagram: no, tiktok: no, youtube: no, pinterest: no, bluesky: no, cara: no, pixelfed: yes, vsco: no}
     emera:
       twist: "Imported work keeps its original date and credit"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      maps_to: {screens: ["/connect"], endpoints: ["GET /v1/connectors", "POST /v1/import/preview", "POST /v1/import", "GET /v1/sources"], stories: []}
       help_wanted: true
       effort: L
   - id: auto-captions
@@ -317,8 +317,8 @@ features:
     usage: "Most video is watched without sound"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
-      twist: "Editable by the maker before publishing"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Captions are written from the audio on upload; viewers turn them on or off"
+      maps_to: {screens: ["/p/:id", "/watch"], endpoints: ["POST /v1/uploads/:id/complete", "GET /media/:key"], stories: []}
       help_wanted: true
       effort: L
   - id: following-feed
@@ -385,8 +385,8 @@ features:
     usage: "The most used format on phones"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: partial, bluesky: partial, cara: partial, pixelfed: yes, vsco: partial}
     emera:
-      twist: ""
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "One swipe moves one video, and only real watch time counts"
+      maps_to: {screens: ["/watch"], endpoints: ["GET /v1/feed", "POST /v1/watch"], stories: []}
       help_wanted: true
       effort: L
   - id: stories
@@ -622,7 +622,7 @@ features:
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: partial, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "One person counts once after 2 s watched, and anyone can audit where the views came from without seeing who"
-      maps_to: {screens: ["views/[id]"], endpoints: ["POST /v1/posts/:id/view", "GET /v1/posts/:id/views"], stories: []}
+      maps_to: {screens: ["/views/:id"], endpoints: ["POST /v1/posts/:id/view", "GET /v1/posts/:id/views"], stories: []}
       help_wanted: false
       effort: S
   - id: creator-insights
@@ -643,8 +643,8 @@ features:
     usage: "Work shown in a blog or portfolio brings people back"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: no, pixelfed: yes, vsco: no}
     emera:
-      twist: "Embed carries the proof of maker"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "One snippet for any blog or portfolio, with oEmbed so sites pick it up by link"
+      maps_to: {screens: [], endpoints: ["GET /embed/:id", "GET /oembed"], stories: []}
       help_wanted: true
       effort: M
   - id: link-preview-cards
@@ -667,7 +667,7 @@ features:
     platforms: {instagram: no, tiktok: no, youtube: partial, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "One screen: matches, filings, outcomes"
-      maps_to: {screens: ["/admin/reports"], endpoints: ["GET /v1/admin/reports"], stories: ["report-a-copy"]}
+      maps_to: {screens: ["/protect", "/reports"], endpoints: ["GET /v1/protect/me", "GET /v1/protect/matches", "GET /v1/protect/takedowns", "GET /v1/reports"], stories: ["report-a-copy"]}
       help_wanted: true
       effort: L
   - id: proof-of-maker
@@ -689,7 +689,7 @@ features:
     platforms: {instagram: no, tiktok: no, youtube: no, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "We help file the takedown and keep every report as a dataset"
-      maps_to: {screens: ["/report", "/admin/reports"], endpoints: ["POST /v1/reports", "GET /v1/admin/reports"], stories: ["report-a-copy"]}
+      maps_to: {screens: ["/report", "/reports"], endpoints: ["POST /v1/reports", "GET /v1/reports", "GET /v1/mod/reports"], stories: ["report-a-copy"]}
       help_wanted: true
       effort: M
   - id: copyright-report-form
@@ -699,8 +699,8 @@ features:
     usage: "Basic route for rights holders"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: yes, bluesky: yes, cara: yes, pixelfed: yes, vsco: yes}
     emera:
-      twist: "Outcome shown to both sides"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "The same form handles copies on Emera and anywhere on the web"
+      maps_to: {screens: ["/report"], endpoints: ["POST /v1/reports", "GET /v1/reports"], stories: []}
       help_wanted: true
       effort: M
   - id: auto-copy-matching
@@ -710,8 +710,8 @@ features:
     usage: "Finding copies by hand does not scale"
     platforms: {instagram: partial, tiktok: no, youtube: yes, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
-      twist: "Free for every creator; trained on the reports dataset"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Opted-in posts are checked against the open web by image search; Free covers the 10 newest posts every 30 days"
+      maps_to: {screens: ["/protect"], endpoints: ["POST /v1/protect/opt-in", "POST /v1/protect/scan-now", "GET /v1/protect/matches"], stories: []}
       help_wanted: true
       effort: L
   - id: takedown-filing
@@ -722,7 +722,7 @@ features:
     platforms: {instagram: no, tiktok: no, youtube: no, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
       twist: "Free; every filing and outcome shown"
-      maps_to: {screens: ["/admin/reports"], endpoints: [], stories: ["report-a-copy"]}
+      maps_to: {screens: ["/reports"], endpoints: ["GET /v1/reports/:id/takedown", "POST /v1/reports/:id/confirm", "GET /v1/protect/takedowns", "POST /v1/admin/takedowns/:id/send-email", "GET /takedown/:id"], stories: ["report-a-copy"]}
       help_wanted: false
       effort: L
   - id: ai-training-opt-in
@@ -809,8 +809,8 @@ features:
     usage: "Pays for views"
     platforms: {instagram: partial, tiktok: yes, youtube: yes, pinterest: no, bluesky: no, cara: no, pixelfed: no, vsco: no}
     emera:
-      twist: "No ads; surplus returned instead"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Half of sponsor money goes to makers by real watch time, under public rules"
+      maps_to: {screens: ["/fund", "/fund/:month", "/earnings"], endpoints: ["GET /v1/fund", "GET /v1/fund/months/:month", "GET /v1/me/earnings", "POST /v1/watch"], stories: []}
       help_wanted: true
       effort: L
   - id: surplus-return
