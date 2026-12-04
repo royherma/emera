@@ -321,7 +321,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       return mode === "following" ? !!me && edges.has(pairOf(me, h)) : true;
     });
     const start = cursor ? Number(cursor) : 0;
-    const page = all.slice(start, start + 20).map(view);
+    const page = all.slice(start, start + 20).map(view).map((p) => ({ ...p, why: mode === "following" ? { rule: "following", text: `You follow @${p.author.handle}` } : { rule: "newest", text: "Newest posts from everyone, in time order. Nothing is boosted or paid" } }));
     return { posts: page, cursor: start + 20 < all.length ? String(start + 20) : null };
   },
   async post(id) {
@@ -341,7 +341,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     await wait();
     const user = users.get(handle.toLowerCase());
     if (!user) throw new ApiError("not_found", `Nobody here goes by @${handle}.`);
-    return { user: decorate(user), posts: sorted().filter((p) => p.author.handle === user.handle).map(view), cursor: null };
+    return { user: decorate(user), posts: sorted().filter((p) => p.author.handle === user.handle).map(view).map((p) => ({ ...p, why: { rule: "profile", text: `On @${user.handle}'s page` } })), cursor: null };
   },
   async uploadMedia(file: PickedFile) {
     await wait(500);
@@ -642,7 +642,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const hit = (text: string) => words.every((w) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((t) => t.startsWith(w)));
     if (!words.length) return { users: [], posts: [], cursor: null };
     if (kind === "people") return { users: [...users.values()].filter((u) => u.handle && hit(`${u.handle} ${u.displayName} ${u.bio}`)), posts: [], cursor: null };
-    return { users: [], posts: sorted().filter((p) => hit(`${p.caption} ${p.media.map((m) => m.alt ?? "").join(" ")}`)), cursor: null };
+    return { users: [], posts: sorted().filter((p) => hit(`${p.caption} ${p.media.map((m) => m.alt ?? "").join(" ")}`)).map((p) => ({ ...p, why: { rule: "search", text: `Matches your search for "${q.trim()}"` } })), cursor: null };
   },
   async updateProfile(input) {
     await wait();
@@ -715,6 +715,12 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const own = targetType === "post" ? posts.find((p) => p.id === targetId)?.author.id === me.id : targetId === me.id;
     if (own) throw new ApiError("own_content", "You cannot report your own posts or account.");
   },
+  feedRules: async () => [
+    { id: "following", template: "You follow @{handle}", source: "https://github.com/royherma/emera/blob/main/apps/api/src/viewer.ts", emittedBy: "api" },
+    { id: "newest", template: "Newest posts from everyone, in time order. Nothing is boosted or paid", source: "https://github.com/royherma/emera/blob/main/apps/api/src/posts.ts", emittedBy: "api" },
+    { id: "search", template: 'Matches your search for "{q}"', source: "https://github.com/royherma/emera/blob/main/apps/api/src/search.ts", emittedBy: "api" },
+    { id: "profile", template: "On @{handle}'s page", source: "https://github.com/royherma/emera/blob/main/apps/api/src/posts.ts", emittedBy: "api" },
+  ],
   fund: async () => ({
     banners: [{ name: "Quillfern Paper", url: null, line: "Paper for people who draw" }],
     feedCards: { on: false, posts: 0, needed: 0, every: 8 },

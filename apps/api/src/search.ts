@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { AppEnv, UserRow } from './env';
 import { fail } from './http';
+import { whySearch } from './why';
 import { loadPosts, usersJson, type PostRow } from './serialize';
 
 const LIMIT = 20;
@@ -41,5 +42,6 @@ searchRoutes.get('/v1/search', async (c) => {
      WHERE posts_fts MATCH ?
      ORDER BY bm25(posts_fts, 0.0, 5.0, 2.0), p.created_at DESC LIMIT ? OFFSET ?`,
   ).bind(match, LIMIT + 1, offset).all<PostRow>()).results;
-  return c.json({ posts: await loadPosts(c, rows.slice(0, LIMIT)), cursor: next(rows.length) });
+  const posts = (await loadPosts(c, rows.slice(0, LIMIT))).map((p) => ({ ...p, why: whySearch(q) }));
+  return c.json({ posts, cursor: next(rows.length) });
 });

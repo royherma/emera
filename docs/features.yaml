@@ -352,8 +352,8 @@ features:
     usage: "Nobody can check a ranking they cannot read"
     platforms: {instagram: no, tiktok: no, youtube: no, pinterest: no, bluesky: partial, cara: no, pixelfed: yes, vsco: no}
     emera:
-      twist: "Default ranking is open source; changes are versioned"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Feeds are newest first with no ranking; every rule is listed with a link to its source file"
+      maps_to: {screens: ["/feed-rules"], endpoints: ["GET /v1/feed/rules"], stories: []}
       help_wanted: true
       effort: L
   - id: why-am-i-seeing-this
@@ -363,8 +363,8 @@ features:
     usage: "People want to know what pushed a post to them"
     platforms: {instagram: yes, tiktok: yes, youtube: partial, pinterest: partial, bluesky: partial, cara: no, pixelfed: no, vsco: no}
     emera:
-      twist: "Every post states the real rule and signal behind it"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Every post states the real rule that put it in your feed"
+      maps_to: {screens: ["post menu: Why am I seeing this", "/feed-rules"], endpoints: ["GET /v1/feed", "GET /v1/search", "GET /v1/users/:handle", "GET /v1/feed/rules"], stories: []}
       help_wanted: true
       effort: M
   - id: pick-your-feed

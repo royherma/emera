@@ -44,8 +44,11 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
+| GET | `/v1/feed/rules` | - | `{ rules: [{ id, template, source, emittedBy }] }` public, cacheable (1 hour). Every reason a post can be in a feed, in plain words, with a link to the source file on GitHub. `emittedBy` is `api` or `app` (the app places sponsor cards itself) |
 
 `post` = `{ id, author: user, caption, media: [media], createdAt, url }`
+
+Posts from `GET /v1/feed`, `GET /v1/search?type=posts` and `GET /v1/users/:handle` also carry `why: { rule, text }`: the rule that put the post there (`following`, `newest`, `search`, `profile`; the app adds `sponsor` for sponsor cards) and a plain sentence that is true for that code path, e.g. `You follow @maker`. Nothing is ranked, so no text says "recommended". Single-post responses carry no `why`.
 
 ## Reports (copies of your work)
 
