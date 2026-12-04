@@ -45,6 +45,14 @@ describe('why am I seeing this', () => {
     for (const p of prof) expect(p.why).toEqual({ rule: 'profile', text: "On @ben_w's page" });
     take(prof);
 
+    const cara = await person('cara_w');
+    const shared = await post(cara, 'a tide pool');
+    await ben.json('POST', `/v1/posts/${shared}/repost`);
+    const reposted = (await ana.json('GET', '/v1/feed?mode=following')).body.posts.filter((p: any) => p.id === shared);
+    expect(reposted).toHaveLength(1);
+    expect(reposted[0].why).toEqual({ rule: 'repost', text: '@ben_w reposted it, and you follow @ben_w' });
+    take(reposted);
+
     const res = await new Client().call('GET', '/v1/feed/rules');
     expect(res.status).toBe(200);
     expect(res.headers.get('Cache-Control')).toContain('public');
