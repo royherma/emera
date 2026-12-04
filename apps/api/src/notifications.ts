@@ -5,14 +5,14 @@ import { newId } from './crypto';
 import { originOf } from './http';
 import { decodeCursor, encodeCursor, iso, userJson, type PostRow } from './serialize';
 
-export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked' | 'mention' | 'repost';
+export type NotifyKind = 'like' | 'comment' | 'reply' | 'follow' | 'checked' | 'mention' | 'repost' | 'mod_action';
 
 export const checkedText = (found: number, posts = 10) =>
   found > 0 ? `We checked your ${posts} newest posts for copies. Found ${found}.` : `We checked your ${posts} newest posts. No copies found.`;
 
 type Row = {
   id: string; kind: string; actor_id: string; post_id: string | null; comment_id: string | null;
-  count: number; created_at: number; read_at: number | null; thumb_key: string | null; preview: string | null;
+  count: number; created_at: number; read_at: number | null; thumb_key: string | null; preview: string | null; mod_action_id: string | null; mod_reason: string | null;
 };
 
 function limitOf(raw: string | undefined) {
@@ -54,7 +54,8 @@ notificationRoutes.get('/v1/notifications', requireAuth, async (c) => {
   const args: (string | number)[] = [me.id];
   if (cur) { where.push('(n.created_at < ? OR (n.created_at = ? AND n.id < ?))'); args.push(cur.at, cur.at, cur.id); }
   const rows = (await c.env.DB.prepare(
-    `SELECT n.id, n.kind, n.actor_id, n.post_id, n.comment_id, n.count, n.created_at, n.read_at,
+    `SELECT n.id, n.kind, n.actor_id, n.post_id, n.comment_id, n.count, n.created_at, n.read_at, n.mod_action_id,
+      (SELECT reason FROM mod_actions WHERE id = n.mod_action_id) AS mod_reason,
       (SELECT CASE WHEN kind = 'video' THEN poster_key ELSE r2_key END FROM media WHERE post_id = n.post_id ORDER BY position LIMIT 1) AS thumb_key,
       (SELECT body FROM comments WHERE id = n.comment_id) AS preview
      FROM notifications n WHERE ${where.join(' AND ')} ORDER BY n.created_at DESC, n.id DESC LIMIT ?`,
@@ -76,7 +77,8 @@ notificationRoutes.get('/v1/notifications', requireAuth, async (c) => {
       postId: r.post_id,
       thumbUrl: r.thumb_key ? `${origin}/media/${r.thumb_key}` : null,
       commentId: r.comment_id,
-      preview: r.kind === 'checked' ? checkedText(r.count) : r.preview,
+      preview: r.kind === 'checked' ? checkedText(r.count) : r.kind === 'mod_action' ? r.mod_reason : r.preview,
+      modActionId: r.mod_action_id,
       createdAt: iso(r.created_at),
       read: r.read_at !== null,
     })),

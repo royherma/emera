@@ -24,6 +24,7 @@ function sentence(n: Notification) {
   const names = others > 0 ? `${who} and ${others} ${others === 1 ? "other" : "others"}` : who;
   if (n.kind === "spotted") return { names: "Someone", rest: n.count > 1 ? `spotted ${n.count} copies of your post` : "spotted a copy of your post" };
   if (n.kind === "checked") return { names: "Emera", rest: n.count > 0 ? `checked your 10 newest posts and found ${n.count} possible ${n.count === 1 ? "copy" : "copies"}` : "checked your 10 newest posts. No copies found" };
+  if (n.kind === "mod_action") return { names: "Emera", rest: "took action on your content. See why and how to appeal" };
   if (n.kind === "like") return { names, rest: "liked your post" };
   if (n.kind === "repost") return { names, rest: "reposted your post" };
   if (n.kind === "comment") return { names, rest: "commented on your post" };
@@ -58,6 +59,7 @@ export default function Notifications() {
 
   const open = (n: Notification) => {
     if (n.kind === "spotted" || n.kind === "checked") return router.push("/protect");
+    if (n.kind === "mod_action" && n.modActionId) return router.push({ pathname: "/mod-action/[id]", params: { id: n.modActionId } });
     if (n.kind === "follow") return router.push({ pathname: "/u/[handle]", params: { handle: n.actor.handle } });
     if (!n.postId) return;
     if (n.kind === "like" || n.kind === "repost") return router.push({ pathname: "/p/[id]", params: { id: n.postId } });
