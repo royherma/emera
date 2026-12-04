@@ -150,8 +150,8 @@ features:
     why_core: "Accessibility rule in the product brief"
     platforms: {instagram: yes, tiktok: yes, youtube: yes, pinterest: partial, bluesky: yes, cara: yes, pixelfed: yes, vsco: yes}
     emera:
-      twist: "Prompted on every post, a stated product commitment"
-      maps_to: {screens: ["/upload"], endpoints: ["POST /v1/posts"], stories: []}
+      twist: "Written for you automatically on every image, no extra field"
+      maps_to: {screens: ["/upload"], endpoints: ["POST /v1/posts", "GET /v1/search"], stories: []}
       help_wanted: true
       effort: S
   - id: multi-image-post
