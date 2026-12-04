@@ -185,8 +185,8 @@ features:
     usage: "Fix a typo without losing the likes"
     platforms: {instagram: yes, tiktok: partial, youtube: yes, pinterest: partial, bluesky: no, cara: yes, pixelfed: yes, vsco: partial}
     emera:
-      twist: "Edits are logged on the post"
-      maps_to: {screens: [], endpoints: [], stories: []}
+      twist: "Caption edits keep likes, comments and the proof, and the post says Edited"
+      maps_to: {screens: ["/p/:id"], endpoints: ["PATCH /v1/posts/:id"], stories: []}
       help_wanted: true
       effort: S
   - id: hashtags

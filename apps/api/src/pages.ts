@@ -241,7 +241,7 @@ pages.get('/p/:id', async (c) => {
     : '';
   const body = `<article class="post">${mediaHtml}
 <a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b><span>@${esc(a.handle)}</span></div></a>
-${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
+${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}${post.editedAt ? ' · Edited' : ''}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
   const snippet = post.caption ? trim(post.caption.replace(/\s+/g, ' '), 90) : '';
   return layout({
     title: snippet ? `${snippet} - ${name} on ${BRAND.name}` : `A post by ${name} on ${BRAND.name}`,

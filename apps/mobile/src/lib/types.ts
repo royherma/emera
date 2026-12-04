@@ -40,6 +40,7 @@ export type Post = {
   caption: string;
   media: Media[];
   createdAt: string;
+  editedAt?: string | null;
   url: string;
   likeCount: number;
   commentCount: number;
@@ -190,6 +191,7 @@ export interface Backend {
   exportData(): Promise<{ filename: string; json: string }>;
   feed(cursor?: string | null, mode?: FeedMode): Promise<{ posts: Post[]; cursor: string | null }>;
   post(id: string): Promise<Post>;
+  updatePost(id: string, caption: string): Promise<Post>;
   deletePost(id: string): Promise<void>;
   profile(handle: string, cursor?: string | null): Promise<{ user: User; posts: Post[]; cursor: string | null }>;
   uploadMedia(file: PickedFile, onProgress?: (share: number) => void): Promise<Media>;

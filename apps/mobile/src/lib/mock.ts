@@ -346,6 +346,16 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     if (!p) throw new ApiError("not_found", "That post isn't here anymore.");
     return view(p);
   },
+  async updatePost(id, caption) {
+    await wait();
+    const me = current();
+    const p = posts.find((x) => x.id === id);
+    if (!p || p.author.id !== me.id) throw new ApiError("not_found", "That post isn't here anymore.");
+    if (caption.length > 2200) throw new ApiError("bad_caption", "Captions can be up to 2200 characters.");
+    p.caption = caption.trim();
+    p.editedAt = new Date().toISOString();
+    return view(p);
+  },
   async deletePost(id) {
     await wait();
     const me = current();

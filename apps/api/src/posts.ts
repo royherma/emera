@@ -89,6 +89,24 @@ postRoutes.get('/v1/posts/:id', async (c) => {
   return c.json({ post: (await loadPosts(c, [row]))[0] });
 });
 
+postRoutes.patch('/v1/posts/:id', requireAuth, async (c) => {
+  const id = c.req.param('id');
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  if (!row || row.user_id !== c.get('user').id) throw fail(404, 'not_found', 'No such post.');
+  const body = await readJson(c);
+  const caption = body.caption;
+  if (typeof caption !== 'string' || caption.length > 2200) throw fail(400, 'bad_caption', 'Captions can be up to 2200 characters.');
+  const text = caption.trim();
+  const alts = (await c.env.DB.prepare('SELECT alt FROM posts_fts WHERE post_id = ?').bind(id).first<{ alt: string }>())?.alt ?? '';
+  await c.env.DB.batch([
+    c.env.DB.prepare('UPDATE posts SET caption = ?, edited_at = ? WHERE id = ?').bind(text, Date.now(), id),
+    c.env.DB.prepare('DELETE FROM posts_fts WHERE post_id = ?').bind(id),
+    c.env.DB.prepare('INSERT INTO posts_fts (post_id, caption, alt) VALUES (?, ?, ?)').bind(id, text, alts),
+  ]);
+  const fresh = (await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!;
+  return c.json({ post: (await loadPosts(c, [fresh]))[0] });
+});
+
 postRoutes.delete('/v1/posts/:id', requireAuth, async (c) => {
   const id = c.req.param('id');
   const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();

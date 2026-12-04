@@ -41,11 +41,12 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | --- | --- | --- | --- |
 | POST | `/v1/posts` | `{ mediaIds: [], caption, alt?, createdAt? }` | `{ post }` - `alt` is an object `{ "<mediaId>": "description" }`, up to 1000 characters each, only for files in this post (`bad_alt` otherwise) | `createdAt` (ISO, past only) is for imports.
 | GET | `/v1/posts/:id` | - | `{ post }` |
+| PATCH | `/v1/posts/:id` | `{ caption }` | `{ post }` - owner only (404 for anyone else), same caption rules as create (`bad_caption`); sets `editedAt`, re-indexes search |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
 
-`post` = `{ id, author: user, caption, media: [media], createdAt, url }`
+`post` = `{ id, author: user, caption, media: [media], createdAt, editedAt, url }` - `editedAt` is an ISO time after the owner changed the caption, else `null`; the app and `/p/:id` show a small "Edited" mark. The signed proof covers the files, never the caption, so edits do not touch it.
 
 ## Reports (copies of your work)
 

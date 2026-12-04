@@ -5,13 +5,15 @@ import { useAuth } from "@/state/auth";
 import { useSheet } from "@/state/sheet";
 import { useToast } from "@/state/toast";
 import type { SheetAction } from "@/state/sheet";
+import { useCaptionSheet } from "./CaptionSheet";
 import type { Post } from "@/lib/types";
 
-export function usePostMenu(onDeleted?: (id: string) => void) {
+export function usePostMenu(onDeleted?: (id: string) => void, onEdited?: (post: Post) => void) {
   const router = useRouter();
   const toast = useToast();
   const sheet = useSheet();
   const { user } = useAuth();
+  const editCaption = useCaptionSheet((p) => onEdited?.(p));
 
   return (post: Post) => {
     const own = user?.id === post.author.id;
@@ -24,6 +26,7 @@ export function usePostMenu(onDeleted?: (id: string) => void) {
       { label: "Share", icon: "share", onPress: async () => (await shareLink(post.url, `A post by @${post.author.handle}`)) === "copied" && toast("Link copied") },
       { label: "Copy link", icon: "link", onPress: async () => (await copyText(post.url), toast("Link copied")) },
     ];
+    if (own && onEdited) actions.push({ label: "Edit caption", icon: "edit", onPress: () => editCaption(post) });
     if (own) {
       actions.push({
         label: "Delete post",

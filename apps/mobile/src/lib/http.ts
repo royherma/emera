@@ -51,6 +51,7 @@ export const http: Backend = {
     return { posts: r.posts, cursor: r.cursor ?? null };
   },
   post: async (id) => (await send<{ post: Post }>("GET", `/v1/posts/${encodeURIComponent(id)}`)).post,
+  updatePost: async (id, caption) => (await send<{ post: Post }>("PATCH", `/v1/posts/${encodeURIComponent(id)}`, { caption })).post,
   deletePost: async (id) => void (await send("DELETE", `/v1/posts/${encodeURIComponent(id)}`)),
   profile: async (handle, cursor) => {
     const r = await send<{ user: User; posts: Post[]; cursor?: string | null }>("GET", `/v1/users/${encodeURIComponent(handle)}${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
