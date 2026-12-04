@@ -44,7 +44,7 @@ export function PostRow({ post, width, onDeleted, list }: { post: Post; width: n
           <View style={{ flex: 1, minWidth: 0 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0 }}>
               <Text numberOfLines={1} style={[type.name, { color: c.ink, flexShrink: 1 }]}>{post.author.displayName}</Text>
-              <RoleBadge role={post.author.role} />
+              <RoleBadge role={post.author.role} automated={post.author.automated} />
             </View>
             <Text numberOfLines={1} style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}</Text>
           </View>

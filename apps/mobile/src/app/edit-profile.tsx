@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Switch, Text, TextInput, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { Avatar } from "@/components/Avatar";
@@ -26,6 +26,7 @@ export default function EditProfile() {
   const [bio, setBio] = useState(user?.bio ?? "");
   const [links, setLinks] = useState<string[]>(user?.links?.length ? user.links : [""]);
   const [avatar, setAvatar] = useState<{ file: PickedFile } | { clear: true } | null>(null);
+  const [automated, setAutomated] = useState(!!user?.automated);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,7 +48,7 @@ export default function EditProfile() {
     setBusy(true);
     setError(null);
     try {
-      const input: Parameters<typeof api.updateProfile>[0] = { displayName: name.trim(), bio: bio.trim(), links: links.map((l) => l.trim()).filter(Boolean) };
+      const input: Parameters<typeof api.updateProfile>[0] = { displayName: name.trim(), bio: bio.trim(), links: links.map((l) => l.trim()).filter(Boolean), automated };
       if (avatar && "file" in avatar) input.avatarMediaId = (await api.uploadMedia(avatar.file)).id;
       else if (avatar) input.avatarMediaId = null;
       finishHandle(await api.updateProfile(input));
@@ -113,6 +114,11 @@ export default function EditProfile() {
             </View>
           ))}
           {links.length < LINKS_MAX ? <Button label="Add a link" icon="plus" kind="secondary" onPress={() => setLinks((all) => [...all, ""])} style={{ alignSelf: "flex-start" }} /> : null}
+        </View>
+
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space[3] }}>
+          <Text style={[type.body, { color: c.ink, flex: 1 }]}>This account is automated</Text>
+          <Switch value={automated} onValueChange={setAutomated} accessibilityLabel="This account is automated" />
         </View>
 
         {error && <Banner text={error} />}

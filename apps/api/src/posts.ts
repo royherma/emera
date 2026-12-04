@@ -7,6 +7,7 @@ import { feedFilter, viewerOf } from './viewer';
 import { indexPostStatement } from './search';
 import { decodeCursor, encodeCursor, loadPosts, userJson, usersJson, type PostRow } from './serialize';
 import { capDailyPosts } from './limits';
+import { sha256Hex } from './crypto';
 
 const PAGE = 24;
 
@@ -68,8 +69,10 @@ postRoutes.post('/v1/posts', requireAuth, requireHandle, async (c) => {
   }
   await capDailyPosts(c.env, me.id, createdAt);
   const id = newId(10);
+  const sess = await c.env.DB.prepare('SELECT client_id FROM sessions WHERE token_hash = ?').bind(await sha256Hex((c.req.header('Authorization') ?? '').slice(7).trim())).first<{ client_id: string | null }>();
+  const via = sess?.client_id && sess.client_id !== 'auto-import' ? 'mcp' : null;
   await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at) VALUES (?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt),
+    c.env.DB.prepare('INSERT INTO posts (id, user_id, caption, created_at, via) VALUES (?, ?, ?, ?, ?)').bind(id, me.id, caption.trim(), createdAt, via),
     ...mediaIds.map((m, i) => c.env.DB.prepare('UPDATE media SET post_id = ?, position = ?, alt = ? WHERE id = ?').bind(id, i, alts.get(m) ?? '', m)),
     indexPostStatement(c.env.DB, id, caption.trim(), mediaIds.map((m) => alts.get(m) ?? '')),
   ]);

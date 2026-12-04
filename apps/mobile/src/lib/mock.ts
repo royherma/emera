@@ -478,7 +478,8 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const imp = mockImported[postId];
     return {
       postId,
-      author: { handle: p.author.handle, displayName: p.author.displayName, role: p.author.role ?? null, verifiedBy: "email" },
+      author: { handle: p.author.handle, displayName: p.author.displayName, role: p.author.role ?? null, verifiedBy: "email", automated: !!p.author.automated },
+      via: p.via ?? "app",
       firstPostedAt: p.media[0].proof.signedAt,
       files: { total: p.media.length, intact: p.media.length },
       imported: imp ? { from: imp.from, link: imp.link, originalDate: p.createdAt } : null,
@@ -656,7 +657,9 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       bio: input.bio === undefined ? me.bio : input.bio.trim(),
       links: input.links ?? me.links,
       avatarUrl: avatar,
+      automated: input.automated ?? me.automated,
     });
+    posts.forEach((p) => { if (p.author.id === me.id) p.author = { ...p.author, automated: me.automated }; });
     return me;
   },
   async importPreview(from) {

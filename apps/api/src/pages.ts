@@ -49,6 +49,7 @@ main{max-width:935px;margin:0 auto;padding:0 16px 48px}
 .avatar img{width:100%;height:100%;object-fit:cover}
 h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
 .handle{color:var(--soft);margin:2px 0 8px}
+.auto{display:inline-block;font:600 11px/18px system-ui,sans-serif;background:var(--line);color:var(--soft);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
 .bio{margin:0 0 8px;white-space:pre-wrap}
 .count{color:var(--soft);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-top:1px solid var(--line);padding-top:20px}
@@ -127,6 +128,7 @@ ${head}
   });
 }
 
+const autoBadge = (on: boolean) => (on ? '<span class="auto">Automated</span>' : '');
 const initial = (name: string) => esc((name.trim()[0] ?? '?').toUpperCase());
 
 function tile(p: Post) {
@@ -195,7 +197,7 @@ pages.get('/:seg{@[A-Za-z0-9_]+}', async (c) => {
   const links = (() => { try { const v = JSON.parse(user.links ?? '[]'); return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && /^https?:\/\//.test(x)) : []; } catch { return []; } })();
   const avatar = user.avatar_url ? `<img src="${esc(user.avatar_url)}" alt="">` : initial(user.display_name || handle);
   const body = `<section class="profile"><div class="avatar serif">${avatar}</div><div>
-<h1 class="serif">${esc(user.display_name || handle)}</h1><p class="handle">@${esc(handle)}</p>
+<h1 class="serif">${esc(user.display_name || handle)}${autoBadge(!!(user.automated || user.automated_by_mod))}</h1><p class="handle">@${esc(handle)}</p>
 ${user.bio ? `<p class="bio">${esc(user.bio)}</p>` : ''}${links.map((l) => `<p class="bio"><a href="${esc(l)}" rel="me">${esc(l.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></p>`).join('')}<p class="count">${total} ${total === 1 ? 'post' : 'posts'}</p></div></section>` +
     (posts.length ? `<div class="grid">${posts.map(tile).join('')}</div>` : `<p class="empty">Nothing shared yet.</p>`);
   return layout({
@@ -240,8 +242,8 @@ pages.get('/p/:id', async (c) => {
     ? `<div class="proof"><strong>Proof of origin.</strong> Uploaded by @${esc(proof.signer)} on ${esc(day(proof.signedAt!))}, signed by ${esc(BRAND.name)}.<br><code>sha256 ${esc(proof.sha256)}</code></div>`
     : '';
   const body = `<article class="post">${mediaHtml}
-<a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b><span>@${esc(a.handle)}</span></div></a>
-${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
+<a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b>${autoBadge(a.automated)}<span>@${esc(a.handle)}</span></div></a>
+${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}${post.via === 'agent' ? ' - Posted through an agent' : ''}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
   const snippet = post.caption ? trim(post.caption.replace(/\s+/g, ' '), 90) : '';
   return layout({
     title: snippet ? `${snippet} - ${name} on ${BRAND.name}` : `A post by ${name} on ${BRAND.name}`,

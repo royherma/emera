@@ -185,7 +185,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                   <Text style={[type.name, { fontSize: 15, color: c.ink }]}>{post.author.displayName}</Text>
-                  <RoleBadge role={post.author.role} />
+                  <RoleBadge role={post.author.role} automated={post.author.automated} />
                 </View>
                 <Text style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}</Text>
               </View>

@@ -279,6 +279,12 @@ Design and rules: `docs/chat.md`. Everything needs sign-in; sending needs a hand
 
 Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `before` is for older history (50 per page). The live socket never carries message text, only that something changed; the app then calls `?after=latest`. `kind: "me"` is your own room: it pings whenever someone messages you, for the unread badge.
 
+## Automated accounts
+
+`PATCH /v1/me` also takes `automated: boolean` (`bad_automated`), the account saying it is run by software. `PUT /v1/mod/users/:handle/automated` with `{ "automated": boolean }` lets a moderator or admin label an account (403 `forbidden` for anyone else, 404 `not_found`); it sets a separate flag the owner cannot clear. Every `user` has `automated: boolean`, true when either flag is set.
+
+Every `post` has `via`: `"agent"` when it was created with an AI app's OAuth token (MCP `create_post`, or `POST /v1/posts` with that token), otherwise `"app"`. Imports (`import_posts`, `POST /v1/import`, auto-post) stay `"app"`: they copy the person's own archive. `GET /v1/posts/:id/proof` adds `proof.author.automated` and `proof.via`. Public `/@handle` and `/p/:id` pages show an "Automated" badge, and `/p/:id` says "Posted through an agent" when `via` is `agent`.
+
 ## Limits
 
 Every write from the internet (POST, PUT, PATCH, DELETE) is limited to 120 a minute per sign-in (per network when signed out): 429 `slow_down`. `POST /v1/auth/start` and `/oauth/register` allow 5 a minute per network: 429 `slow_down`. Each account can share `POSTS_PER_DAY` posts dated within the last 24 hours (default 5; backdated imports don't count): 429 `daily_posts`. Uploads: `UPLOADS_PER_DAY` (default 300): 429 `daily_uploads`. Sign-in emails stop at `SIGNIN_EMAILS_PER_DAY` across everyone (default 20000): 503 `busy`. The Cloudflare zone also blocks an IP that sends more than 8 sign-in, site sign-up box or OAuth POSTs in 10 seconds.
