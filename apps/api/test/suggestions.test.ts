@@ -81,4 +81,19 @@ describe('suggestions', () => {
     const r = await me.json('GET', '/v1/suggestions');
     expect(r.body.users.length).toBe(20);
   });
+
+  it('never suggests demo, review or e2e test accounts', async () => {
+    const me = await person('sx_me', 0);
+    const demo = new Client();
+    await demo.signIn('sx_demo@example.com');
+    await demo.withHandle('sx_demo');
+    const up = await demo.upload(pngBytes(8, 8));
+    await demo.json('POST', '/v1/posts', { mediaIds: [up.body.media.id], caption: 'demo' });
+    await person('e2e_sx');
+    await person('sx_real');
+    const list = handles(await me.json('GET', '/v1/suggestions'));
+    expect(list).toContain('sx_real');
+    expect(list).not.toContain('sx_demo');
+    expect(list).not.toContain('e2e_sx');
+  });
 });

@@ -13,7 +13,8 @@ const eligible = (col: string) => `${col} IS NOT NULL AND ${col} != ?1
   AND ${col} NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?1)
   AND ${col} NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id = ?1)
   AND ${col} NOT IN (SELECT muted_id FROM mutes WHERE muter_id = ?1)
-  AND EXISTS (SELECT 1 FROM posts WHERE user_id = ${col})`;
+  AND EXISTS (SELECT 1 FROM posts WHERE user_id = ${col})
+  AND ${col} NOT IN (SELECT id FROM users WHERE email LIKE '%@example.com' OR handle = 'review' OR handle LIKE 'e2e%')`;
 
 export function followedBy(handles: string[]): string {
   const [first, ...rest] = handles;
