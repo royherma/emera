@@ -77,6 +77,12 @@ export default function Settings() {
       </Section>
 
       <View style={{ height: 1, backgroundColor: c.hair }} />
+      <Section title="Moderation">
+        <Text style={[type.body, { color: c.ink2 }]}>Every removal is public with its rule and reason, and anyone it affects can appeal.</Text>
+        <Button label="Moderation log" icon="shield" kind="secondary" onPress={() => router.push("/mod-log")} style={{ alignSelf: "flex-start" }} />
+      </Section>
+
+      <View style={{ height: 1, backgroundColor: c.hair }} />
       <Section title="Appearance">
         <Segmented
           value={mode}

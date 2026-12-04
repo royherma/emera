@@ -87,6 +87,8 @@ function Routes() {
               <Stack.Screen name="connect" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/compose" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="earnings" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="mod-log" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="mod-action/[id]" options={{ animation: "slide_from_right" }} />
             </Stack.Protected>
           </Stack>
         </View>

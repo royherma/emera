@@ -61,7 +61,7 @@ export type ViewLedger = {
 
 export type Comment = { id: string; postId: string; parentId: string | null; author: User; body: string; createdAt: string; replies: Comment[] };
 
-export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked";
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "mod_action";
 
 export type Notification = {
   id: string;
@@ -71,9 +71,25 @@ export type Notification = {
   postId: string | null;
   thumbUrl: string | null;
   commentId: string | null;
+  modActionId?: string | null;
   preview: string | null;
   createdAt: string;
   read: boolean;
+};
+
+export type AppealStatus = "open" | "upheld" | "reversed";
+
+export type ModAction = {
+  id: string;
+  action: "remove_post" | "appeal_upheld" | "appeal_reversed";
+  targetKind: string;
+  target: string;
+  rule: string;
+  reason: string;
+  moderator: string;
+  createdAt: string;
+  appealOf: string | null;
+  appeal: { status: AppealStatus; decidedAt: string | null } | null;
 };
 
 export type Invite = {
@@ -211,6 +227,9 @@ export interface Backend {
   reports(): Promise<CopyReport[]>;
   modReports(): Promise<CopyReport[]>;
   setReportStatus(id: string, status: ReportStatus): Promise<CopyReport>;
+  modLog(cursor?: string | null): Promise<{ actions: ModAction[]; cursor: string | null }>;
+  modAction(id: string): Promise<{ action: ModAction; canAppeal: boolean }>;
+  appealModAction(id: string, text: string): Promise<void>;
   follow(handle: string): Promise<User>;
   unfollow(handle: string): Promise<User>;
   followers(handle: string, cursor?: string | null): Promise<UserPage>;

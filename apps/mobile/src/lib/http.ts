@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import { ApiError, Backend, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, PostProof, SpottedCopy } from "./types";
+import { ApiError, Backend, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, ModAction, PostProof, SpottedCopy } from "./types";
 
 let token: string | null = null;
 export const setToken = (t: string | null) => {
@@ -105,6 +105,12 @@ export const http: Backend = {
   reports: async () => (await send<{ reports: CopyReport[] }>("GET", "/v1/reports")).reports,
   modReports: async () => (await send<{ reports: CopyReport[] }>("GET", "/v1/mod/reports")).reports,
   setReportStatus: async (id, status) => (await send<{ report: CopyReport }>("PATCH", `/v1/mod/reports/${encodeURIComponent(id)}`, { status })).report,
+  modLog: async (cursor) => {
+    const r = await send<{ actions: ModAction[]; cursor?: string | null }>("GET", `/v1/mod/log${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { actions: r.actions, cursor: r.cursor ?? null };
+  },
+  modAction: async (id) => send<{ action: ModAction; canAppeal: boolean }>("GET", `/v1/mod/actions/${encodeURIComponent(id)}`),
+  appealModAction: async (id, text) => void (await send("POST", `/v1/mod/actions/${encodeURIComponent(id)}/appeal`, { text })),
   follow: async (handle) => (await send<{ user: User }>("POST", `/v1/follows/${encodeURIComponent(handle)}`)).user,
   unfollow: async (handle) => (await send<{ user: User }>("DELETE", `/v1/follows/${encodeURIComponent(handle)}`)).user,
   followers: async (handle, cursor) => userPage(await send("GET", `/v1/users/${encodeURIComponent(handle)}/followers${pageQuery(cursor)}`)),

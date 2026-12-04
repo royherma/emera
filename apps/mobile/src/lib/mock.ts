@@ -1,6 +1,6 @@
 import brand from "./brand";
 import { PUBLIC_ORIGIN } from "./config";
-import { ApiError, Backend, FoundCopy, Takedown, TakedownPreview, Comment, CopyReport, FeedMode, ImportSource, Invite, Media, Notification, PickedFile, Post, PostProof, ProtectPlan, ReportStatus, User, UserPage, SpottedCopy } from "./types";
+import { ApiError, Backend, FoundCopy, Takedown, TakedownPreview, Comment, CopyReport, FeedMode, ImportSource, Invite, ModAction, Media, Notification, PickedFile, Post, PostProof, ProtectPlan, ReportStatus, User, UserPage, SpottedCopy } from "./types";
 import { HANDLE_RE } from "./format";
 import { makeMockChat } from "./mockChat";
 import { mockEarnings, mockFund, mockFundMonth, mockWatch } from "./fundMock";
@@ -163,7 +163,7 @@ const views = new Map<string, Map<string, number>>();
 const plays = new Map<string, number>();
 const VIEW_RULE = "A view is one signed-in person who watched at least 2 seconds with half the video on screen. Each person counts once and the maker's own plays don't count. Watching again a minute or more later adds a play to that person's row, not a view.";
 const comments: { id: string; postId: string; parentId: string | null; userId: string; body: string; createdAt: string }[] = [];
-const notes: { id: string; kind: Notification["kind"]; actor: string; count: number; postId: string | null; commentId: string | null; createdAt: string; read: boolean }[] = [];
+const notes: { id: string; kind: Notification["kind"]; actor: string; count: number; postId: string | null; commentId: string | null; modActionId?: string; createdAt: string; read: boolean }[] = [];
 const COMMENT_MAX = 500;
 
 const seedLikes: [number, string[]][] = [
@@ -214,6 +214,12 @@ pushNote("reply", "jonas_w", posts[0].id, "c_5", 25);
 pushNote("like", "noor", posts[8].id, null, 180, 2);
 pushNote("follow", "ila_makes", null, null, 900);
 pushNote("follow", "koji", null, null, 300);
+const mockActions: ModAction[] = [
+  { id: "ma_1", action: "remove_post", targetKind: "post", target: "a post by @koji", rule: "spam", reason: "Repeated promotional links in the caption.", moderator: "mod", createdAt: iso(2600), appealOf: null, appeal: null },
+  { id: "ma_2", action: "remove_post", targetKind: "post", target: "a post by @noor", rule: "impersonation", reason: "Posted as another creator without saying so.", moderator: "mod", createdAt: iso(5200), appealOf: null, appeal: { status: "upheld", decidedAt: iso(4800) } },
+  { id: "ma_3", action: "appeal_upheld", targetKind: "post", target: "a post by @noor", rule: "impersonation", reason: "The proof of origin points to a different author.", moderator: "mod", createdAt: iso(4800), appealOf: "ma_2", appeal: null },
+];
+notes.push({ id: "n_mod", kind: "mod_action", actor: "koji", count: 1, postId: null, commentId: null, modActionId: "ma_1", createdAt: iso(2600), read: false });
 
 const noteView = (n: (typeof notes)[number]): Notification => {
   const post = n.postId ? posts.find((p) => p.id === n.postId) : undefined;
@@ -225,7 +231,8 @@ const noteView = (n: (typeof notes)[number]): Notification => {
     postId: n.postId,
     thumbUrl: post ? post.media[0].url : null,
     commentId: n.commentId,
-    preview: n.commentId ? (comments.find((c) => c.id === n.commentId)?.body ?? null) : null,
+    modActionId: n.modActionId ?? null,
+    preview: n.modActionId ? (mockActions.find((a) => a.id === n.modActionId)?.reason ?? null) : n.commentId ? (comments.find((c) => c.id === n.commentId)?.body ?? null) : null,
     createdAt: n.createdAt,
     read: n.read,
   };
@@ -501,6 +508,24 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     if (!r) throw new ApiError("not_found", "No such report.");
     r.report = { ...r.report, status, updatedAt: new Date().toISOString() };
     return { ...r.report, reporter: r.reporter };
+  },
+  async modLog() {
+    await wait(160);
+    return { actions: [...mockActions].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)), cursor: null };
+  },
+  async modAction(id: string) {
+    await wait(120);
+    const action = mockActions.find((a) => a.id === id);
+    if (!action) throw new ApiError("not_found", "No such action.");
+    return { action, canAppeal: !action.appeal && !action.appealOf };
+  },
+  async appealModAction(id: string, text: string) {
+    await wait(200);
+    const action = mockActions.find((a) => a.id === id);
+    if (!action) throw new ApiError("not_found", "No such action.");
+    if (action.appeal) throw new ApiError("already_appealed", "You already appealed this action.");
+    if (text.trim().length < 3) throw new ApiError("bad_text", "Tell us why in a few words.");
+    action.appeal = { status: "open", decidedAt: null };
   },
   async follow(handle) {
     await wait(160);
