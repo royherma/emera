@@ -10,7 +10,7 @@
     "migrate:staging": "wrangler d1 migrations apply DB --env staging --remote",
     "migrate:prod": "wrangler d1 migrations apply DB --env production --remote",
     "index": "node scripts/index.mjs",
-    "test": "node --test test/bot.test.mjs"
+    "test": "node --test test/bot.test.mjs test/soft404.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
