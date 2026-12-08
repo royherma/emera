@@ -1,4 +1,5 @@
-import { Linking, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { openLink } from "../lib/openLink";
 import { useRouter } from "expo-router";
 import { FundSkeleton, Header, NotHere, Row, Section, tabular } from "@/components/FundParts";
 import { Screen } from "@/components/Screen";
@@ -67,7 +68,7 @@ function Body({ fund }: { fund: FundData }) {
       {sponsors.length > 0 && (
         <Section title="Sponsors">
           {sponsors.map((s) => (
-            <Row key={s.name} label={s.name} sub={s.url ? s.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : undefined} value={money(s.amountCents)} onPress={s.url ? () => void Linking.openURL(s.url!) : undefined} />
+            <Row key={s.name} label={s.name} sub={s.url ? s.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : undefined} value={money(s.amountCents)} onPress={s.url ? () => openLink(s.url!) : undefined} />
           ))}
         </Section>
       )}

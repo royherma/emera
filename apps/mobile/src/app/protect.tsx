@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { Linking, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { openLink } from "../lib/openLink";
 import { Image } from "expo-image";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
@@ -107,7 +108,7 @@ function CopyCard({ item, onChange, hasTakedown }: { item: FoundCopy; onChange: 
             <Button label="Not a copy" size="sm" kind="secondary" busy={busy === "dismiss"} disabled={busy !== null} onPress={() => run("dismiss")} />
           </View>
         )}
-        <Text style={[type.meta, { color: c.ink3, marginTop: space[1] }]} onPress={() => void Linking.openURL(item.url)}>Open the page</Text>
+        <Text style={[type.meta, { color: c.ink3, marginTop: space[1] }]} onPress={() => openLink(item.url)}>Open the page</Text>
       </View>
     </View>
   );
@@ -157,7 +158,7 @@ function SpottedCard({ item, onChange }: { item: SpottedCopy; onChange: () => vo
           <Button label="Take it down" size="sm" busy={busy === "file"} disabled={busy !== null} onPress={() => run("file")} />
           <Button label="Not a copy" size="sm" kind="secondary" busy={busy === "dismiss"} disabled={busy !== null} onPress={() => run("dismiss")} />
         </View>
-        <Text style={[type.meta, { color: c.ink3, marginTop: space[1] }]} onPress={() => void Linking.openURL(item.url)}>Open the page</Text>
+        <Text style={[type.meta, { color: c.ink3, marginTop: space[1] }]} onPress={() => openLink(item.url)}>Open the page</Text>
       </View>
     </View>
   );
@@ -210,7 +211,7 @@ function FreeCard({
         style={{ alignSelf: "flex-start" }}
       />
       <Text style={[type.meta, { color: c.ink3 }]}>By turning it on you authorize Emera to send copyright notices for your posts on your behalf. Turn off any time.</Text>
-      <Text style={[type.bodySm, { color: c.ink2 }]} onPress={() => void Linking.openURL(PROTECT_URL)}>See paid plans</Text>
+      <Text style={[type.bodySm, { color: c.ink2 }]} onPress={() => openLink(PROTECT_URL)}>See paid plans</Text>
     </View>
   );
 }
@@ -340,7 +341,7 @@ export default function Protect() {
           )}
           <Button label="Scan my posts now" kind="secondary" busy={scanning} onPress={scan} style={{ alignSelf: "flex-start" }} />
           {plan.plan === "free" && (
-            <Text style={[type.bodySm, { color: c.ink2 }]} onPress={() => void Linking.openURL(PROTECT_URL)}>Creator checks weekly and you keep 80% of what we recover</Text>
+            <Text style={[type.bodySm, { color: c.ink2 }]} onPress={() => openLink(PROTECT_URL)}>Creator checks weekly and you keep 80% of what we recover</Text>
           )}
           <Text style={[type.section, { color: c.ink, marginTop: space[3] }]}>Found copies</Text>
           {copies && copies.length === 0 && <Text style={[type.body, { color: c.ink2 }]}>No copies found yet. We keep scanning.</Text>}

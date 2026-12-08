@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { openLink } from "../lib/openLink";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Avatar } from "./Avatar";
@@ -134,7 +135,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
                   <Text style={[type.meta, { color: c.ink3 }]}>@{user.handle}</Text>
                   {user.bio ? <Text style={[type.bodySm, { color: c.ink, maxWidth: 420, marginTop: 2 }]}>{user.bio}</Text> : null}
                   {user.links?.map((l) => (
-                    <Pressable key={l} accessibilityRole="link" onPress={() => void Linking.openURL(l)}>
+                    <Pressable key={l} accessibilityRole="link" onPress={() => openLink(l)}>
                       <Text numberOfLines={1} style={[type.meta, { color: c.sunInk, maxWidth: 420 }]}>{l.replace(/^https?:\/\//, "")}</Text>
                     </Pressable>
                   ))}

@@ -1,4 +1,5 @@
-import { Linking, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { openLink } from "../../lib/openLink";
 import { useLocalSearchParams } from "expo-router";
 import { FundSkeleton, Header, mono, NotHere, Row, Section } from "@/components/FundParts";
 import { Screen } from "@/components/Screen";
@@ -64,7 +65,7 @@ function Body({ s }: { s: FundStatement }) {
               label={x.sponsorName}
               sub={x.status === "refunded" ? "Refunded, not counted" : x.status === "pledged" ? "Pledged, not counted yet" : x.sponsorUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
               value={money(x.amountCents)}
-              onPress={x.sponsorUrl ? () => void Linking.openURL(x.sponsorUrl!) : undefined}
+              onPress={x.sponsorUrl ? () => openLink(x.sponsorUrl!) : undefined}
             />
           ))}
         </Section>

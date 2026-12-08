@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Linking, Pressable, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, Switch, Text, TextInput, View } from "react-native";
+import { openLink } from "../lib/openLink";
 import { Image } from "expo-image";
 import { Art } from "@/components/Art";
 import { useRouter } from "expo-router";
@@ -211,7 +212,7 @@ export default function Connect() {
       <View style={{ gap: space[3] }}>
         <Text style={[type.section, { color: c.ink }]}>Or ask Claude or ChatGPT</Text>
         <Text style={[type.body, { color: c.ink2 }]}>Add Emera as a connector and sign in. It reads your posts from other places and posts them only to Emera.</Text>
-        <Button label="Connect Claude" icon="plus" size="lg" onPress={() => void Linking.openURL(CLAUDE_CONNECT)} />
+        <Button label="Connect Claude" icon="plus" size="lg" onPress={() => openLink(CLAUDE_CONNECT)} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: space[2], backgroundColor: c.surface, borderRadius: radius.card, borderWidth: 1, borderColor: c.hair, paddingLeft: space[3] }}>
           <Text selectable style={[type.bodySm, { color: c.ink, flex: 1 }]} numberOfLines={1}>{MCP_URL}</Text>
           <IconButton icon="copy" label="Copy connector link" onPress={async () => (await copyText(MCP_URL), toast("Connector link copied"))} filled={false} />
