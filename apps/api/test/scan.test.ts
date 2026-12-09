@@ -1,7 +1,7 @@
 import { deflateSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Client, crc32, makeEnv, pngBytes } from './helpers';
-import { isOwnUrl, keepForeign, ownAccounts, parseLens, rescoreMatches, runScan } from '../src/scan';
+import { exactConfirmed, isOwnUrl, keepForeign, ownAccounts, parseLens, rescoreMatches, runScan } from '../src/scan';
 import { pdqDistance, pdqOf } from '../src/pdq';
 
 const env = makeEnv({ SERP_API_KEY: 'serp_test', PUBLIC_ORIGIN: 'https://emera.social', SCAN_MONTHLY_LIMIT: '200', IMAGES: undefined });
@@ -136,6 +136,15 @@ describe('own accounts', () => {
     const exactMode = parseLens({ search_parameters: { type: 'exact_matches' }, visual_matches: [{ link: 'https://avatar.example/x', title: 'cropped avatar' }] });
     expect(exactMode[0].kind).toBe('exact');
     expect(keepForeign(parseLens(LENS), own).map((c) => c.url)).not.toContain('https://emera.social/p/abc');
+  });
+});
+
+describe('exact matches on video frames', () => {
+  it('drops a Lens exact hit seen on one frame of a multi-frame video', () => {
+    // 2026-12-01 @techguyver: 3 unrelated Instagram posts, each hit only at 0:26 of 3 frames
+    expect(exactConfirmed(1, 3)).toBe(false);
+    expect(exactConfirmed(2, 3)).toBe(true);
+    expect(exactConfirmed(1, 1)).toBe(true);
   });
 });
 
@@ -311,10 +320,10 @@ describe('video frames', () => {
     const stats = await runScan(scanEnv);
     expect(times).toEqual(['3s', '10s', '17s']);
     expect(lensCalls).toHaveLength(3);
-    expect(stats.found).toBe(2);
+    expect(stats.found).toBe(1);
     const reasons = Object.fromEntries((await c.json('GET', '/v1/protect/matches')).body.matches.map((m: any) => [m.url, m.reason]));
     expect(reasons['https://repost.example.net/a']).toBe('Lens exact match on Repost, frame at 0:03');
-    expect(reasons['https://www.tiktok.com/@thief/video/9']).toBe('Lens exact match on TikTok, frame at 0:17');
+    expect(reasons['https://www.tiktok.com/@thief/video/9']).toBeUndefined();
     expect(await env.MEDIA.head(`${mediaId}-f1.jpg`)).toBeNull();
     const spent = await db.prepare('SELECT n FROM scan_meta WHERE key = ?').bind(`serp:${new Date().toISOString().slice(0, 7)}`).first<any>();
     expect(spent.n).toBeGreaterThanOrEqual(3);
@@ -335,7 +344,8 @@ describe('video frames', () => {
     const used = (await db.prepare('SELECT n FROM scan_meta WHERE key = ?').bind(month).first<any>())?.n ?? 0;
     scanEnv.SCAN_MONTHLY_LIMIT = String(used + 2);
     vi.spyOn(console, 'log').mockImplementation(() => {});
-    lensPerFrame({ [`${mediaId}-f2.jpg`]: { exact_matches: [{ title: 'Repost', link: 'https://repost.example.net/b', source: 'Repost' }] } });
+    const hit = { exact_matches: [{ title: 'Repost', link: 'https://repost.example.net/b', source: 'Repost' }] };
+    lensPerFrame({ [`${mediaId}-f1.jpg`]: hit, [`${mediaId}-f2.jpg`]: hit });
     const stats = await runScan(scanEnv);
     expect(lensCalls).toHaveLength(2);
     expect(stats.stoppedByBudget).toBe(true);
