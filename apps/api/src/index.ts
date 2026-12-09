@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import * as Sentry from '@sentry/cloudflare';
+import { captureError, repeatable } from './cron';
 import { cors } from 'hono/cors';
 import type { AppEnv, Env } from './env';
 import { ApiError } from './http';
@@ -90,8 +91,7 @@ app.route('/', adviseRoutes);
 app.onError((err, c) => {
   if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, err.status as 400);
   console.error('[error]', err);
-  const d1Internal = /^D1_ERROR: internal error/.test(String((err as Error)?.message));
-  Sentry.captureException(err, d1Internal ? { fingerprint: ['d1-internal-error'], level: 'warning' } : undefined);
+  captureError(err);
   return c.json({ error: { code: 'internal', message: 'Something went wrong on our side.' } }, 500);
 });
 
@@ -118,14 +118,14 @@ export default Sentry.withSentry(
         return;
       }
       if (event.cron === SCAN_CRON) {
-        console.log('scan', JSON.stringify(await runScan(env)));
+        console.log('scan', JSON.stringify(await repeatable('scan', () => runScan(env), 1)));
         return;
       }
       if (event.cron === TAKEDOWN_CRON) {
-        console.log('takedown recheck', JSON.stringify(await runTakedownRecheck(env)));
+        console.log('takedown recheck', JSON.stringify(await repeatable('takedown recheck', () => runTakedownRecheck(env))));
         return;
       }
-      console.log('auto-import', JSON.stringify(await runAutoImports(env, 'https://internal.emera')));
+      console.log('auto-import', JSON.stringify(await repeatable('auto-import', () => runAutoImports(env, 'https://internal.emera'))));
     },
     async queue(batch: MessageBatch<VideoJob>, env: Env) {
       for (const msg of batch.messages) {
