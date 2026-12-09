@@ -92,7 +92,7 @@ describe('protect checkout', () => {
 describe('protect me and portal', () => {
   it('defaults to free', async () => {
     const { c } = await member();
-    expect((await c.json('GET', '/v1/protect/me')).body).toEqual({ plan: 'free', planUntil: null, optedIn: false, split: 50 });
+    expect((await c.json('GET', '/v1/protect/me')).body).toEqual({ plan: 'free', planUntil: null, optedIn: false, split: 50, instagramUrl: null, note: null });
   });
 
   it('opens the billing portal only for customers', async () => {
@@ -115,7 +115,7 @@ describe('protect webhook', () => {
     const out = await hook({ type: 'checkout.session.completed', data: { object: { id: 'cs_1', mode: 'subscription', payment_status: 'paid', customer: 'cus_1', subscription: 'sub_1', metadata: meta(id, 'pro') } } });
     expect(out.result).toBe('plan_set');
     expect(await row(id)).toMatchObject({ plan: 'pro', plan_until: 1_900_000_000_000, stripe_subscription_id: 'sub_1' });
-    expect((await c.json('GET', '/v1/protect/me')).body).toEqual({ plan: 'pro', planUntil: new Date(1_900_000_000_000).toISOString(), optedIn: false, split: 80 });
+    expect((await c.json('GET', '/v1/protect/me')).body).toEqual({ plan: 'pro', planUntil: new Date(1_900_000_000_000).toISOString(), optedIn: false, split: 80, instagramUrl: null, note: null });
   });
 
   it('guest checkout: pays first, plan lands on the account made later with the same email', async () => {
