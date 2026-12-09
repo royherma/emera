@@ -163,16 +163,17 @@ export async function closeMonth(db: D1Database, month: string, now = Date.now()
   const body = statementBody({ ...statement, status: 'closed' });
   const json = canonicalJson(body);
   const sha = await sha256Hex(json);
-  const created = await db.prepare(
-    `INSERT OR IGNORE INTO fund_months (month, sponsored_cents, carry_in_cents, carry_out_cents, creator_pool_cents, emera_cents,
-       total_seconds, creators, sponsors, rules_version, statement, sha256, closed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).bind(month, body.sponsoredCents, body.carryInCents, body.carryOutCents, body.creatorPoolCents, body.emeraCents,
-    body.totalSeconds, body.creators, body.sponsors, body.rulesVersion, json, sha, now).run();
-  if (created.meta.changes && rows.length) {
-    await db.batch(rows.map((r) => db.prepare(
-      'INSERT OR IGNORE INTO fund_shares (month, creator_id, seconds, share_ppm, amount_cents) VALUES (?, ?, ?, ?, ?)',
-    ).bind(month, r.creatorId, r.seconds, r.sharePpm, r.amountCents)));
-  }
+  await db.batch([
+    db.prepare(
+      `INSERT OR IGNORE INTO fund_months (month, sponsored_cents, carry_in_cents, carry_out_cents, creator_pool_cents, emera_cents,
+         total_seconds, creators, sponsors, rules_version, statement, sha256, closed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(month, body.sponsoredCents, body.carryInCents, body.carryOutCents, body.creatorPoolCents, body.emeraCents,
+      body.totalSeconds, body.creators, body.sponsors, body.rulesVersion, json, sha, now),
+    ...rows.map((r) => db.prepare(
+      `INSERT OR IGNORE INTO fund_shares (month, creator_id, seconds, share_ppm, amount_cents)
+       SELECT month, ?, ?, ?, ? FROM fund_months WHERE month = ? AND sha256 = ?`,
+    ).bind(r.creatorId, r.seconds, r.sharePpm, r.amountCents, month, sha)),
+  ]);
   return frozenStatement((await frozenRow(db, month))!);
 }
 
