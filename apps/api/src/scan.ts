@@ -112,6 +112,8 @@ export function parseLens(json: any): Candidate[] {
   return out;
 }
 
+export const exactConfirmed = (frames: number, answered: number) => answered < 2 || frames >= 2;
+
 export function keepForeign(cands: Candidate[], own: Own): Candidate[] {
   return cands.filter((c) => c.url && hostOf(c.url) && !isOwnUrl(c.url, own));
 }
@@ -255,7 +257,7 @@ export async function runScan(env: Env, now = Date.now()) {
       stats.skipped++;
       continue;
     }
-    const found = new Map<string, { c: Candidate; at: string }>();
+    const found = new Map<string, { c: Candidate; at: string; frames: number }>();
     let answered = 0;
     let budgetHit = false;
     try {
@@ -271,7 +273,11 @@ export async function runScan(env: Env, now = Date.now()) {
             break;
           }
           answered++;
-          for (const c of parseLens(json)) if (!found.has(c.url)) found.set(c.url, { c, at: shot.at });
+          for (const c of new Map(parseLens(json).map((c) => [c.url, c])).values()) {
+            const f = found.get(c.url);
+            if (f) f.frames++;
+            else found.set(c.url, { c, at: shot.at, frames: 1 });
+          }
         } catch (e) {
           console.error('scan: lens call failed', m.id, shot.key, e);
         }
@@ -288,7 +294,9 @@ export async function runScan(env: Env, now = Date.now()) {
       }
       const own = ownAccounts(env, m);
       const atOf = new Map([...found.values()].map((f) => [f.c, f.at]));
-      const foreign = keepForeign([...found.values()].map((f) => f.c), own);
+      const framesOf = new Map([...found.values()].map((f) => [f.c, f.frames]));
+      const foreign = keepForeign([...found.values()].map((f) => f.c), own)
+        .filter((c) => c.kind !== 'exact' || exactConfirmed(framesOf.get(c) ?? 0, answered));
       const checkable = foreign.filter((c) => c.kind === 'exact').concat(foreign.filter((c) => c.kind === 'visual').slice(0, MAX_THUMBS));
       const originals = checkable.some((c) => c.kind === 'visual') ? await originalHashes(env, shots.map((s) => s.key)) : [];
       for (let i = 0; i < checkable.length; i += 5) {
