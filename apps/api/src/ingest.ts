@@ -3,6 +3,7 @@ import type { AppEnv, Env, UserRow } from './env';
 import { requireAuth, requireHandle } from './auth';
 import { fail, originOf, readJson } from './http';
 import { newId, newToken, sha256Hex } from './crypto';
+import { captureError, isD1Internal, retryD1 } from './cron';
 
 export { setNet, parseFeed, bskyItems, parseFrom, readSource, decode } from './connectors';
 import { connectorList, cleanRules, fromOf, parseFrom, passes, readSource, type Item, type Media, type Rules, type Source } from './connectors';
@@ -126,25 +127,28 @@ export const listSources = async (env: Env, userId: string) =>
   (await env.DB.prepare('SELECT * FROM sources WHERE user_id = ? ORDER BY created_at').bind(userId).all<SourceRow>()).results;
 
 export async function runAutoImports(env: Env, origin: string, max = 40) {
-  const due = (await env.DB.prepare('SELECT * FROM sources WHERE auto = 1 ORDER BY COALESCE(last_checked, 0) LIMIT ?').bind(max).all<SourceRow>()).results;
+  const due = await retryD1(async () => (await env.DB.prepare('SELECT * FROM sources WHERE auto = 1 ORDER BY COALESCE(last_checked, 0) LIMIT ?').bind(max).all<SourceRow>()).results);
   const report: { source: string; imported: number; error?: string }[] = [];
   for (const s of due) {
-    const user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(s.user_id).first<UserRow>();
-    if (!user?.handle) continue;
     const token = newToken();
+    const hash = await sha256Hex(token);
     const now = Date.now();
-    await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at, client_id) VALUES (?, ?, ?, ?, ?)').bind(await sha256Hex(token), user.id, now, now + 10 * 60_000, 'auto-import').run();
     try {
+      const user = await retryD1(() => env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(s.user_id).first<UserRow>());
+      if (!user?.handle) continue;
+      // OR IGNORE: a retry after an insert that landed but reported an error must not fail on the same token_hash.
+      await retryD1(() => env.DB.prepare('INSERT OR IGNORE INTO sessions (token_hash, user_id, created_at, expires_at, client_id) VALUES (?, ?, ?, ?, ?)').bind(hash, user.id, now, now + 10 * 60_000, 'auto-import').run());
       const items = (await readSource(s, 10, { env, userId: s.user_id })).filter((i) => i.createdAt && Date.parse(i.createdAt) > s.since && passes(i, rulesOf(s)));
       const r = await importItems(env, origin, token, user, s, items);
-      await env.DB.prepare('UPDATE sources SET last_checked = ?, last_error = NULL WHERE id = ?').bind(now, s.id).run();
+      await retryD1(() => env.DB.prepare('UPDATE sources SET last_checked = ?, last_error = NULL WHERE id = ?').bind(now, s.id).run());
       report.push({ source: s.label, imported: r.imported.length });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      await env.DB.prepare('UPDATE sources SET last_checked = ?, last_error = ? WHERE id = ?').bind(now, msg.slice(0, 300), s.id).run();
+      if (isD1Internal(e)) captureError(e);
+      await retryD1(() => env.DB.prepare('UPDATE sources SET last_checked = ?, last_error = ? WHERE id = ?').bind(now, msg.slice(0, 300), s.id).run()).catch(captureError);
       report.push({ source: s.label, imported: 0, error: msg });
     } finally {
-      await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256Hex(token)).run();
+      await retryD1(() => env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(hash).run()).catch(captureError);
     }
   }
   return report;
