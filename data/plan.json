@@ -2369,11 +2369,7 @@
     },
     {
       "id": "recovery-split",
-      "done": {
-        "at": "2026-11-26T09:50:00+07:00",
-        "ref": "3aa6b1d",
-        "note": "Roy 9:32 AM: Free 50/50, paid plans creator keeps 80%"
-      },
+      "done": {"at": "2026-11-26T09:50:00+07:00", "ref": "3aa6b1d", "note": "Roy 9:32 AM: Free 50/50, paid plans creator keeps 80%"},
       "kind": "pick",
       "when": "before the first case, 2 min",
       "title": "Get paid: how much of recovered money Emera keeps",
@@ -2400,11 +2396,7 @@
     },
     {
       "id": "mod-queue-prod",
-      "done": {
-        "at": "2026-11-26T10:40:00+07:00",
-        "ref": "7fb4f35",
-        "note": "0031 applied and API deployed to production with the Protect upgrades (Roy: ship it all to prod)"
-      },
+      "done": {"at": "2026-11-26T10:40:00+07:00", "ref": "7fb4f35", "note": "0031 applied and API deployed to production with the Protect upgrades (Roy: ship it all to prod)"},
       "kind": "approve",
       "when": "morning, 1 min",
       "title": "Ship the moderator queue to production",
