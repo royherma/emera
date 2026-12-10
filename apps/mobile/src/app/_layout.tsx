@@ -83,6 +83,7 @@ function Routes() {
               <Stack.Screen name="search" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="edit-profile" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="flag" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="spot" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="chat" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/index" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/[id]" options={{ animation: "slide_from_right" }} />

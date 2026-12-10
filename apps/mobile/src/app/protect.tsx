@@ -317,7 +317,7 @@ export default function Protect() {
   return (
     <Screen maxWidth={640}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space[3], marginBottom: space[4] }}>
-        <IconButton icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/settings"))} />
+        <IconButton icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/feed"))} />
         <Text style={[type.h1, { color: c.ink }]}>Protect</Text>
       </View>
       {error && <Banner text={error} />}

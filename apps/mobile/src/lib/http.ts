@@ -111,6 +111,7 @@ export const http: Backend = {
   dismissCopy: async (id) => void (await send("POST", `/v1/protect/matches/${encodeURIComponent(id)}/dismiss`)),
   takedownCopy: async (id) => (await send<{ match: FoundCopy }>("POST", `/v1/protect/matches/${encodeURIComponent(id)}/takedown`)).match,
   scanNow: async () => void (await send("POST", "/v1/protect/scan-now")),
+  spotCopy: async (postId, url) => ({ duplicate: Boolean((await send<{ duplicate?: boolean }>("POST", `/v1/posts/${encodeURIComponent(postId)}/spotted`, { url })).duplicate) }),
   spotted: async () => (await send<{ spotted: SpottedCopy[] }>("GET", "/v1/me/spotted")).spotted,
   handleSpotted: async (id, action) => (await send<{ spotted: SpottedCopy }>("POST", `/v1/me/spotted/${encodeURIComponent(id)}`, { action })).spotted,
   proof: async (postId) => (await send<{ proof: PostProof }>("GET", `/v1/posts/${encodeURIComponent(postId)}/proof`)).proof,

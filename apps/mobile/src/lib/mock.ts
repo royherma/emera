@@ -537,6 +537,12 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
   async scanNow() {
     await wait();
   },
+  async spotCopy(postId, url) {
+    await wait(160);
+    if (!/^https?:\/\//.test(url)) throw new ApiError("bad_url", "Paste the web address (http or https) where you saw the copy.");
+    if (mockSpotted.some((x) => x.postId === postId && x.url === url)) return { duplicate: true };
+    return { duplicate: false };
+  },
   async spotted() {
     await wait();
     return mockSpotted;
