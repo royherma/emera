@@ -2474,6 +2474,19 @@
         }
       ],
       "pick": "disable it"
+    },
+    {
+      "id": "app-review-260fd6a8",
+      "kind": "do",
+      "title": "Resubmit Emera iOS 1.0 (6): age rating fixed",
+      "why": "Apple 2.3.6 on 260fd6a8: Messaging and Chat had to be Yes. Set by API 2026-12-11 12:55 AM Bangkok, re-read shows true. No new build needed.",
+      "list": [
+        "1. Open App Review for app 6834311747, paste the reply in .claude/artifacts/app-review/260fd6a8-reply.txt (also a Gmail draft)",
+        "2. Resubmit 1.0 build 6"
+      ],
+      "link": "https://appstoreconnect.apple.com/apps/6834311747/distribution/reviewsubmissions",
+      "pick": "Reply then resubmit, 2 min",
+      "when": "now"
     }
   ],
   "reviewDone": [
