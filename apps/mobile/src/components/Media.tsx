@@ -16,13 +16,34 @@ import { storage } from "@/lib/storage";
 import { WATCH_MS } from "@/state/views";
 import { cueAt, loadCaptions, type Cue } from "@/lib/captions";
 
-export function MediaImage({ media, style, fit = "cover", playSize = 48 }: { media: Media; style?: StyleProp<ViewStyle>; fit?: "cover" | "contain"; playSize?: number }) {
+export type Veil = { veiled: boolean; reveal: () => void };
+
+export function useVeil(sensitive?: boolean): Veil {
+  const [shown, setShown] = useState(false);
+  return { veiled: !!sensitive && !shown, reveal: () => setShown(true) };
+}
+
+function VeilCover({ veil, small }: { veil: Veil; small: boolean }) {
+  if (!veil.veiled) return null;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel="Sensitive. Tap to show" onPress={veil.reveal} style={[full, { alignItems: "center", justifyContent: "center", backgroundColor: web ? "rgba(14,10,8,0.3)" : "rgba(14,10,8,0.92)" }]}>
+      {!small && <Text style={[type.label, { color: "#fff", fontSize: 15 }]}>Sensitive</Text>}
+    </Pressable>
+  );
+}
+
+export function MediaImage({ media, style, fit = "cover", playSize = 48, sensitive, veil }: { media: Media; style?: StyleProp<ViewStyle>; fit?: "cover" | "contain"; playSize?: number; sensitive?: boolean; veil?: Veil }) {
   const { c } = useTheme();
+  const own = useVeil(sensitive && !veil);
+  const v = veil ?? own;
   const art = isMockArt(media.url);
   return (
     <View style={[{ overflow: "hidden", backgroundColor: c.sunk }, style]}>
-      {art ? <Art seed={media.url} /> : media.kind === "video" ? <VideoStill media={media} fit={fit} /> : <Image source={imageSource(media.url)} alt={media.alt || undefined} style={{ width: "100%", height: "100%" }} contentFit={fit} transition={180} />}
-      {media.kind === "video" && playSize > 0 && (
+      <View style={[{ width: "100%", height: "100%" }, v.veiled && web ? ({ filter: "blur(28px)", transform: [{ scale: 1.1 }] } as object) : null]}>
+        {art ? <Art seed={media.url} /> : media.kind === "video" ? <VideoStill media={media} fit={fit} /> : <Image source={imageSource(media.url)} alt={media.alt || undefined} style={{ width: "100%", height: "100%" }} contentFit={fit} transition={180} />}
+      </View>
+      <VeilCover veil={v} small={playSize > 0 && playSize < 30} />
+      {!v.veiled && media.kind === "video" && playSize > 0 && (
         <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}>
           <Glass style={{ width: playSize, height: playSize, borderRadius: playSize / 2, paddingLeft: 3 }}>
             <Icon name="play" size={playSize * 0.45} color="#fff" />
@@ -228,10 +249,11 @@ function CaptionsButton() {
   );
 }
 
-export function InlineVideo({ media, style, fit = "cover", tapToPause = false, onWatched }: { media: Media; style?: StyleProp<ViewStyle>; fit?: "cover" | "contain"; tapToPause?: boolean; onWatched?: () => void }) {
+export function InlineVideo({ media, style, fit = "cover", tapToPause = false, onWatched, sensitive }: { media: Media; style?: StyleProp<ViewStyle>; fit?: "cover" | "contain"; tapToPause?: boolean; onWatched?: () => void; sensitive?: boolean }) {
   const [ref, inView] = useInView();
   const [playing, setPlaying] = useState(false);
-  const live = inView && !media.url.startsWith("mock:");
+  const veil = useVeil(sensitive);
+  const live = inView && !veil.veiled && !media.url.startsWith("mock:");
   useEffect(() => {
     if (!live) setPlaying(false);
   }, [live]);
@@ -244,7 +266,7 @@ export function InlineVideo({ media, style, fit = "cover", tapToPause = false, o
   }, [playing]);
   return (
     <View ref={ref} style={[{ overflow: "hidden", backgroundColor: "#140f0b" }, style]}>
-      <MediaImage media={media} style={full} fit={fit} playSize={playing || live ? 0 : 56} />
+      <MediaImage media={media} style={full} fit={fit} playSize={playing || live ? 0 : 56} veil={veil} />
       {live && <LivePlayer media={media} fit={fit} tapToPause={tapToPause} onPlaying={setPlaying} />}
       {live && <SoundButton />}
       {live && media.captionsUrl && <CaptionsButton />}
@@ -261,7 +283,7 @@ export function VideoPreview({ uri, style }: { uri: string; style?: StyleProp<Vi
   return <VideoView player={player} style={[{ backgroundColor: "#000", width: "100%", height: "100%" }, style]} nativeControls={false} contentFit="cover" playsInline />;
 }
 
-export function MediaFull({ media, style, onWatched }: { media: Media; style?: StyleProp<ViewStyle>; onWatched?: () => void }) {
-  if (media.kind === "video") return <InlineVideo media={media} style={style} fit="contain" tapToPause onWatched={onWatched} />;
-  return <MediaImage media={media} style={style} fit="contain" playSize={60} />;
+export function MediaFull({ media, style, onWatched, sensitive }: { media: Media; style?: StyleProp<ViewStyle>; onWatched?: () => void; sensitive?: boolean }) {
+  if (media.kind === "video") return <InlineVideo media={media} style={style} fit="contain" tapToPause onWatched={onWatched} sensitive={sensitive} />;
+  return <MediaImage media={media} style={style} fit="contain" playSize={60} sensitive={sensitive} />;
 }

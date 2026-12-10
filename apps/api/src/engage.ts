@@ -5,6 +5,7 @@ import { fail, readJson } from './http';
 import { hmacHex, newId } from './crypto';
 import { decodeCursor, encodeCursor, iso, userJson, type PostRow } from './serialize';
 import { notify } from './notifications';
+import { notifyMentions } from './mentions';
 
 const COMMENT_MAX = 500;
 const COMMENTS_PER_MINUTE = 10;
@@ -14,7 +15,7 @@ const REPLY_CAP = 200;
 type CommentRow = { id: string; post_id: string; user_id: string; parent_id: string | null; body: string; created_at: number };
 
 async function postRow(c: { env: AppEnv['Bindings'] }, id: string) {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(id).first<PostRow>();
   if (!row) throw fail(404, 'not_found', 'No such post.');
   return row;
 }
@@ -191,6 +192,9 @@ engageRoutes.post('/v1/posts/:id/comments', requireAuth, requireHandle, async (c
   await c.env.DB.prepare('INSERT INTO comments (id, post_id, user_id, parent_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, post.id, me.id, parent?.id ?? null, text, now).run();
   if (parent) await notify(c.env, { userId: parent.user_id, kind: 'reply', actorId: me.id, postId: post.id, commentId: id });
   if (!parent || parent.user_id !== post.user_id) await notify(c.env, { userId: post.user_id, kind: 'comment', actorId: me.id, postId: post.id, commentId: id });
+
+  const already = [...(parent ? [parent.user_id] : []), ...(!parent || parent.user_id !== post.user_id ? [post.user_id] : [])];
+  await notifyMentions(c.env, { text, actorId: me.id, postId: post.id, commentId: id, skip: already });
 
   const row: CommentRow = { id, post_id: post.id, user_id: me.id, parent_id: parent?.id ?? null, body: text, created_at: now };
   return c.json({ comment: { ...commentJson(row, new Map([[me.id, userJson(me)]])), replies: [] } }, 201);

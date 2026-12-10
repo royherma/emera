@@ -11,7 +11,7 @@ export const wallRoutes = new Hono<AppEnv>();
 wallRoutes.get('/v1/wall', async (c) => {
   const rows = (await c.env.DB.prepare(
     `SELECT u.handle, u.display_name, u.avatar_url, COUNT(p.id) AS posts
-     FROM users u JOIN posts p ON p.user_id = u.id
+     FROM users u JOIN posts p ON p.user_id = u.id AND p.draft = 0
      WHERE u.handle IS NOT NULL AND u.avatar_url IS NOT NULL AND u.on_wall = 1 AND u.email NOT LIKE '%@example.com' AND u.handle NOT IN ('review') AND u.handle NOT LIKE 'e2e%'
      GROUP BY u.id ORDER BY MAX(p.created_at) DESC LIMIT 60`,
   ).all<WallRow>()).results;

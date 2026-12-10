@@ -10,6 +10,8 @@ const DELETE_STEPS = [
   `DELETE FROM notifications WHERE user_id = ?1 OR actor_id = ?1 OR post_id IN ${MY_POSTS}
      OR comment_id IN (SELECT id FROM comments WHERE user_id = ?1 OR post_id IN ${MY_POSTS})`,
   `DELETE FROM likes WHERE user_id = ?1 OR post_id IN ${MY_POSTS}`,
+  `DELETE FROM saves WHERE user_id = ?1 OR post_id IN ${MY_POSTS}`,
+  `DELETE FROM reposts WHERE user_id = ?1 OR post_id IN ${MY_POSTS}`,
   `DELETE FROM post_views WHERE user_id = ?1 OR post_id IN ${MY_POSTS}`,
   `DELETE FROM fund_watch WHERE viewer_id = ?1 OR creator_id = ?1 OR post_id IN ${MY_POSTS}`,
   'DELETE FROM fund_shares WHERE creator_id = ?1',

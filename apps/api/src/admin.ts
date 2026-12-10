@@ -36,3 +36,14 @@ adminRoutes.put('/v1/admin/users/:handle/role', requireAuth, requireAdmin, async
   await c.env.DB.prepare('UPDATE users SET role = ? WHERE id = ?').bind(role, user.id).run();
   return c.json({ user: { ...userJson({ ...user, role }), admin: isAdmin(c.env, user) } });
 });
+
+adminRoutes.put('/v1/mod/users/:handle/automated', requireAuth, async (c) => {
+  const me = c.get('user');
+  if (me.role !== 'mod' && !isAdmin(c.env, me)) throw fail(403, 'forbidden', 'Only moderators can do that.');
+  const body = await readJson(c);
+  if (typeof body.automated !== 'boolean') throw fail(400, 'bad_automated', 'automated is true or false.');
+  const user = await c.env.DB.prepare('SELECT * FROM users WHERE handle = ?').bind(c.req.param('handle').toLowerCase()).first<UserRow>();
+  if (!user) throw fail(404, 'not_found', 'No such user.');
+  await c.env.DB.prepare('UPDATE users SET automated_by_mod = ? WHERE id = ?').bind(body.automated ? 1 : 0, user.id).run();
+  return c.json({ user: userJson({ ...user, automated_by_mod: body.automated ? 1 : 0 }) });
+});

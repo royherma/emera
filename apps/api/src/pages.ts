@@ -14,6 +14,18 @@ type Media = Post['media'][number];
 
 const { colors } = BRAND;
 
+const MENTION_LINK = /(?<![\p{L}\p{N}_@])@([a-z0-9_]{3,20})(?![a-z0-9_])/giu;
+
+export function captionHtml(text: string) {
+  let out = '';
+  let at = 0;
+  for (const m of text.matchAll(MENTION_LINK)) {
+    out += esc(text.slice(at, m.index)) + `<a href="/@${esc(m[1].toLowerCase())}">@${esc(m[1])}</a>`;
+    at = m.index! + m[0].length;
+  }
+  return out + esc(text.slice(at));
+}
+
 export const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 
@@ -49,6 +61,7 @@ main{max-width:935px;margin:0 auto;padding:0 16px 48px}
 .avatar img{width:100%;height:100%;object-fit:cover}
 h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
 .handle{color:var(--soft);margin:2px 0 8px}
+.auto{display:inline-block;font:600 11px/18px system-ui,sans-serif;background:var(--line);color:var(--soft);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
 .bio{margin:0 0 8px;white-space:pre-wrap}
 .count{color:var(--soft);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-top:1px solid var(--line);padding-top:20px}
@@ -56,6 +69,16 @@ h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
 .tile .play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--bg);background:var(--ink)}
+.tile.sens img,.tile.sens .play{filter:blur(22px);transform:scale(1.15)}
+.tile .sl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;background:rgba(14,10,8,.25)}
+.sens{position:relative;margin:0 auto 12px;overflow:hidden;border-radius:12px}
+.sens input{position:absolute;opacity:0;width:0;height:0}
+.sens .wrap{filter:blur(32px);pointer-events:none;transform:scale(1.08)}
+.sens .wrap .media{margin:0 auto}
+.sens label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;background:rgba(14,10,8,.3);cursor:pointer}
+.sens input:checked~.wrap{filter:none;pointer-events:auto;transform:none}
+.sens input:checked~label{display:none}
+.aitag{display:inline-block;margin:0 0 8px;color:var(--soft);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
 .empty{color:var(--soft);text-align:center;padding:48px 0}
 .post{max-width:720px;margin:0 auto}
 .post .media{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;display:block;height:auto;max-width:100%;margin:0 auto 12px;border-radius:12px;background:#140f0b;object-fit:contain}
@@ -127,6 +150,7 @@ ${head}
   });
 }
 
+const autoBadge = (on: boolean) => (on ? '<span class="auto">Automated</span>' : '');
 const initial = (name: string) => esc((name.trim()[0] ?? '?').toUpperCase());
 
 function tile(p: Post) {
@@ -137,7 +161,8 @@ function tile(p: Post) {
     ? `<img src="${esc(pic.url)}" width="${pic.width}" height="${pic.height}" alt="${m.alt ? esc(trim(m.alt, 120)) : label}" loading="lazy">${m.kind === 'video' ? '<span class="badge">▶</span>' : ''}`
     : `<span class="play">▶</span>`;
   const badge = p.media.length > 1 ? `<span class="badge">${p.media.length}</span>` : '';
-  return `<a class="tile" href="/p/${esc(p.id)}">${inner}${badge}</a>`;
+  const sens = p.labels.sensitive;
+  return `<a class="tile${sens ? ' sens' : ''}" href="/p/${esc(p.id)}">${inner}${badge}${sens ? '<span class="sl">Sensitive</span>' : ''}</a>`;
 }
 
 export function notFoundPage(message = 'We could not find that page.') {
@@ -188,14 +213,14 @@ pages.get('/:seg{@[A-Za-z0-9_]+}', async (c) => {
   const handle = c.req.param('seg').slice(1).toLowerCase();
   const user = await c.env.DB.prepare('SELECT * FROM users WHERE handle = ?').bind(handle).first<UserRow>();
   if (!user) return notFoundPage('We could not find that creator.');
-  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 60').bind(user.id).all<PostRow>()).results;
+  const rows = (await c.env.DB.prepare('SELECT * FROM posts WHERE user_id = ? AND draft = 0 ORDER BY created_at DESC, id DESC LIMIT 60').bind(user.id).all<PostRow>()).results;
   const posts = await loadPosts(c, rows);
-  const total = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ?').bind(user.id).first<{ n: number }>())?.n ?? 0;
+  const total = (await c.env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND draft = 0').bind(user.id).first<{ n: number }>())?.n ?? 0;
   const origin = siteOrigin(c);
   const links = (() => { try { const v = JSON.parse(user.links ?? '[]'); return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && /^https?:\/\//.test(x)) : []; } catch { return []; } })();
   const avatar = user.avatar_url ? `<img src="${esc(user.avatar_url)}" alt="">` : initial(user.display_name || handle);
   const body = `<section class="profile"><div class="avatar serif">${avatar}</div><div>
-<h1 class="serif">${esc(user.display_name || handle)}</h1><p class="handle">@${esc(handle)}</p>
+<h1 class="serif">${esc(user.display_name || handle)}${autoBadge(!!(user.automated || user.automated_by_mod))}</h1><p class="handle">@${esc(handle)}</p>
 ${user.bio ? `<p class="bio">${esc(user.bio)}</p>` : ''}${links.map((l) => `<p class="bio"><a href="${esc(l)}" rel="me">${esc(l.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></p>`).join('')}<p class="count">${total} ${total === 1 ? 'post' : 'posts'}</p></div></section>` +
     (posts.length ? `<div class="grid">${posts.map(tile).join('')}</div>` : `<p class="empty">Nothing shared yet.</p>`);
   return layout({
@@ -225,7 +250,7 @@ ${user.bio ? `<p class="bio">${esc(user.bio)}</p>` : ''}${links.map((l) => `<p c
 });
 
 pages.get('/p/:id', async (c) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(c.req.param('id')).first<PostRow>();
   if (!row) return notFoundPage('We could not find that post.');
   const [post] = await loadPosts(c, [row]);
   const a = post.author;
@@ -234,21 +259,24 @@ pages.get('/p/:id', async (c) => {
   const mediaHtml = post.media.map((m) => m.kind === 'image'
     ? `<img class="media" src="${esc(m.url)}" width="${m.width}" height="${m.height}" style="${fitted(m)}" draggable="false" alt="${esc(m.alt || trim(post.caption || `Photo by @${a.handle}`, 120))}">`
     : `<video class="media" src="${esc(m.url)}"${m.posterUrl ? ` poster="${esc(m.posterUrl)}"` : ''} width="${m.width}" height="${m.height}" style="${fitted(m)}"${m.alt ? ` aria-label="${esc(m.alt)}"` : ''} controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata">${m.captionsUrl ? `<track kind="captions" src="${esc(m.captionsUrl)}" label="Captions">` : ''}</video>`).join('');
+  const mediaBlock = post.labels.sensitive
+    ? `<div class="sens"><input type="checkbox" id="sv" aria-label="Show sensitive post"><div class="wrap">${mediaHtml}</div><label for="sv">Sensitive</label></div>`
+    : mediaHtml;
   const proof = first?.proof;
   const transcript = await transcriptOf(c, post.media);
   const proofHtml = proof?.sha256
     ? `<div class="proof"><strong>Proof of origin.</strong> Uploaded by @${esc(proof.signer)} on ${esc(day(proof.signedAt!))}, signed by ${esc(BRAND.name)}.<br><code>sha256 ${esc(proof.sha256)}</code></div>`
     : '';
-  const body = `<article class="post">${mediaHtml}
-<a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b><span>@${esc(a.handle)}</span></div></a>
-${post.caption ? `<h1 class="caption">${esc(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
+  const body = `<article class="post">${mediaBlock}
+<a class="author" href="/@${esc(a.handle)}"><span class="avatar sm serif">${a.avatarUrl ? `<img src="${esc(a.avatarUrl)}" alt="">` : initial(name)}</span><div><b>${esc(name)}</b>${autoBadge(a.automated)}<span>@${esc(a.handle)}</span></div></a>
+${post.labels.aiMade ? '<p class="aitag">Made with AI</p>' : ''}${post.caption ? `<h1 class="caption">${captionHtml(post.caption)}</h1>` : ''}<p class="date">${esc(day(post.createdAt))}${post.editedAt ? ' · Edited' : ''}${post.via === 'agent' ? ' - Posted through an agent' : ''}</p>${proofHtml}<p class="spot"><a href="/p/${esc(post.id)}/spotted" rel="nofollow">Spotted a copy?</a></p>${transcript ? `<details class="transcript"><summary>Transcript</summary><p>${esc(transcript)}</p></details>` : ''}</article>`;
   const snippet = post.caption ? trim(post.caption.replace(/\s+/g, ' '), 90) : '';
   return layout({
     title: snippet ? `${snippet} - ${name} on ${BRAND.name}` : `A post by ${name} on ${BRAND.name}`,
     description: post.caption ? trim(post.caption.replace(/\s+/g, ' '), 200) : `Shared by @${a.handle} on ${BRAND.name}. ${BRAND.tagline}`,
     url: post.url,
     image: { url: `${post.url}/card.png`, width: 1200, height: 630 },
-    video: post.media.find((m) => m.kind === 'video'),
+    video: post.labels.sensitive ? undefined : post.media.find((m) => m.kind === 'video'),
     type: 'article',
     extraHead: postLd(post, name, transcript, siteOrigin(c)) + `<link rel="alternate" type="application/json+oembed" href="${esc(`${siteOrigin(c)}/oembed?format=json&url=${encodeURIComponent(post.url)}`)}" title="${esc(`${name} on ${BRAND.name}`)}">`,
   }, body);
@@ -264,7 +292,7 @@ const spottedMeta = (c: Context<AppEnv>, id: string): Meta => ({ title: `Spotted
 
 pages.get('/p/:id/spotted', async (c) => {
   const id = c.req.param('id');
-  const row = await c.env.DB.prepare('SELECT id FROM posts WHERE id = ?').bind(id).first();
+  const row = await c.env.DB.prepare('SELECT id FROM posts WHERE id = ? AND draft = 0').bind(id).first();
   if (!row) return notFoundPage('We could not find that post.');
   return layout(spottedMeta(c, id), spottedForm(id));
 });
@@ -310,8 +338,8 @@ function postLd(post: Post, name: string, transcript: string, origin: string) {
 
 pages.get('/sitemap-creators.xml', async (c) => {
   const origin = siteOrigin(c);
-  const users = (await c.env.DB.prepare('SELECT u.handle, MAX(p.created_at) AS last FROM users u JOIN posts p ON p.user_id = u.id WHERE u.handle IS NOT NULL GROUP BY u.id ORDER BY last DESC LIMIT 5000').all<{ handle: string; last: number }>()).results;
-  const posts = (await c.env.DB.prepare('SELECT p.id, p.created_at FROM posts p JOIN users u ON u.id = p.user_id WHERE u.handle IS NOT NULL ORDER BY p.created_at DESC LIMIT 45000').all<{ id: string; created_at: number }>()).results;
+  const users = (await c.env.DB.prepare('SELECT u.handle, MAX(p.created_at) AS last FROM users u JOIN posts p ON p.user_id = u.id AND p.draft = 0 WHERE u.handle IS NOT NULL GROUP BY u.id ORDER BY last DESC LIMIT 5000').all<{ handle: string; last: number }>()).results;
+  const posts = (await c.env.DB.prepare('SELECT p.id, p.created_at FROM posts p JOIN users u ON u.id = p.user_id WHERE p.draft = 0 AND u.handle IS NOT NULL ORDER BY p.created_at DESC LIMIT 45000').all<{ id: string; created_at: number }>()).results;
   const url = (loc: string, at: number) => `<url><loc>${esc(loc)}</loc><lastmod>${new Date(at).toISOString().slice(0, 10)}</lastmod></url>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...users.map((u) => url(`${origin}/@${u.handle}`, u.last)), ...posts.map((p) => url(`${origin}/p/${p.id}`, p.created_at))].join('\n')}\n</urlset>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });

@@ -1,16 +1,16 @@
 {
- "builtAt": "2026-11-28T03:12:02.380Z",
+ "builtAt": "2026-12-04T14:56:36.090Z",
  "git": {
-  "sha": "eae3763",
+  "sha": "fd748f4",
   "dirty": false,
-  "branch": "copy/protected-everywhere"
+  "branch": "preview/parity-sprint-2026-12-04"
  },
  "summary": {
-  "screens": 39,
-  "endpoints": 141,
-  "tables": 48,
+  "screens": 46,
+  "endpoints": 171,
+  "tables": 55,
   "stories": 18,
-  "edges": 653,
+  "edges": 927,
   "coverage": 88,
   "stepsBuilt": 47,
   "stepsCounted": 54
@@ -55,12 +55,37 @@
     }
    ],
    "apiCalls": [
-    "setHandle"
+    "setHandle",
+    "protectMe"
+   ],
+   "nav": [
+    "/protect-step"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": "handle",
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/protect-step",
+   "file": "apps/mobile/src/app/(auth)/protect-step.tsx",
+   "group": "auth",
+   "shell": false,
+   "access": "signed out",
+   "notes": [
+    {
+     "platform": "ios",
+     "text": "keyboard-avoiding padding"
+    }
+   ],
+   "apiCalls": [
+    "protectOptIn"
    ],
    "nav": [],
    "shots": {},
    "states": [],
-   "slug": "handle",
+   "slug": null,
    "forwardsTo": null
   },
   {
@@ -139,11 +164,19 @@
     "feed",
     "watch",
     "fundPage",
+    "saved",
     "profile",
+    "tag",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "proof",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/search"
@@ -182,12 +215,23 @@
     "feed",
     "fund",
     "proof",
+    "suggestions",
+    "unfollow",
+    "follow",
     "like",
     "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave",
     "watch",
     "fundPage",
+    "saved",
     "profile",
-    "deletePost"
+    "tag",
+    "setPostLabels",
+    "deletePost",
+    "updatePost"
    ],
    "nav": [
     "/messages",
@@ -226,6 +270,7 @@
    ],
    "apiCalls": [
     "earnings",
+    "drafts",
     "fundPage",
     "profile",
     "unfollow",
@@ -236,14 +281,23 @@
     "block",
     "proof",
     "watch",
+    "saved",
+    "tag",
     "feed",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/invites",
-    "/earnings"
+    "/earnings",
+    "/drafts"
    ],
    "shots": {},
    "states": [],
@@ -303,14 +357,20 @@
    ],
    "apiCalls": [
     "feed",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "post",
     "comments",
     "addComment",
     "deleteComment",
     "proof",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/u/:handle",
@@ -352,17 +412,21 @@
     "channels",
     "like",
     "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave",
     "view",
     "unreadCount",
+    "me",
+    "logout",
+    "deleteAccount",
     "roomMessages",
     "markRoomRead",
     "sendMessage",
     "deleteMessage",
     "liveUrl",
     "proof",
-    "me",
-    "logout",
-    "deleteAccount",
     "dmUnread"
    ],
    "nav": [],
@@ -423,6 +487,10 @@
     "channels",
     "like",
     "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave",
     "roomMessages",
     "markRoomRead",
     "sendMessage",
@@ -520,6 +588,46 @@
   },
   {
    "surface": "app",
+   "route": "/drafts",
+   "file": "apps/mobile/src/app/drafts.tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    },
+    {
+     "platform": "web",
+     "text": "share copies the link"
+    },
+    {
+     "platform": "ios",
+     "text": "share opens the native share sheet"
+    },
+    {
+     "platform": "android",
+     "text": "share opens the native share sheet"
+    }
+   ],
+   "apiCalls": [
+    "publishDraft",
+    "deletePost",
+    "proof"
+   ],
+   "nav": [
+    "/p/:id",
+    "/me",
+    "/upload"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
    "route": "/earnings",
    "file": "apps/mobile/src/app/earnings.tsx",
    "group": null,
@@ -564,6 +672,30 @@
    ],
    "nav": [
     "/me"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/feed-rules",
+   "file": "apps/mobile/src/app/feed-rules.tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    }
+   ],
+   "apiCalls": [
+    "feedRules"
+   ],
+   "nav": [
+    "/"
    ],
    "shots": {},
    "states": [],
@@ -882,6 +1014,10 @@
     "threads",
     "like",
     "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave",
     "roomMessages",
     "markRoomRead",
     "sendMessage",
@@ -894,6 +1030,56 @@
     "/messages/compose",
     "/chat",
     "/messages/:id"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/mod-action/:id",
+   "file": "apps/mobile/src/app/mod-action/[id].tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    }
+   ],
+   "apiCalls": [
+    "modAction",
+    "appealModAction"
+   ],
+   "nav": [
+    "/notifications",
+    "/mod-log"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/mod-log",
+   "file": "apps/mobile/src/app/mod-log.tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    }
+   ],
+   "apiCalls": [
+    "modLog"
+   ],
+   "nav": [
+    "/settings"
    ],
    "shots": {},
    "states": [],
@@ -917,10 +1103,16 @@
     "notifications",
     "markNotificationsRead",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/feed",
+    "/protect",
+    "/mod-action/:id",
     "/u/:handle",
     "/p/:id",
     "/comments/:id"
@@ -957,17 +1149,27 @@
    ],
    "apiCalls": [
     "post",
+    "protectMe",
+    "protectOptIn",
     "watch",
     "fundPage",
+    "saved",
     "profile",
+    "tag",
     "feed",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "comments",
     "addComment",
     "deleteComment",
     "proof",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/feed",
@@ -1007,12 +1209,20 @@
     "profile",
     "feed",
     "post",
+    "saved",
+    "tag",
     "watch",
     "fundPage",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "proof",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/explore"
@@ -1050,10 +1260,14 @@
    "apiCalls": [
     "takedownCopy",
     "dismissCopy",
+    "handleSpotted",
     "protectMe",
     "foundCopies",
     "takedowns",
-    "scanNow"
+    "spotted",
+    "scanNow",
+    "protectOptIn",
+    "protectOptOut"
    ],
    "nav": [
     "/report",
@@ -1149,6 +1363,57 @@
   },
   {
    "surface": "app",
+   "route": "/saved",
+   "file": "apps/mobile/src/app/saved.tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    },
+    {
+     "platform": "web",
+     "text": "share copies the link"
+    },
+    {
+     "platform": "ios",
+     "text": "share opens the native share sheet"
+    },
+    {
+     "platform": "android",
+     "text": "share opens the native share sheet"
+    }
+   ],
+   "apiCalls": [
+    "saved",
+    "watch",
+    "fundPage",
+    "profile",
+    "tag",
+    "feed",
+    "setPostLabels",
+    "deletePost",
+    "updatePost",
+    "proof",
+    "like",
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
+   ],
+   "nav": [
+    "/me"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
    "route": "/search",
    "file": "apps/mobile/src/app/search.tsx",
    "group": null,
@@ -1174,14 +1439,25 @@
    ],
    "apiCalls": [
     "search",
+    "suggestions",
+    "unfollow",
+    "follow",
     "watch",
     "fundPage",
+    "saved",
     "profile",
+    "tag",
     "feed",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "proof",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [
     "/explore",
@@ -1219,6 +1495,7 @@
    ],
    "apiCalls": [
     "createInvite",
+    "exportData",
     "logout"
    ],
    "nav": [
@@ -1226,10 +1503,62 @@
     "/edit-profile",
     "/report",
     "/reports",
+    "/mod-log",
     "/connect",
     "/protect",
     "/blocked",
     "/roles"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": null,
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/tags/:tag",
+   "file": "apps/mobile/src/app/tags/[tag].tsx",
+   "group": null,
+   "shell": false,
+   "access": "signed in",
+   "notes": [
+    {
+     "platform": "web",
+     "text": "wide layout at >= 900px"
+    },
+    {
+     "platform": "web",
+     "text": "share copies the link"
+    },
+    {
+     "platform": "ios",
+     "text": "share opens the native share sheet"
+    },
+    {
+     "platform": "android",
+     "text": "share opens the native share sheet"
+    }
+   ],
+   "apiCalls": [
+    "tag",
+    "watch",
+    "fundPage",
+    "saved",
+    "profile",
+    "feed",
+    "setPostLabels",
+    "deletePost",
+    "updatePost",
+    "proof",
+    "like",
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
+   ],
+   "nav": [
+    "/feed"
    ],
    "shots": {},
    "states": [],
@@ -1272,10 +1601,18 @@
     "proof",
     "watch",
     "fundPage",
+    "saved",
+    "tag",
     "feed",
+    "setPostLabels",
     "deletePost",
+    "updatePost",
     "like",
-    "unlike"
+    "unlike",
+    "repost",
+    "unrepost",
+    "save",
+    "unsave"
    ],
    "nav": [],
    "shots": {},
@@ -1321,9 +1658,7 @@
     }
    ],
    "apiCalls": [],
-   "siteCalls": [
-    "POST /api/early"
-   ],
+   "siteCalls": [],
    "nav": [],
    "shots": {
     "desktop-day": "data/atlas-shots/site-home/desktop-day.png",
@@ -1339,7 +1674,7 @@
    "method": "DELETE",
    "path": "/v1/me",
    "file": "apps/api/src/account.ts",
-   "line": 54,
+   "line": 56,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -1394,6 +1729,46 @@
    "tables": [
     "users"
    ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/mod/users/:handle/automated",
+   "file": "apps/api/src/admin.ts",
+   "line": 40,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "users"
+   ],
+   "tables": [
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "automated"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/protect/advise",
+   "file": "apps/api/src/advise.ts",
+   "line": 87,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [],
+   "tables": [],
    "r2": [],
    "bodyFields": [],
    "og": false,
@@ -1471,10 +1846,12 @@
    "needsHandle": false,
    "reads": [],
    "writes": [
-    "users"
+    "users",
+    "scan_meta"
    ],
    "tables": [
-    "users"
+    "users",
+    "scan_meta"
    ],
    "r2": [],
    "bodyFields": [
@@ -1489,7 +1866,7 @@
    "method": "GET",
    "path": "/v1/me",
    "file": "apps/api/src/auth.ts",
-   "line": 165,
+   "line": 176,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -1506,7 +1883,7 @@
    "method": "POST",
    "path": "/v1/auth/logout",
    "file": "apps/api/src/auth.ts",
-   "line": 167,
+   "line": 178,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -1527,7 +1904,7 @@
    "method": "POST",
    "path": "/v1/invites",
    "file": "apps/api/src/auth.ts",
-   "line": 176,
+   "line": 187,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -1550,7 +1927,7 @@
    "method": "GET",
    "path": "/v1/invites",
    "file": "apps/api/src/auth.ts",
-   "line": 192,
+   "line": 203,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -1573,7 +1950,7 @@
    "method": "GET",
    "path": "/v1/invites/:code",
    "file": "apps/api/src/auth.ts",
-   "line": 215,
+   "line": 226,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -1584,6 +1961,27 @@
    "writes": [],
    "tables": [
     "invites",
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/badge/@:handle",
+   "file": "apps/api/src/badge.ts",
+   "line": 9,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users"
+   ],
+   "writes": [],
+   "tables": [
     "users"
    ],
    "r2": [],
@@ -1817,6 +2215,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "channel_messages"
    ],
    "writes": [
@@ -1838,6 +2238,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "channel_messages",
     "dm_members"
    ],
@@ -1868,7 +2270,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -1882,7 +2286,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -1910,6 +2316,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "channel_messages"
    ],
    "writes": [
@@ -1930,6 +2338,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "channel_messages",
     "dm_threads",
     "dm_members"
@@ -2202,7 +2612,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -2215,7 +2627,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -2227,7 +2641,7 @@
    "method": "GET",
    "path": "/embed/:id",
    "file": "apps/api/src/embed.ts",
-   "line": 93,
+   "line": 94,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -2241,7 +2655,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -2254,7 +2670,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -2266,7 +2684,7 @@
    "method": "POST",
    "path": "/v1/posts/:id/like",
    "file": "apps/api/src/engage.ts",
-   "line": 45,
+   "line": 46,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -2292,7 +2710,7 @@
    "method": "DELETE",
    "path": "/v1/posts/:id/like",
    "file": "apps/api/src/engage.ts",
-   "line": 53,
+   "line": 54,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -2316,7 +2734,7 @@
    "method": "POST",
    "path": "/v1/posts/:id/view",
    "file": "apps/api/src/engage.ts",
-   "line": 66,
+   "line": 67,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -2344,7 +2762,7 @@
    "method": "GET",
    "path": "/v1/posts/:id/views",
    "file": "apps/api/src/engage.ts",
-   "line": 102,
+   "line": 103,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -2371,7 +2789,7 @@
    "method": "GET",
    "path": "/v1/posts/:id/comments",
    "file": "apps/api/src/engage.ts",
-   "line": 139,
+   "line": 140,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -2396,11 +2814,13 @@
    "method": "POST",
    "path": "/v1/posts/:id/comments",
    "file": "apps/api/src/engage.ts",
-   "line": 170,
+   "line": 171,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
    "reads": [
+    "users",
+    "blocks",
     "posts"
    ],
    "writes": [
@@ -2410,6 +2830,8 @@
    "tables": [
     "comments",
     "notifications",
+    "users",
+    "blocks",
     "posts"
    ],
    "r2": [],
@@ -2425,7 +2847,7 @@
    "method": "DELETE",
    "path": "/v1/comments/:id",
    "file": "apps/api/src/engage.ts",
-   "line": 199,
+   "line": 203,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -2447,6 +2869,53 @@
   },
   {
    "method": "GET",
+   "path": "/v1/me/export",
+   "file": "apps/api/src/export.ts",
+   "line": 15,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "media",
+    "comments",
+    "likes",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "reports",
+    "flags",
+    "sources",
+    "channel_messages",
+    "dm_members",
+    "dm_messages"
+   ],
+   "writes": [],
+   "tables": [
+    "posts",
+    "media",
+    "comments",
+    "likes",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "reports",
+    "flags",
+    "sources",
+    "channel_messages",
+    "dm_members",
+    "dm_messages"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
    "path": "/feed.xml",
    "file": "apps/api/src/feeds.ts",
    "line": 53,
@@ -2454,6 +2923,7 @@
    "auth": false,
    "needsHandle": false,
    "reads": [
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -2463,10 +2933,13 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -2476,7 +2949,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -2494,6 +2969,7 @@
    "needsHandle": false,
    "reads": [
     "users",
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -2502,11 +2978,14 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
     "users",
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -2515,7 +2994,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -2688,6 +3169,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "sponsorships"
    ],
    "writes": [
@@ -2707,6 +3190,8 @@
     "likes",
     "comments",
     "post_views",
+    "reposts",
+    "saves",
     "fund_months",
     "sponsorships"
    ],
@@ -2809,7 +3294,7 @@
    "method": "GET",
    "path": "/health",
    "file": "apps/api/src/index.ts",
-   "line": 52,
+   "line": 62,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -2826,7 +3311,7 @@
    "method": "GET",
    "path": "/v1/connectors",
    "file": "apps/api/src/ingest.ts",
-   "line": 157,
+   "line": 158,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -2843,7 +3328,7 @@
    "method": "POST",
    "path": "/v1/import/preview",
    "file": "apps/api/src/ingest.ts",
-   "line": 159,
+   "line": 160,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -2870,16 +3355,15 @@
    "method": "POST",
    "path": "/v1/import",
    "file": "apps/api/src/ingest.ts",
-   "line": 166,
+   "line": 167,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
-   "reads": [
-    "posts"
-   ],
+   "reads": [],
    "writes": [
     "sources",
     "imported_items",
+    "posts",
     "instagram_links"
    ],
    "tables": [
@@ -2904,7 +3388,7 @@
    "method": "GET",
    "path": "/v1/sources",
    "file": "apps/api/src/ingest.ts",
-   "line": 177,
+   "line": 178,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -2925,7 +3409,7 @@
    "method": "POST",
    "path": "/v1/sources",
    "file": "apps/api/src/ingest.ts",
-   "line": 179,
+   "line": 180,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -2952,7 +3436,7 @@
    "method": "DELETE",
    "path": "/v1/sources/:id",
    "file": "apps/api/src/ingest.ts",
-   "line": 187,
+   "line": 188,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3070,12 +3554,12 @@
    "needsHandle": false,
    "reads": [
     "sessions",
-    "users",
-    "posts"
+    "users"
    ],
    "writes": [
     "sources",
     "imported_items",
+    "posts",
     "instagram_links"
    ],
    "tables": [
@@ -3271,9 +3755,130 @@
   },
   {
    "method": "GET",
+   "path": "/v1/mod/log",
+   "file": "apps/api/src/modlog.ts",
+   "line": 76,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "mod_actions",
+    "appeals"
+   ],
+   "writes": [],
+   "tables": [
+    "mod_actions",
+    "appeals"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/mod/actions/:id",
+   "file": "apps/api/src/modlog.ts",
+   "line": 95,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "mod_actions",
+    "appeals"
+   ],
+   "writes": [],
+   "tables": [
+    "mod_actions",
+    "appeals"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/mod/actions/:id/appeal",
+   "file": "apps/api/src/modlog.ts",
+   "line": 103,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "mod_actions"
+   ],
+   "writes": [
+    "appeals"
+   ],
+   "tables": [
+    "mod_actions",
+    "appeals"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/mod/appeals",
+   "file": "apps/api/src/modlog.ts",
+   "line": 121,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "appeals",
+    "mod_actions"
+   ],
+   "writes": [],
+   "tables": [
+    "appeals",
+    "mod_actions"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/mod/appeals/:id",
+   "file": "apps/api/src/modlog.ts",
+   "line": 128,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "appeals",
+    "notifications",
+    "mod_actions"
+   ],
+   "tables": [
+    "appeals",
+    "mod_actions",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "decision",
+    "reason"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
    "path": "/v1/mod/queue",
    "file": "apps/api/src/modqueue.ts",
-   "line": 21,
+   "line": 23,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3300,21 +3905,36 @@
    "method": "POST",
    "path": "/v1/mod/queue/:kind/:id",
    "file": "apps/api/src/modqueue.ts",
-   "line": 46,
+   "line": 48,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
-   "reads": [],
+   "reads": [
+    "users"
+   ],
    "writes": [
     "reports",
-    "flags"
+    "flags",
+    "media",
+    "posts",
+    "notifications",
+    "mod_actions"
    ],
    "tables": [
+    "flags",
+    "posts",
+    "users",
+    "media",
     "reports",
-    "flags"
+    "notifications",
+    "mod_actions"
    ],
-   "r2": [],
-   "bodyFields": [],
+   "r2": [
+    "delete"
+   ],
+   "bodyFields": [
+    "action"
+   ],
    "og": false,
    "twitter": false,
    "app": "api"
@@ -3323,7 +3943,7 @@
    "method": "GET",
    "path": "/mod",
    "file": "apps/api/src/modqueue.ts",
-   "line": 63,
+   "line": 73,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3340,11 +3960,12 @@
    "method": "GET",
    "path": "/v1/notifications",
    "file": "apps/api/src/notifications.ts",
-   "line": 46,
+   "line": 49,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
    "reads": [
+    "mod_actions",
     "media",
     "comments",
     "notifications",
@@ -3352,6 +3973,7 @@
    ],
    "writes": [],
    "tables": [
+    "mod_actions",
     "media",
     "comments",
     "notifications",
@@ -3367,7 +3989,7 @@
    "method": "GET",
    "path": "/v1/notifications/unread-count",
    "file": "apps/api/src/notifications.ts",
-   "line": 85,
+   "line": 90,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3388,7 +4010,7 @@
    "method": "POST",
    "path": "/v1/notifications/read",
    "file": "apps/api/src/notifications.ts",
-   "line": 89,
+   "line": 94,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3563,7 +4185,7 @@
    "method": "GET",
    "path": "/guard.js",
    "file": "apps/api/src/pages.ts",
-   "line": 149,
+   "line": 191,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3580,11 +4202,12 @@
    "method": "GET",
    "path": "/",
    "file": "apps/api/src/pages.ts",
-   "line": 151,
+   "line": 193,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
    "reads": [
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -3594,10 +4217,13 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -3607,7 +4233,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3619,7 +4247,7 @@
    "method": "GET",
    "path": "/invite/:code",
    "file": "apps/api/src/pages.ts",
-   "line": 159,
+   "line": 201,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3642,7 +4270,7 @@
    "method": "GET",
    "path": "/@:handle",
    "file": "apps/api/src/pages.ts",
-   "line": 170,
+   "line": 212,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3656,7 +4284,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -3669,7 +4299,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3681,7 +4313,7 @@
    "method": "GET",
    "path": "/p/:id",
    "file": "apps/api/src/pages.ts",
-   "line": 193,
+   "line": 252,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3695,7 +4327,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -3708,7 +4342,32 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "r2": [
+    "get"
+   ],
+   "bodyFields": [],
+   "og": true,
+   "twitter": true,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/p/:id/spotted",
+   "file": "apps/api/src/pages.ts",
+   "line": 293,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "posts"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3718,43 +4377,107 @@
   },
   {
    "method": "POST",
+   "path": "/p/:id/spotted",
+   "file": "apps/api/src/pages.ts",
+   "line": 300,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "sessions",
+    "users"
+   ],
+   "writes": [
+    "spotted",
+    "notifications"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "sessions",
+    "users",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": true,
+   "twitter": true,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/sitemap-creators.xml",
+   "file": "apps/api/src/pages.ts",
+   "line": 339,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users",
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "users",
+    "posts"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
    "path": "/v1/posts",
    "file": "apps/api/src/posts.ts",
-   "line": 37,
+   "line": 91,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
    "reads": [
+    "sessions",
     "users",
     "follows",
     "blocks",
     "mutes",
-    "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [
     "posts",
-    "media"
+    "media",
+    "notifications",
+    "post_tags"
    ],
    "tables": [
     "media",
+    "sessions",
     "posts",
     "users",
     "follows",
     "blocks",
     "mutes",
-    "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves",
+    "notifications",
+    "post_tags"
    ],
-   "r2": [],
+   "r2": [
+    "get"
+   ],
    "bodyFields": [
     "mediaIds",
     "caption",
     "alt",
+    "draft",
     "createdAt"
    ],
    "og": false,
@@ -3763,11 +4486,11 @@
   },
   {
    "method": "GET",
-   "path": "/v1/posts/:id",
+   "path": "/v1/me/drafts",
    "file": "apps/api/src/posts.ts",
-   "line": 80,
+   "line": 144,
    "kind": "api",
-   "auth": false,
+   "auth": true,
    "needsHandle": false,
    "reads": [
     "posts",
@@ -3779,7 +4502,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -3792,7 +4517,194 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/posts/:id/publish",
+   "file": "apps/api/src/posts.ts",
+   "line": 149,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": true,
+   "reads": [
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "writes": [
+    "posts",
+    "notifications",
+    "post_tags"
+   ],
+   "tables": [
+    "posts",
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves",
+    "notifications",
+    "post_tags"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "caption"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/posts/:id",
+   "file": "apps/api/src/posts.ts",
+   "line": 171,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "sessions",
+    "users",
+    "media",
+    "follows",
+    "blocks",
+    "mutes",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "writes": [],
+   "tables": [
+    "posts",
+    "sessions",
+    "users",
+    "media",
+    "follows",
+    "blocks",
+    "mutes",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v1/posts/:id",
+   "file": "apps/api/src/posts.ts",
+   "line": 178,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "writes": [
+    "posts",
+    "post_tags"
+   ],
+   "tables": [
+    "posts",
+    "post_tags",
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "caption"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v1/posts/:id/labels",
+   "file": "apps/api/src/posts.ts",
+   "line": 198,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "writes": [
+    "posts"
+   ],
+   "tables": [
+    "posts",
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3804,7 +4716,7 @@
    "method": "DELETE",
    "path": "/v1/posts/:id",
    "file": "apps/api/src/posts.ts",
-   "line": 86,
+   "line": 209,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3827,9 +4739,54 @@
   },
   {
    "method": "GET",
+   "path": "/v1/tags/:tag",
+   "file": "apps/api/src/posts.ts",
+   "line": 223,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "sessions",
+    "users",
+    "post_tags",
+    "posts",
+    "blocks",
+    "mutes",
+    "follows",
+    "media",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "writes": [],
+   "tables": [
+    "sessions",
+    "users",
+    "post_tags",
+    "posts",
+    "blocks",
+    "mutes",
+    "follows",
+    "media",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
    "path": "/v1/users/:handle",
    "file": "apps/api/src/posts.ts",
-   "line": 100,
+   "line": 231,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -3839,11 +4796,14 @@
     "sessions",
     "follows",
     "mutes",
+    "post_tags",
     "posts",
     "media",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -3852,11 +4812,14 @@
     "sessions",
     "follows",
     "mutes",
+    "post_tags",
     "posts",
     "media",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3868,13 +4831,14 @@
    "method": "GET",
    "path": "/v1/feed",
    "file": "apps/api/src/posts.ts",
-   "line": 112,
+   "line": 243,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
    "reads": [
     "sessions",
     "users",
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -3882,12 +4846,15 @@
     "media",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
     "sessions",
     "users",
+    "post_tags",
     "posts",
     "blocks",
     "mutes",
@@ -3895,7 +4862,9 @@
     "media",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -3926,7 +4895,9 @@
     "displayName",
     "bio",
     "links",
-    "avatarMediaId"
+    "avatarMediaId",
+    "onWall",
+    "automated"
    ],
    "og": false,
    "twitter": false,
@@ -4006,7 +4977,7 @@
    "method": "GET",
    "path": "/v1/protect/me",
    "file": "apps/api/src/protect.ts",
-   "line": 106,
+   "line": 147,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4025,9 +4996,58 @@
   },
   {
    "method": "POST",
+   "path": "/v1/protect/opt-in",
+   "file": "apps/api/src/protect.ts",
+   "line": 149,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "users",
+    "plan_events"
+   ],
+   "tables": [
+    "users",
+    "plan_events"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "instagramUrl",
+    "note"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/protect/opt-out",
+   "file": "apps/api/src/protect.ts",
+   "line": 193,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "users",
+    "plan_events"
+   ],
+   "tables": [
+    "plan_events",
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
    "path": "/v1/protect/portal",
    "file": "apps/api/src/protect.ts",
-   "line": 113,
+   "line": 202,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4048,7 +5068,7 @@
    "method": "POST",
    "path": "/v1/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 38,
+   "line": 53,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4076,7 +5096,7 @@
    "method": "GET",
    "path": "/v1/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 64,
+   "line": 67,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4093,7 +5113,7 @@
    "method": "GET",
    "path": "/v1/mod/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 76,
+   "line": 79,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4110,7 +5130,7 @@
    "method": "PATCH",
    "path": "/v1/mod/reports/:id",
    "file": "apps/api/src/reports.ts",
-   "line": 81,
+   "line": 84,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4130,10 +5150,155 @@
    "app": "api"
   },
   {
+   "method": "POST",
+   "path": "/v1/posts/:id/repost",
+   "file": "apps/api/src/repost.ts",
+   "line": 25,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": true,
+   "reads": [
+    "posts",
+    "blocks"
+   ],
+   "writes": [
+    "reposts",
+    "notifications"
+   ],
+   "tables": [
+    "reposts",
+    "posts",
+    "blocks",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/posts/:id/repost",
+   "file": "apps/api/src/repost.ts",
+   "line": 34,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "blocks"
+   ],
+   "writes": [
+    "reposts"
+   ],
+   "tables": [
+    "reposts",
+    "posts",
+    "blocks"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/posts/:id/save",
+   "file": "apps/api/src/saves.ts",
+   "line": 20,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [
+    "saves"
+   ],
+   "tables": [
+    "posts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/posts/:id/save",
+   "file": "apps/api/src/saves.ts",
+   "line": 27,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [
+    "saves"
+   ],
+   "tables": [
+    "posts",
+    "saves"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/me/saved",
+   "file": "apps/api/src/saves.ts",
+   "line": 35,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "saves",
+    "posts",
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts"
+   ],
+   "writes": [],
+   "tables": [
+    "saves",
+    "posts",
+    "media",
+    "users",
+    "follows",
+    "blocks",
+    "mutes",
+    "sessions",
+    "likes",
+    "comments",
+    "post_views",
+    "reposts"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
    "method": "GET",
    "path": "/v1/protect/matches",
    "file": "apps/api/src/scan.ts",
-   "line": 303,
+   "line": 330,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4154,7 +5319,7 @@
    "method": "POST",
    "path": "/v1/protect/matches/:id/dismiss",
    "file": "apps/api/src/scan.ts",
-   "line": 317,
+   "line": 344,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4175,7 +5340,7 @@
    "method": "POST",
    "path": "/v1/protect/matches/:id/takedown",
    "file": "apps/api/src/scan.ts",
-   "line": 324,
+   "line": 351,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4198,7 +5363,7 @@
    "method": "POST",
    "path": "/v1/protect/scan-now",
    "file": "apps/api/src/scan.ts",
-   "line": 343,
+   "line": 370,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4224,7 +5389,7 @@
    "method": "POST",
    "path": "/v1/admin/rescore-matches",
    "file": "apps/api/src/scan.ts",
-   "line": 402,
+   "line": 435,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4258,7 +5423,7 @@
    "method": "GET",
    "path": "/v1/search",
    "file": "apps/api/src/search.ts",
-   "line": 19,
+   "line": 20,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -4272,7 +5437,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "writes": [],
    "tables": [
@@ -4285,7 +5452,9 @@
     "sessions",
     "likes",
     "comments",
-    "post_views"
+    "post_views",
+    "reposts",
+    "saves"
    ],
    "r2": [],
    "bodyFields": [],
@@ -4593,6 +5762,81 @@
   },
   {
    "method": "POST",
+   "path": "/v1/posts/:id/spotted",
+   "file": "apps/api/src/spotted.ts",
+   "line": 76,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "sessions",
+    "users"
+   ],
+   "writes": [
+    "spotted",
+    "notifications"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "sessions",
+    "users",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/me/spotted",
+   "file": "apps/api/src/spotted.ts",
+   "line": 92,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [],
+   "tables": [],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/me/spotted/:id",
+   "file": "apps/api/src/spotted.ts",
+   "line": 98,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [
+    "spotted",
+    "reports"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "reports"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "action"
+   ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
    "path": "/v1/fund/checkout",
    "file": "apps/api/src/stripe.ts",
    "line": 84,
@@ -4739,6 +5983,37 @@
    "bodyFields": [
     "banner"
    ],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/suggestions",
+   "file": "apps/api/src/suggestions.ts",
+   "line": 27,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "follows",
+    "users",
+    "posts",
+    "blocks",
+    "mutes",
+    "sessions"
+   ],
+   "writes": [],
+   "tables": [
+    "follows",
+    "users",
+    "posts",
+    "blocks",
+    "mutes",
+    "sessions"
+   ],
+   "r2": [],
+   "bodyFields": [],
    "og": false,
    "twitter": false,
    "app": "api"
@@ -4989,10 +6264,50 @@
    "app": "api"
   },
   {
+   "method": "GET",
+   "path": "/v1/wall",
+   "file": "apps/api/src/wall.ts",
+   "line": 11,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users",
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "users",
+    "posts"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/feed/rules",
+   "file": "apps/api/src/why.ts",
+   "line": 29,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [],
+   "tables": [],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
    "method": "POST",
    "path": "/api/early",
    "file": "apps/site/src/worker.js",
-   "line": 422,
+   "line": 552,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5008,7 +6323,9 @@
     "website",
     "email",
     "source",
-    "referrer"
+    "referrer",
+    "path",
+    "placement"
    ],
    "og": false,
    "twitter": false,
@@ -5018,7 +6335,7 @@
    "method": "POST",
    "path": "/api/sponsor",
    "file": "apps/site/src/worker.js",
-   "line": 426,
+   "line": 556,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5046,7 +6363,7 @@
    "method": "POST",
    "path": "/api/enterprise",
    "file": "apps/site/src/worker.js",
-   "line": 431,
+   "line": 561,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5074,7 +6391,7 @@
    "method": "POST",
    "path": "/api/case",
    "file": "apps/site/src/worker.js",
-   "line": 435,
+   "line": 565,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -7440,6 +8757,333 @@
    ]
   },
   {
+   "name": "spotted",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0032_spotted.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "pk": true,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "post_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "posts"
+    },
+    {
+     "name": "creator_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "reporter_email",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "reporter_user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "ip_hash",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "report_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "updated_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "saves",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0035_saves.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "post_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "posts"
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "post_tags",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0037_tags_mentions.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "post_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "posts"
+    },
+    {
+     "name": "tag",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "reposts",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0038_reposts.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "post_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "posts"
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "mod_actions",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0041_mod_log.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "pk": true,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "target_kind",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "target_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "target_handle",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "affected_user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "rule",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "reason",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "moderator_role",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "appeal_of",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "mod_actions"
+    }
+   ]
+  },
+  {
+   "name": "appeals",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0041_mod_log.sql",
+   "line": 17,
+   "columns": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "pk": true,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "action_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": true,
+     "fk": "mod_actions"
+    },
+    {
+     "name": "user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "text",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "decided_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "decision_reason",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
    "name": "early_access",
    "db": "emera-site DB",
    "app": "site",
@@ -7940,6 +9584,64 @@
      "fk": null
     }
    ]
+  },
+  {
+   "name": "cta_events",
+   "db": "emera-site DB",
+   "app": "site",
+   "file": "apps/site/migrations/0008_funnel_events.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "pk": true,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "visitor",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "placement",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "tester",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
   }
  ],
  "client": {
@@ -8058,6 +9760,19 @@
    "file": "apps/mobile/src/lib/http.ts",
    "line": 40
   },
+  "exportData": {
+   "name": "exportData",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/me/export"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 41
+  },
   "feed": {
    "name": "feed",
    "calls": [
@@ -8069,7 +9784,20 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 41
+   "line": 45
+  },
+  "tag": {
+   "name": "tag",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/tags/:tag"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 53
   },
   "post": {
    "name": "post",
@@ -8082,7 +9810,35 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 49
+   "line": 57
+  },
+  "updatePost": {
+   "name": "updatePost",
+   "calls": [
+    {
+     "method": "PATCH",
+     "path": "/v1/posts/:id"
+    }
+   ],
+   "fields": [
+    "caption"
+   ],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 58
+  },
+  "setPostLabels": {
+   "name": "setPostLabels",
+   "calls": [
+    {
+     "method": "PATCH",
+     "path": "/v1/posts/:id"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 59
   },
   "deletePost": {
    "name": "deletePost",
@@ -8095,7 +9851,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 50
+   "line": 60
   },
   "profile": {
    "name": "profile",
@@ -8108,7 +9864,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 51
+   "line": 61
   },
   "uploadMedia": {
    "name": "uploadMedia",
@@ -8125,7 +9881,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 55
+   "line": 65
   },
   "createPost": {
    "name": "createPost",
@@ -8138,11 +9894,40 @@
    "fields": [
     "mediaIds",
     "caption",
-    "alt"
+    "alt",
+    "aiMade",
+    "sensitive",
+    "draft"
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 88
+   "line": 98
+  },
+  "drafts": {
+   "name": "drafts",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/me/drafts"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 99
+  },
+  "publishDraft": {
+   "name": "publishDraft",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/posts/:id"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 100
   },
   "listInvites": {
    "name": "listInvites",
@@ -8155,7 +9940,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 89
+   "line": 101
   },
   "createInvite": {
    "name": "createInvite",
@@ -8168,7 +9953,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 90
+   "line": 102
   },
   "report": {
    "name": "report",
@@ -8185,7 +9970,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 91
+   "line": 103
   },
   "takedownPreview": {
    "name": "takedownPreview",
@@ -8198,7 +9983,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 92
+   "line": 104
   },
   "confirmTakedown": {
    "name": "confirmTakedown",
@@ -8211,7 +9996,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 93
+   "line": 105
   },
   "takedowns": {
    "name": "takedowns",
@@ -8224,7 +10009,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 94
+   "line": 106
   },
   "protectMe": {
    "name": "protectMe",
@@ -8237,7 +10022,33 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 95
+   "line": 107
+  },
+  "protectOptIn": {
+   "name": "protectOptIn",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/protect/opt-in"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 108
+  },
+  "protectOptOut": {
+   "name": "protectOptOut",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/protect/opt-out"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 109
   },
   "foundCopies": {
    "name": "foundCopies",
@@ -8250,7 +10061,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 96
+   "line": 110
   },
   "dismissCopy": {
    "name": "dismissCopy",
@@ -8263,7 +10074,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 97
+   "line": 111
   },
   "takedownCopy": {
    "name": "takedownCopy",
@@ -8276,7 +10087,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 98
+   "line": 112
   },
   "scanNow": {
    "name": "scanNow",
@@ -8289,7 +10100,35 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 99
+   "line": 113
+  },
+  "spotted": {
+   "name": "spotted",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/me/spotted"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 114
+  },
+  "handleSpotted": {
+   "name": "handleSpotted",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/me/spotted/:id"
+    }
+   ],
+   "fields": [
+    "action"
+   ],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 115
   },
   "proof": {
    "name": "proof",
@@ -8302,7 +10141,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 100
+   "line": 116
   },
   "reports": {
    "name": "reports",
@@ -8315,7 +10154,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 101
+   "line": 117
   },
   "modReports": {
    "name": "modReports",
@@ -8328,7 +10167,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 102
+   "line": 118
   },
   "setReportStatus": {
    "name": "setReportStatus",
@@ -8343,7 +10182,61 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 103
+   "line": 119
+  },
+  "suggestions": {
+   "name": "suggestions",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/suggestions"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 120
+  },
+  "modLog": {
+   "name": "modLog",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/mod/log"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 121
+  },
+  "modAction": {
+   "name": "modAction",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/mod/actions/:id"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 125
+  },
+  "appealModAction": {
+   "name": "appealModAction",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/mod/actions/:id"
+    }
+   ],
+   "fields": [
+    "text"
+   ],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 126
   },
   "follow": {
    "name": "follow",
@@ -8356,7 +10249,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 104
+   "line": 127
   },
   "unfollow": {
    "name": "unfollow",
@@ -8369,7 +10262,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 105
+   "line": 128
   },
   "followers": {
    "name": "followers",
@@ -8382,7 +10275,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 106
+   "line": 129
   },
   "following": {
    "name": "following",
@@ -8395,7 +10288,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 107
+   "line": 130
   },
   "block": {
    "name": "block",
@@ -8408,7 +10301,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 108
+   "line": 131
   },
   "unblock": {
    "name": "unblock",
@@ -8421,7 +10314,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 109
+   "line": 132
   },
   "mute": {
    "name": "mute",
@@ -8434,7 +10327,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 110
+   "line": 133
   },
   "unmute": {
    "name": "unmute",
@@ -8447,7 +10340,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 111
+   "line": 134
   },
   "blocks": {
    "name": "blocks",
@@ -8460,7 +10353,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 112
+   "line": 135
   },
   "mutes": {
    "name": "mutes",
@@ -8473,7 +10366,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 113
+   "line": 136
   },
   "like": {
    "name": "like",
@@ -8486,7 +10379,46 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 114
+   "line": 137
+  },
+  "save": {
+   "name": "save",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/posts/:postId"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 138
+  },
+  "unsave": {
+   "name": "unsave",
+   "calls": [
+    {
+     "method": "DELETE",
+     "path": "/v1/posts/:postId"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 139
+  },
+  "saved": {
+   "name": "saved",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/me/saved"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 140
   },
   "unlike": {
    "name": "unlike",
@@ -8499,7 +10431,33 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 115
+   "line": 144
+  },
+  "repost": {
+   "name": "repost",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/posts/:postId"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 145
+  },
+  "unrepost": {
+   "name": "unrepost",
+   "calls": [
+    {
+     "method": "DELETE",
+     "path": "/v1/posts/:postId"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 146
   },
   "view": {
    "name": "view",
@@ -8514,7 +10472,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 116
+   "line": 147
   },
   "views": {
    "name": "views",
@@ -8527,7 +10485,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 117
+   "line": 148
   },
   "comments": {
    "name": "comments",
@@ -8540,7 +10498,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 118
+   "line": 149
   },
   "addComment": {
    "name": "addComment",
@@ -8556,7 +10514,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 122
+   "line": 153
   },
   "deleteComment": {
    "name": "deleteComment",
@@ -8569,7 +10527,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 123
+   "line": 154
   },
   "notifications": {
    "name": "notifications",
@@ -8582,7 +10540,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 124
+   "line": 155
   },
   "unreadCount": {
    "name": "unreadCount",
@@ -8595,7 +10553,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 128
+   "line": 159
   },
   "markNotificationsRead": {
    "name": "markNotificationsRead",
@@ -8608,7 +10566,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 129
+   "line": 160
   },
   "search": {
    "name": "search",
@@ -8621,7 +10579,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 130
+   "line": 161
   },
   "updateProfile": {
    "name": "updateProfile",
@@ -8635,11 +10593,12 @@
     "displayName",
     "bio",
     "links",
-    "avatarMediaId"
+    "avatarMediaId",
+    "automated"
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 134
+   "line": 165
   },
   "flag": {
    "name": "flag",
@@ -8657,7 +10616,20 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 135
+   "line": 166
+  },
+  "feedRules": {
+   "name": "feedRules",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/feed/rules"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 167
   },
   "fund": {
    "name": "fund",
@@ -8670,7 +10642,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 136
+   "line": 168
   },
   "channels": {
    "name": "channels",
@@ -8683,7 +10655,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 144
+   "line": 176
   },
   "roomMessages": {
    "name": "roomMessages",
@@ -8691,7 +10663,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 145
+   "line": 177
   },
   "sendMessage": {
    "name": "sendMessage",
@@ -8702,7 +10674,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 152
+   "line": 184
   },
   "deleteMessage": {
    "name": "deleteMessage",
@@ -8710,7 +10682,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 153
+   "line": 185
   },
   "markRoomRead": {
    "name": "markRoomRead",
@@ -8718,7 +10690,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 154
+   "line": 186
   },
   "flagMessage": {
    "name": "flagMessage",
@@ -8736,7 +10708,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 155
+   "line": 187
   },
   "threads": {
    "name": "threads",
@@ -8749,7 +10721,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 156
+   "line": 188
   },
   "startThread": {
    "name": "startThread",
@@ -8766,7 +10738,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 157
+   "line": 189
   },
   "acceptThread": {
    "name": "acceptThread",
@@ -8779,7 +10751,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 158
+   "line": 190
   },
   "hideThread": {
    "name": "hideThread",
@@ -8792,7 +10764,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 159
+   "line": 191
   },
   "dmUnread": {
    "name": "dmUnread",
@@ -8805,7 +10777,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 160
+   "line": 192
   },
   "importPreview": {
    "name": "importPreview",
@@ -8821,7 +10793,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 161
+   "line": 193
   },
   "connectors": {
    "name": "connectors",
@@ -8834,7 +10806,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 165
+   "line": 197
   },
   "importPosts": {
    "name": "importPosts",
@@ -8853,7 +10825,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 166
+   "line": 198
   },
   "sources": {
    "name": "sources",
@@ -8866,7 +10838,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 170
+   "line": 202
   },
   "setSource": {
    "name": "setSource",
@@ -8883,7 +10855,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 171
+   "line": 203
   },
   "removeSource": {
    "name": "removeSource",
@@ -8896,7 +10868,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 172
+   "line": 204
   },
   "liveUrl": {
    "name": "liveUrl",
@@ -8912,7 +10884,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 173
+   "line": 205
   },
   "chatSettings": {
    "name": "chatSettings",
@@ -8925,7 +10897,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 178
+   "line": 210
   },
   "saveChatSettings": {
    "name": "saveChatSettings",
@@ -8938,7 +10910,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 179
+   "line": 211
   },
   "dmWith": {
    "name": "dmWith",
@@ -8951,7 +10923,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 180
+   "line": 212
   },
   "muteThread": {
    "name": "muteThread",
@@ -8966,7 +10938,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 181
+   "line": 213
   },
   "fundPage": {
    "name": "fundPage",
@@ -8979,7 +10951,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 182
+   "line": 214
   },
   "fundMonth": {
    "name": "fundMonth",
@@ -8992,7 +10964,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 183
+   "line": 215
   },
   "earnings": {
    "name": "earnings",
@@ -9005,7 +10977,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 184
+   "line": 216
   },
   "watch": {
    "name": "watch",
@@ -9021,7 +10993,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 185
+   "line": 217
   }
  },
  "environments": [
@@ -9118,7 +11090,8 @@
       "emera.social/embed/*",
       "emera.social/takedown/*",
       "emera.social/oembed*",
-      "emera.social/feed.xml*"
+      "emera.social/feed.xml*",
+      "emera.social/sitemap-creators.xml"
      ],
      "invitesRequired": "false"
     },
@@ -9165,6 +11138,21 @@
    "kind": "calls"
   },
   {
+   "from": "screen:app:/handle",
+   "to": "ep:GET /v1/protect/me",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/handle",
+   "to": "screen:app:/protect-step",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/protect-step",
+   "to": "ep:POST /v1/protect/opt-in",
+   "kind": "calls"
+  },
+  {
    "from": "screen:app:/sign-in",
    "to": "ep:POST /v1/auth/start",
    "kind": "calls"
@@ -9201,12 +11189,32 @@
   },
   {
    "from": "screen:app:/explore",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/explore",
    "to": "ep:GET /v1/users/:handle",
    "kind": "calls"
   },
   {
    "from": "screen:app:/explore",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/explore",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/explore",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/explore",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9226,6 +11234,21 @@
   },
   {
    "from": "screen:app:/feed",
+   "to": "ep:GET /v1/suggestions",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
+   "to": "ep:DELETE /v1/follows/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
+   "to": "ep:POST /v1/follows/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
    "to": "ep:POST /v1/watch",
    "kind": "calls"
   },
@@ -9236,12 +11259,32 @@
   },
   {
    "from": "screen:app:/feed",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
    "to": "ep:GET /v1/users/:handle",
    "kind": "calls"
   },
   {
    "from": "screen:app:/feed",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9262,6 +11305,11 @@
   {
    "from": "screen:app:/me",
    "to": "ep:GET /v1/me/earnings",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/me",
+   "to": "ep:GET /v1/me/drafts",
    "kind": "calls"
   },
   {
@@ -9311,12 +11359,32 @@
   },
   {
    "from": "screen:app:/me",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/me",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/me",
    "to": "ep:GET /v1/feed",
    "kind": "calls"
   },
   {
    "from": "screen:app:/me",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/me",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/me",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9327,6 +11395,11 @@
   {
    "from": "screen:app:/me",
    "to": "screen:app:/earnings",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/me",
+   "to": "screen:app:/drafts",
    "kind": "navigates"
   },
   {
@@ -9351,7 +11424,17 @@
   },
   {
    "from": "screen:app:/watch",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/watch",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/watch",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9396,11 +11479,6 @@
   },
   {
    "from": "screen:app:shell",
-   "to": "ep:POST /v1/chat/live",
-   "kind": "calls"
-  },
-  {
-   "from": "screen:app:shell",
    "to": "ep:GET /v1/me",
    "kind": "calls"
   },
@@ -9412,6 +11490,11 @@
   {
    "from": "screen:app:shell",
    "to": "ep:DELETE /v1/me",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:shell",
+   "to": "ep:POST /v1/chat/live",
    "kind": "calls"
   },
   {
@@ -9510,6 +11593,26 @@
    "kind": "navigates"
   },
   {
+   "from": "screen:app:/drafts",
+   "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/drafts",
+   "to": "screen:app:/p/:id",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/drafts",
+   "to": "screen:app:/me",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/drafts",
+   "to": "screen:app:/upload",
+   "kind": "navigates"
+  },
+  {
    "from": "screen:app:/earnings",
    "to": "ep:GET /v1/me/earnings",
    "kind": "calls"
@@ -9542,6 +11645,16 @@
   {
    "from": "screen:app:/edit-profile",
    "to": "screen:app:/me",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/feed-rules",
+   "to": "ep:GET /v1/feed/rules",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/feed-rules",
+   "to": "screen:app:/",
    "kind": "navigates"
   },
   {
@@ -9735,6 +11848,31 @@
    "kind": "navigates"
   },
   {
+   "from": "screen:app:/mod-action/:id",
+   "to": "ep:GET /v1/mod/actions/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/mod-action/:id",
+   "to": "screen:app:/notifications",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/mod-action/:id",
+   "to": "screen:app:/mod-log",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/mod-log",
+   "to": "ep:GET /v1/mod/log",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/mod-log",
+   "to": "screen:app:/settings",
+   "kind": "navigates"
+  },
+  {
    "from": "screen:app:/notifications",
    "to": "ep:GET /v1/notifications",
    "kind": "calls"
@@ -9747,6 +11885,16 @@
   {
    "from": "screen:app:/notifications",
    "to": "screen:app:/feed",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/notifications",
+   "to": "screen:app:/protect",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/notifications",
+   "to": "screen:app:/mod-action/:id",
    "kind": "navigates"
   },
   {
@@ -9771,6 +11919,16 @@
   },
   {
    "from": "screen:app:/p/:id",
+   "to": "ep:GET /v1/protect/me",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
+   "to": "ep:POST /v1/protect/opt-in",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
    "to": "ep:POST /v1/watch",
    "kind": "calls"
   },
@@ -9781,7 +11939,17 @@
   },
   {
    "from": "screen:app:/p/:id",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
    "to": "ep:GET /v1/users/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
+   "to": "ep:GET /v1/tags/:tag",
    "kind": "calls"
   },
   {
@@ -9791,7 +11959,17 @@
   },
   {
    "from": "screen:app:/p/:id",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9826,6 +12004,16 @@
   },
   {
    "from": "screen:app:/posts/:id",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/posts/:id",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/posts/:id",
    "to": "ep:POST /v1/watch",
    "kind": "calls"
   },
@@ -9836,13 +12024,28 @@
   },
   {
    "from": "screen:app:/posts/:id",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/posts/:id",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/posts/:id",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
    "from": "screen:app:/posts/:id",
    "to": "screen:app:/explore",
    "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/protect",
+   "to": "ep:POST /v1/me/spotted/:id",
+   "kind": "calls"
   },
   {
    "from": "screen:app:/protect",
@@ -9861,7 +12064,22 @@
   },
   {
    "from": "screen:app:/protect",
+   "to": "ep:GET /v1/me/spotted",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
    "to": "ep:POST /v1/protect/scan-now",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
+   "to": "ep:POST /v1/protect/opt-in",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
+   "to": "ep:POST /v1/protect/opt-out",
    "kind": "calls"
   },
   {
@@ -9935,8 +12153,73 @@
    "kind": "navigates"
   },
   {
+   "from": "screen:app:/saved",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:POST /v1/watch",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:GET /v1/fund",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:GET /v1/users/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:GET /v1/feed",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/saved",
+   "to": "screen:app:/me",
+   "kind": "navigates"
+  },
+  {
    "from": "screen:app:/search",
    "to": "ep:GET /v1/search",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
+   "to": "ep:GET /v1/suggestions",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
+   "to": "ep:DELETE /v1/follows/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
+   "to": "ep:POST /v1/follows/:handle",
    "kind": "calls"
   },
   {
@@ -9951,7 +12234,17 @@
   },
   {
    "from": "screen:app:/search",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
    "to": "ep:GET /v1/users/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
+   "to": "ep:GET /v1/tags/:tag",
    "kind": "calls"
   },
   {
@@ -9961,7 +12254,17 @@
   },
   {
    "from": "screen:app:/search",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
    "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/search",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -9977,6 +12280,11 @@
   {
    "from": "screen:app:/settings",
    "to": "ep:POST /v1/invites",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/settings",
+   "to": "ep:GET /v1/me/export",
    "kind": "calls"
   },
   {
@@ -10006,6 +12314,11 @@
   },
   {
    "from": "screen:app:/settings",
+   "to": "screen:app:/mod-log",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/settings",
    "to": "screen:app:/connect",
    "kind": "navigates"
   },
@@ -10022,6 +12335,56 @@
   {
    "from": "screen:app:/settings",
    "to": "screen:app:/roles",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:POST /v1/watch",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:GET /v1/fund",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:GET /v1/users/:handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:GET /v1/feed",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:DELETE /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/tags/:tag",
+   "to": "screen:app:/feed",
    "kind": "navigates"
   },
   {
@@ -10071,7 +12434,22 @@
   },
   {
    "from": "screen:app:/u/:handle",
+   "to": "ep:GET /v1/me/saved",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/u/:handle",
+   "to": "ep:GET /v1/tags/:tag",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/u/:handle",
    "to": "ep:GET /v1/feed",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/u/:handle",
+   "to": "ep:PATCH /v1/posts/:id",
    "kind": "calls"
   },
   {
@@ -10080,14 +12458,14 @@
    "kind": "calls"
   },
   {
+   "from": "screen:app:/u/:handle",
+   "to": "ep:PATCH /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
    "from": "screen:app:/views/:id",
    "to": "screen:app:/feed",
    "kind": "navigates"
-  },
-  {
-   "from": "screen:site:/",
-   "to": "ep:POST /api/early",
-   "kind": "calls"
   },
   {
    "from": "ep:DELETE /v1/me",
@@ -10106,6 +12484,11 @@
   },
   {
    "from": "ep:PUT /v1/admin/users/:handle/role",
+   "to": "table:users",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:PUT /v1/mod/users/:handle/automated",
    "to": "table:users",
    "kind": "writes"
   },
@@ -10155,6 +12538,11 @@
    "kind": "writes"
   },
   {
+   "from": "ep:POST /v1/auth/handle",
+   "to": "table:scan_meta",
+   "kind": "writes"
+  },
+  {
    "from": "ep:POST /v1/auth/logout",
    "to": "table:sessions",
    "kind": "writes"
@@ -10181,6 +12569,11 @@
   },
   {
    "from": "ep:GET /v1/invites/:code",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /badge/@:handle",
    "to": "table:users",
    "kind": "reads"
   },
@@ -10366,6 +12759,16 @@
   },
   {
    "from": "ep:POST /v1/dms",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/dms",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/dms",
    "to": "table:channel_messages",
    "kind": "reads"
   },
@@ -10440,6 +12843,16 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /v1/dms/:id/messages",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/dms/:id/messages",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:POST /v1/dms/:id/messages",
    "to": "table:follows",
    "kind": "reads"
@@ -10492,6 +12905,16 @@
   {
    "from": "ep:POST /v1/dms/:id/messages",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/dms/:id/messages",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/dms/:id/messages",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -10665,6 +13088,16 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /oembed",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /oembed",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /embed/:id",
    "to": "table:posts",
    "kind": "reads"
@@ -10712,6 +13145,16 @@
   {
    "from": "ep:GET /embed/:id",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /embed/:id",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /embed/:id",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -10791,6 +13234,16 @@
   },
   {
    "from": "ep:POST /v1/posts/:id/comments",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/comments",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/comments",
    "to": "table:posts",
    "kind": "reads"
   },
@@ -10815,6 +13268,81 @@
    "kind": "writes"
   },
   {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:reports",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:flags",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:sources",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:channel_messages",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:dm_members",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/export",
+   "to": "table:dm_messages",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /feed.xml",
+   "to": "table:post_tags",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /feed.xml",
    "to": "table:posts",
    "kind": "reads"
@@ -10865,8 +13393,23 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /feed.xml",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /feed.xml",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /@:handle/feed.xml",
    "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /@:handle/feed.xml",
+   "to": "table:post_tags",
    "kind": "reads"
   },
   {
@@ -10912,6 +13455,16 @@
   {
    "from": "ep:GET /@:handle/feed.xml",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /@:handle/feed.xml",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /@:handle/feed.xml",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -11066,6 +13619,16 @@
   },
   {
    "from": "ep:GET /v1/me/earnings",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/earnings",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/earnings",
    "to": "table:sponsorships",
    "kind": "reads"
   },
@@ -11141,17 +13704,17 @@
   },
   {
    "from": "ep:POST /v1/import",
-   "to": "table:posts",
-   "kind": "reads"
-  },
-  {
-   "from": "ep:POST /v1/import",
    "to": "table:sources",
    "kind": "writes"
   },
   {
    "from": "ep:POST /v1/import",
    "to": "table:imported_items",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/import",
+   "to": "table:posts",
    "kind": "writes"
   },
   {
@@ -11231,17 +13794,17 @@
   },
   {
    "from": "ep:POST /mcp",
-   "to": "table:posts",
-   "kind": "reads"
-  },
-  {
-   "from": "ep:POST /mcp",
    "to": "table:sources",
    "kind": "writes"
   },
   {
    "from": "ep:POST /mcp",
    "to": "table:imported_items",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /mcp",
+   "to": "table:posts",
    "kind": "writes"
   },
   {
@@ -11300,6 +13863,61 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /v1/mod/log",
+   "to": "table:mod_actions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/mod/log",
+   "to": "table:appeals",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/mod/actions/:id",
+   "to": "table:mod_actions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/mod/actions/:id",
+   "to": "table:appeals",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/mod/actions/:id/appeal",
+   "to": "table:mod_actions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/mod/actions/:id/appeal",
+   "to": "table:appeals",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:GET /v1/mod/appeals",
+   "to": "table:appeals",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/mod/appeals",
+   "to": "table:mod_actions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/mod/appeals/:id",
+   "to": "table:appeals",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/appeals/:id",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/appeals/:id",
+   "to": "table:mod_actions",
+   "kind": "writes"
+  },
+  {
    "from": "ep:GET /v1/mod/queue",
    "to": "table:media",
    "kind": "reads"
@@ -11321,6 +13939,11 @@
   },
   {
    "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
    "to": "table:reports",
    "kind": "writes"
   },
@@ -11328,6 +13951,36 @@
    "from": "ep:POST /v1/mod/queue/:kind/:id",
    "to": "table:flags",
    "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "table:media",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "table:posts",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "table:mod_actions",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/mod/queue/:kind/:id",
+   "to": "r2:MEDIA",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:GET /v1/notifications",
+   "to": "table:mod_actions",
+   "kind": "reads"
   },
   {
    "from": "ep:GET /v1/notifications",
@@ -11401,6 +14054,11 @@
   },
   {
    "from": "ep:GET /",
+   "to": "table:post_tags",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /",
    "to": "table:posts",
    "kind": "reads"
   },
@@ -11447,6 +14105,16 @@
   {
    "from": "ep:GET /",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -11510,6 +14178,16 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /@:handle",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /@:handle",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /p/:id",
    "to": "table:posts",
    "kind": "reads"
@@ -11560,6 +14238,66 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /p/:id",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /p/:id",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /p/:id",
+   "to": "r2:MEDIA",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /p/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:GET /sitemap-creators.xml",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /sitemap-creators.xml",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
    "from": "ep:POST /v1/posts",
    "to": "table:users",
    "kind": "reads"
@@ -11581,11 +14319,6 @@
   },
   {
    "from": "ep:POST /v1/posts",
-   "to": "table:sessions",
-   "kind": "reads"
-  },
-  {
-   "from": "ep:POST /v1/posts",
    "to": "table:likes",
    "kind": "reads"
   },
@@ -11597,6 +14330,16 @@
   {
    "from": "ep:POST /v1/posts",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -11610,18 +14353,168 @@
    "kind": "writes"
   },
   {
+   "from": "ep:POST /v1/posts",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts",
+   "to": "table:post_tags",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts",
+   "to": "r2:MEDIA",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/drafts",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:posts",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/publish",
+   "to": "table:post_tags",
+   "kind": "writes"
+  },
+  {
    "from": "ep:GET /v1/posts/:id",
    "to": "table:posts",
    "kind": "reads"
   },
   {
    "from": "ep:GET /v1/posts/:id",
-   "to": "table:media",
+   "to": "table:sessions",
    "kind": "reads"
   },
   {
    "from": "ep:GET /v1/posts/:id",
    "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/posts/:id",
+   "to": "table:media",
    "kind": "reads"
   },
   {
@@ -11641,11 +14534,6 @@
   },
   {
    "from": "ep:GET /v1/posts/:id",
-   "to": "table:sessions",
-   "kind": "reads"
-  },
-  {
-   "from": "ep:GET /v1/posts/:id",
    "to": "table:likes",
    "kind": "reads"
   },
@@ -11658,6 +14546,141 @@
    "from": "ep:GET /v1/posts/:id",
    "to": "table:post_views",
    "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/posts/:id",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/posts/:id",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:posts",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id",
+   "to": "table:post_tags",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:PATCH /v1/posts/:id/labels",
+   "to": "table:posts",
+   "kind": "writes"
   },
   {
    "from": "ep:DELETE /v1/posts/:id",
@@ -11675,6 +14698,71 @@
    "kind": "writes"
   },
   {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:post_tags",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/tags/:tag",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /v1/users/:handle",
    "to": "table:users",
    "kind": "reads"
@@ -11697,6 +14785,11 @@
   {
    "from": "ep:GET /v1/users/:handle",
    "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/users/:handle",
+   "to": "table:post_tags",
    "kind": "reads"
   },
   {
@@ -11725,6 +14818,16 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /v1/users/:handle",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/users/:handle",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:GET /v1/feed",
    "to": "table:sessions",
    "kind": "reads"
@@ -11732,6 +14835,11 @@
   {
    "from": "ep:GET /v1/feed",
    "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/feed",
+   "to": "table:post_tags",
    "kind": "reads"
   },
   {
@@ -11772,6 +14880,16 @@
   {
    "from": "ep:GET /v1/feed",
    "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/feed",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/feed",
+   "to": "table:saves",
    "kind": "reads"
   },
   {
@@ -11815,6 +14933,26 @@
    "kind": "reads"
   },
   {
+   "from": "ep:POST /v1/protect/opt-in",
+   "to": "table:users",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-in",
+   "to": "table:plan_events",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-out",
+   "to": "table:users",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-out",
+   "to": "table:plan_events",
+   "kind": "writes"
+  },
+  {
    "from": "ep:POST /v1/protect/portal",
    "to": "table:users",
    "kind": "reads"
@@ -11833,6 +14971,121 @@
    "from": "ep:PATCH /v1/mod/reports/:id",
    "to": "table:reports",
    "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/repost",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/repost",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/repost",
+   "to": "table:reposts",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/repost",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:DELETE /v1/posts/:id/repost",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:DELETE /v1/posts/:id/repost",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:DELETE /v1/posts/:id/repost",
+   "to": "table:reposts",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/save",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/save",
+   "to": "table:saves",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:DELETE /v1/posts/:id/save",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:DELETE /v1/posts/:id/save",
+   "to": "table:saves",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:media",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:likes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:comments",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:post_views",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/me/saved",
+   "to": "table:reposts",
+   "kind": "reads"
   },
   {
    "from": "ep:GET /v1/protect/matches",
@@ -11945,6 +15198,16 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /v1/search",
+   "to": "table:reposts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/search",
+   "to": "table:saves",
+   "kind": "reads"
+  },
+  {
    "from": "ep:POST /v1/follows/:handle",
    "to": "table:blocks",
    "kind": "reads"
@@ -12200,6 +15463,46 @@
    "kind": "reads"
   },
   {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:reports",
+   "kind": "writes"
+  },
+  {
    "from": "ep:POST /v1/fund/checkout",
    "to": "table:fund_checkouts",
    "kind": "writes"
@@ -12268,6 +15571,36 @@
    "from": "ep:POST /v1/admin/fund/sponsors/:id/banner",
    "to": "table:sponsors",
    "kind": "writes"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:follows",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:blocks",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:mutes",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/suggestions",
+   "to": "table:sessions",
+   "kind": "reads"
   },
   {
    "from": "ep:POST /v1/protect/authorize",
@@ -12387,6 +15720,16 @@
   {
    "from": "ep:GET /takedown/:id",
    "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/wall",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/wall",
+   "to": "table:posts",
    "kind": "reads"
   },
   {
@@ -12663,6 +16006,7 @@
       "tables": [
        "sessions",
        "users",
+       "post_tags",
        "posts",
        "blocks",
        "mutes",
@@ -12670,7 +16014,9 @@
        "media",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -12713,7 +16059,8 @@
      "problems": [],
      "data": {
       "tables": [
-       "users"
+       "users",
+       "scan_meta"
       ],
       "r2": []
      },
@@ -12745,7 +16092,9 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -12865,17 +16214,23 @@
      "data": {
       "tables": [
        "media",
+       "sessions",
        "posts",
        "users",
        "follows",
        "blocks",
        "mutes",
-       "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves",
+       "notifications",
+       "post_tags"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      },
      "platforms": [
       "ios",
@@ -12896,15 +16251,17 @@
      "data": {
       "tables": [
        "posts",
-       "media",
+       "sessions",
        "users",
+       "media",
        "follows",
        "blocks",
        "mutes",
-       "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -12998,17 +16355,23 @@
      "data": {
       "tables": [
        "media",
+       "sessions",
        "posts",
        "users",
        "follows",
        "blocks",
        "mutes",
-       "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves",
+       "notifications",
+       "post_tags"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      },
      "platforms": [
       "ios",
@@ -13074,15 +16437,17 @@
      "data": {
       "tables": [
        "posts",
-       "media",
+       "sessions",
        "users",
+       "media",
        "follows",
        "blocks",
        "mutes",
-       "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -13136,9 +16501,13 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      },
      "platforms": [
       "ios",
@@ -13182,11 +16551,14 @@
        "sessions",
        "follows",
        "mutes",
+       "post_tags",
        "posts",
        "media",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -13252,7 +16624,9 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -13304,7 +16678,9 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      }
@@ -13335,9 +16711,13 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      }
     },
     {
@@ -13405,7 +16785,9 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      }
@@ -13435,9 +16817,13 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      }
     },
     {
@@ -13456,6 +16842,7 @@
      "problems": [],
      "data": {
       "tables": [
+       "post_tags",
        "posts",
        "blocks",
        "mutes",
@@ -13465,7 +16852,9 @@
        "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      }
@@ -13716,12 +17105,27 @@
       "auth"
      ],
      "i": 1,
-     "status": "partial",
+     "status": "built",
      "screenState": "ok",
-     "epState": "missing",
+     "epState": "ok",
      "problems": [],
      "data": {
-      "tables": [],
+      "tables": [
+       "posts",
+       "media",
+       "comments",
+       "likes",
+       "users",
+       "follows",
+       "blocks",
+       "mutes",
+       "reports",
+       "flags",
+       "sources",
+       "channel_messages",
+       "dm_members",
+       "dm_messages"
+      ],
       "r2": []
      },
      "platforms": [
@@ -13731,8 +17135,8 @@
      ]
     }
    ],
-   "coverage": 75,
-   "built": 1,
+   "coverage": 100,
+   "built": 2,
    "counted": 2
   },
   {
@@ -13760,15 +17164,17 @@
      "data": {
       "tables": [
        "posts",
-       "media",
+       "sessions",
        "users",
+       "media",
        "follows",
        "blocks",
        "mutes",
-       "sessions",
        "likes",
        "comments",
-       "post_views"
+       "post_views",
+       "reposts",
+       "saves"
       ],
       "r2": []
      },
@@ -13852,10 +17258,12 @@
       "browser"
      ],
      "i": 1,
-     "status": "built",
+     "status": "partial",
      "screenState": "ok",
-     "epState": "ok",
-     "problems": [],
+     "epState": "unwired",
+     "problems": [
+      "/ never calls POST /api/early"
+     ],
      "data": {
       "tables": [
        "early_access"
@@ -13880,8 +17288,8 @@
      }
     }
    ],
-   "coverage": 67,
-   "built": 2,
+   "coverage": 50,
+   "built": 1,
    "counted": 3
   },
   {
@@ -14126,6 +17534,18 @@
    "blocks": 2
   },
   {
+   "key": "wire:/>POST /api/early",
+   "kind": "wiring",
+   "label": "/ calling POST /api/early",
+   "stories": [
+    "start-sign-up-from-site"
+   ],
+   "steps": [
+    "start-sign-up-from-site#1"
+   ],
+   "blocks": 1
+  },
+  {
    "key": "wire:/me>GET /v1/users/:handle",
    "kind": "wiring",
    "label": "/me calling GET /v1/users/:handle",
@@ -14146,18 +17566,6 @@
    ],
    "steps": [
     "report-a-copy#2"
-   ],
-   "blocks": 1
-  },
-  {
-   "key": "endpoint:GET /v1/me/export",
-   "kind": "endpoint",
-   "label": "endpoint GET /v1/me/export",
-   "stories": [
-    "export-account"
-   ],
-   "steps": [
-    "export-account#1"
    ],
    "blocks": 1
   },
@@ -14200,14 +17608,27 @@
  ],
  "drift": [
   {
+   "method": "setPostLabels",
+   "endpoint": "PATCH /v1/posts/:id",
+   "sentButIgnored": [],
+   "readButNeverSent": [
+    "caption"
+   ],
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 59
+  },
+  {
    "method": "createPost",
    "endpoint": "POST /v1/posts",
-   "sentButIgnored": [],
+   "sentButIgnored": [
+    "aiMade",
+    "sensitive"
+   ],
    "readButNeverSent": [
     "createdAt"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 88
+   "line": 98
   },
   {
    "method": "createInvite",
@@ -14217,7 +17638,18 @@
     "maxUses"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 90
+   "line": 102
+  },
+  {
+   "method": "protectOptIn",
+   "endpoint": "POST /v1/protect/opt-in",
+   "sentButIgnored": [],
+   "readButNeverSent": [
+    "instagramUrl",
+    "note"
+   ],
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 108
   },
   {
    "method": "markNotificationsRead",
@@ -14227,7 +17659,17 @@
     "ids"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 129
+   "line": 160
+  },
+  {
+   "method": "updateProfile",
+   "endpoint": "PATCH /v1/me",
+   "sentButIgnored": [],
+   "readButNeverSent": [
+    "onWall"
+   ],
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 165
   },
   {
    "method": "startThread",
@@ -14238,7 +17680,7 @@
    ],
    "readButNeverSent": [],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 157
+   "line": 189
   },
   {
    "method": "saveChatSettings",
@@ -14249,7 +17691,7 @@
     "channelsHidden"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 179
+   "line": 211
   }
  ],
  "unmapped": {
@@ -14257,7 +17699,10 @@
    "DELETE /v1/me",
    "GET /v1/admin/users",
    "PUT /v1/admin/users/:handle/role",
+   "PUT /v1/mod/users/:handle/automated",
+   "POST /v1/protect/advise",
    "GET /v1/invites",
+   "GET /badge/@:handle",
    "GET /p/:id/card.png",
    "GET /v1/channels",
    "GET /v1/channels/:id/messages",
@@ -14316,6 +17761,11 @@
    "PUT /v1/uploads/:id/parts/:n",
    "POST /v1/uploads/:id/complete",
    "HEAD /media/:key",
+   "GET /v1/mod/log",
+   "GET /v1/mod/actions/:id",
+   "POST /v1/mod/actions/:id/appeal",
+   "GET /v1/mod/appeals",
+   "POST /v1/mod/appeals/:id",
    "GET /v1/mod/queue",
    "POST /v1/mod/queue/:kind/:id",
    "GET /mod",
@@ -14330,14 +17780,29 @@
    "POST /oauth/approve",
    "POST /oauth/token",
    "GET /guard.js",
+   "GET /p/:id/spotted",
+   "POST /p/:id/spotted",
+   "GET /sitemap-creators.xml",
+   "GET /v1/me/drafts",
+   "POST /v1/posts/:id/publish",
+   "PATCH /v1/posts/:id",
+   "PATCH /v1/posts/:id/labels",
+   "GET /v1/tags/:tag",
    "GET /v1/posts/:id/proof",
    "POST /v1/protect/checkout",
    "POST /v1/protect/start",
    "GET /v1/protect/me",
+   "POST /v1/protect/opt-in",
+   "POST /v1/protect/opt-out",
    "POST /v1/protect/portal",
    "GET /v1/reports",
    "GET /v1/mod/reports",
    "PATCH /v1/mod/reports/:id",
+   "POST /v1/posts/:id/repost",
+   "DELETE /v1/posts/:id/repost",
+   "POST /v1/posts/:id/save",
+   "DELETE /v1/posts/:id/save",
+   "GET /v1/me/saved",
    "GET /v1/protect/matches",
    "POST /v1/protect/matches/:id/dismiss",
    "POST /v1/protect/matches/:id/takedown",
@@ -14354,12 +17819,16 @@
    "DELETE /v1/mutes/:handle",
    "GET /v1/me/blocks",
    "GET /v1/me/mutes",
+   "POST /v1/posts/:id/spotted",
+   "GET /v1/me/spotted",
+   "POST /v1/me/spotted/:id",
    "POST /v1/fund/checkout",
    "GET /v1/fund/checkout/:id",
    "POST /v1/stripe/webhook",
    "GET /v1/admin/fund/sponsors",
    "GET /v1/admin/fund/checkouts",
    "POST /v1/admin/fund/sponsors/:id/banner",
+   "GET /v1/suggestions",
    "POST /v1/protect/authorize",
    "GET /v1/reports/:id/takedown",
    "POST /v1/reports/:id/confirm",
@@ -14370,18 +17839,23 @@
    "POST /v1/admin/takedowns/:id/reject",
    "POST /v1/admin/takedowns/:id/counter-notice",
    "GET /takedown/:id",
+   "GET /v1/wall",
+   "GET /v1/feed/rules",
    "POST /api/sponsor",
    "POST /api/enterprise",
    "POST /api/case"
   ],
   "screens": [
+   "/protect-step",
    "/explore",
    "/watch",
    "/blocked",
    "/chat",
    "/comments/:id",
    "/connect",
+   "/drafts",
    "/earnings",
+   "/feed-rules",
    "/flag",
    "/followers/:handle",
    "/following/:handle",
@@ -14393,18 +17867,20 @@
    "/messages/:id",
    "/messages/compose",
    "/messages",
+   "/mod-action/:id",
+   "/mod-log",
    "/notifications",
    "/posts/:id",
    "/protect",
    "/reports",
    "/roles",
+   "/saved",
    "/search",
+   "/tags/:tag",
    "/u/:handle",
    "/views/:id"
   ],
   "tables": [
-   "notifications",
-   "flags",
    "fund_watch",
    "sponsors",
    "sponsorships",
@@ -14413,28 +17889,27 @@
    "channels",
    "channel_mods",
    "channel_reads",
-   "channel_messages",
    "dm_threads",
-   "dm_members",
-   "dm_messages",
    "oauth_clients",
    "oauth_codes",
    "oauth_refresh",
-   "sources",
    "imported_items",
    "chat_settings",
    "fund_checkouts",
    "scans",
    "matches",
-   "scan_meta",
    "takedown_authorizations",
    "takedowns",
    "plan_events",
+   "spotted",
+   "mod_actions",
+   "appeals",
    "visits",
    "copy",
    "sponsor_interest",
    "enterprise_interest",
-   "recovery_cases"
+   "recovery_cases",
+   "cta_events"
   ]
  },
  "platforms": {
@@ -15677,6 +19152,7 @@
   "missing": [
    "app:/code",
    "app:/handle",
+   "app:/protect-step",
    "app:/sign-in",
    "app:/welcome",
    "app:/explore",
@@ -15688,8 +19164,10 @@
    "app:/chat",
    "app:/comments/:id",
    "app:/connect",
+   "app:/drafts",
    "app:/earnings",
    "app:/edit-profile",
+   "app:/feed-rules",
    "app:/flag",
    "app:/followers/:handle",
    "app:/following/:handle",
@@ -15701,6 +19179,8 @@
    "app:/messages/:id",
    "app:/messages/compose",
    "app:/messages",
+   "app:/mod-action/:id",
+   "app:/mod-log",
    "app:/notifications",
    "app:/p/:id",
    "app:/posts/:id",
@@ -15708,14 +19188,16 @@
    "app:/report",
    "app:/reports",
    "app:/roles",
+   "app:/saved",
    "app:/search",
    "app:/settings",
+   "app:/tags/:tag",
    "app:/u/:handle",
    "app:/views/:id"
   ],
   "codeHash": "8172cbd854e2",
-  "codeHashNow": "8172cbd854e2",
-  "stale": false,
+  "codeHashNow": "6c2de6dc62d4",
+  "stale": true,
   "runs": [
    {
     "startedAt": "2026-11-13T13:35:55.840Z",
@@ -51882,17 +55364,32 @@
     "emera": {
      "twist": "Deleting removes files from storage, not just hides them",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/settings"
+      ],
+      "endpoints": [
+       "DELETE /v1/me"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/settings",
+       "ok": true,
+       "key": "app:/settings"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "DELETE /v1/me",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52300,13 +55797,14 @@
      "vsco": "yes"
     },
     "emera": {
-     "twist": "Prompted on every post, a stated product commitment",
+     "twist": "Written for you automatically on every image, no extra field",
      "maps_to": {
       "screens": [
        "/upload"
       ],
       "endpoints": [
-       "POST /v1/posts"
+       "POST /v1/posts",
+       "GET /v1/search"
       ],
       "stories": []
      },
@@ -52325,6 +55823,10 @@
      "endpoints": [
       {
        "ref": "POST /v1/posts",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/search",
        "ok": true
       }
      ],
@@ -52471,19 +55973,34 @@
      "vsco": "partial"
     },
     "emera": {
-     "twist": "Edits are logged on the post",
+     "twist": "Caption edits keep likes, comments and the proof, and the post says Edited",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/p/:id"
+      ],
+      "endpoints": [
+       "PATCH /v1/posts/:id"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "S"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/p/:id",
+       "ok": true,
+       "key": "app:/p/:id"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "PATCH /v1/posts/:id",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52504,19 +56021,34 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "",
+     "twist": "Tag pages hide anyone you blocked or muted",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/tags/:tag"
+      ],
+      "endpoints": [
+       "GET /v1/tags/:tag"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "S"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/tags/:tag",
+       "ok": true,
+       "key": "app:/tags/:tag"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/tags/:tag",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52537,19 +56069,50 @@
      "vsco": "partial"
     },
     "emera": {
-     "twist": "",
+     "twist": "A mention never reaches someone across a block, and never twice",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/notifications",
+       "/tags/:tag"
+      ],
+      "endpoints": [
+       "POST /v1/posts",
+       "POST /v1/posts/:id/comments",
+       "GET /v1/notifications"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/notifications",
+       "ok": true,
+       "key": "app:/notifications"
+      },
+      {
+       "ref": "/tags/:tag",
+       "ok": true,
+       "key": "app:/tags/:tag"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/posts",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/posts/:id/comments",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/notifications",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52669,19 +56232,45 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "",
+     "twist": "The maker marks it, anyone can tap to show it, and the link preview never shows the picture",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/upload",
+       "/p/:id"
+      ],
+      "endpoints": [
+       "POST /v1/posts",
+       "PATCH /v1/posts/:id/labels"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/upload",
+       "ok": true,
+       "key": "app:/upload"
+      },
+      {
+       "ref": "/p/:id",
+       "ok": true,
+       "key": "app:/p/:id"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/posts",
+       "ok": true
+      },
+      {
+       "ref": "PATCH /v1/posts/:id/labels",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52702,19 +56291,45 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Label states how it was made, backed by the signed record",
+     "twist": "The maker says it, the proof sheet repeats it as their statement, never a detector guess",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/upload",
+       "/p/:id"
+      ],
+      "endpoints": [
+       "POST /v1/posts",
+       "PATCH /v1/posts/:id/labels"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/upload",
+       "ok": true,
+       "key": "app:/upload"
+      },
+      {
+       "ref": "/p/:id",
+       "ok": true,
+       "key": "app:/p/:id"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/posts",
+       "ok": true
+      },
+      {
+       "ref": "PATCH /v1/posts/:id/labels",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52836,17 +56451,47 @@
     "emera": {
      "twist": "Imported work keeps its original date and credit",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/connect"
+      ],
+      "endpoints": [
+       "GET /v1/connectors",
+       "POST /v1/import/preview",
+       "POST /v1/import",
+       "GET /v1/sources"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/connect",
+       "ok": true,
+       "key": "app:/connect"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/connectors",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/import/preview",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/import",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/sources",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52867,19 +56512,45 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Editable by the maker before publishing",
+     "twist": "Captions are written from the audio on upload; viewers turn them on or off",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/p/:id",
+       "/watch"
+      ],
+      "endpoints": [
+       "POST /v1/uploads/:id/complete",
+       "GET /media/:key"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/p/:id",
+       "ok": true,
+       "key": "app:/p/:id"
+      },
+      {
+       "ref": "/watch",
+       "ok": true,
+       "key": "app:/watch"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/uploads/:id/complete",
+       "ok": true
+      },
+      {
+       "ref": "GET /media/:key",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -52998,19 +56669,34 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Default ranking is open source; changes are versioned",
+     "twist": "Feeds are newest first with no ranking; every rule is listed with a link to its source file",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/feed-rules"
+      ],
+      "endpoints": [
+       "GET /v1/feed/rules"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/feed-rules",
+       "ok": true,
+       "key": "app:/feed-rules"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/feed/rules",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53031,19 +56717,49 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Every post states the real rule and signal behind it",
+     "twist": "Every post states the real rule that put it in your feed",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/feed-rules"
+      ],
+      "endpoints": [
+       "GET /v1/feed",
+       "GET /v1/search",
+       "GET /v1/users/:handle",
+       "GET /v1/feed/rules"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/feed-rules",
+       "ok": true,
+       "key": "app:/feed-rules"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/feed",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/search",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/users/:handle",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/feed/rules",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53097,19 +56813,39 @@
      "vsco": "partial"
     },
     "emera": {
-     "twist": "",
+     "twist": "One swipe moves one video, and only real watch time counts",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/watch"
+      ],
+      "endpoints": [
+       "GET /v1/feed",
+       "POST /v1/watch"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/watch",
+       "ok": true,
+       "key": "app:/watch"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/feed",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/watch",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53251,19 +56987,40 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Suggestions explained, never paid",
+     "twist": "Each suggestion says why, and none are paid",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/feed",
+       "/search"
+      ],
+      "endpoints": [
+       "GET /v1/suggestions"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/feed",
+       "ok": true,
+       "key": "app:/feed"
+      },
+      {
+       "ref": "/search",
+       "ok": true,
+       "key": "app:/search"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/suggestions",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53383,19 +57140,44 @@
      "vsco": "yes"
     },
     "emera": {
-     "twist": "Private by default",
+     "twist": "Private and never counted: the author is not told and nobody sees a total",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/saved"
+      ],
+      "endpoints": [
+       "POST /v1/posts/:id/save",
+       "DELETE /v1/posts/:id/save",
+       "GET /v1/me/saved"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/saved",
+       "ok": true,
+       "key": "app:/saved"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/posts/:id/save",
+       "ok": true
+      },
+      {
+       "ref": "DELETE /v1/posts/:id/save",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/me/saved",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53644,19 +57426,45 @@
      "vsco": "partial"
     },
     "emera": {
-     "twist": "Reposts always point to the original maker",
+     "twist": "Credit always stays with the maker",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/feed",
+       "/notifications"
+      ],
+      "endpoints": [
+       "POST /v1/posts/:id/repost",
+       "DELETE /v1/posts/:id/repost"
+      ],
       "stories": []
      },
-     "help_wanted": true,
+     "help_wanted": false,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/feed",
+       "ok": true,
+       "key": "app:/feed"
+      },
+      {
+       "ref": "/notifications",
+       "ok": true,
+       "key": "app:/notifications"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/posts/:id/repost",
+       "ok": true
+      },
+      {
+       "ref": "DELETE /v1/posts/:id/repost",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -53986,17 +57794,43 @@
     "emera": {
      "twist": "Synced across devices",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/upload",
+       "/drafts"
+      ],
+      "endpoints": [
+       "GET /v1/me/drafts",
+       "POST /v1/posts/:id/publish"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/upload",
+       "ok": true,
+       "key": "app:/upload"
+      },
+      {
+       "ref": "/drafts",
+       "ok": true,
+       "key": "app:/drafts"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/me/drafts",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/posts/:id/publish",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54020,7 +57854,7 @@
      "twist": "One person counts once after 2 s watched, and anyone can audit where the views came from without seeing who",
      "maps_to": {
       "screens": [
-       "views/[id]"
+       "/views/:id"
       ],
       "endpoints": [
        "POST /v1/posts/:id/view",
@@ -54031,13 +57865,13 @@
      "help_wanted": false,
      "effort": "S"
     },
-    "status": "partial",
+    "status": "built",
     "mapped": {
      "screens": [
       {
-       "ref": "views/[id]",
-       "ok": false,
-       "key": "app:views/:id"
+       "ref": "/views/:id",
+       "ok": true,
+       "key": "app:/views/:id"
       }
      ],
      "endpoints": [
@@ -54103,19 +57937,31 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Embed carries the proof of maker",
+     "twist": "One snippet for any blog or portfolio, with oEmbed so sites pick it up by link",
      "maps_to": {
       "screens": [],
-      "endpoints": [],
+      "endpoints": [
+       "GET /embed/:id",
+       "GET /oembed"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
      "screens": [],
-     "endpoints": [],
+     "endpoints": [
+      {
+       "ref": "GET /embed/:id",
+       "ok": true
+      },
+      {
+       "ref": "GET /oembed",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54197,10 +58043,14 @@
      "twist": "One screen: matches, filings, outcomes",
      "maps_to": {
       "screens": [
-       "/admin/reports"
+       "/protect",
+       "/reports"
       ],
       "endpoints": [
-       "GET /v1/admin/reports"
+       "GET /v1/protect/me",
+       "GET /v1/protect/matches",
+       "GET /v1/protect/takedowns",
+       "GET /v1/reports"
       ],
       "stories": [
        "report-a-copy"
@@ -54209,19 +58059,36 @@
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "partial",
+    "status": "built",
     "mapped": {
      "screens": [
       {
-       "ref": "/admin/reports",
-       "ok": false,
-       "key": "app:/admin/reports"
+       "ref": "/protect",
+       "ok": true,
+       "key": "app:/protect"
+      },
+      {
+       "ref": "/reports",
+       "ok": true,
+       "key": "app:/reports"
       }
      ],
      "endpoints": [
       {
-       "ref": "GET /v1/admin/reports",
-       "ok": false
+       "ref": "GET /v1/protect/me",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/protect/matches",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/protect/takedowns",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/reports",
+       "ok": true
       }
      ],
      "stories": [
@@ -54313,11 +58180,12 @@
      "maps_to": {
       "screens": [
        "/report",
-       "/admin/reports"
+       "/reports"
       ],
       "endpoints": [
        "POST /v1/reports",
-       "GET /v1/admin/reports"
+       "GET /v1/reports",
+       "GET /v1/mod/reports"
       ],
       "stories": [
        "report-a-copy"
@@ -54326,7 +58194,7 @@
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "partial",
+    "status": "built",
     "mapped": {
      "screens": [
       {
@@ -54335,9 +58203,9 @@
        "key": "app:/report"
       },
       {
-       "ref": "/admin/reports",
-       "ok": false,
-       "key": "app:/admin/reports"
+       "ref": "/reports",
+       "ok": true,
+       "key": "app:/reports"
       }
      ],
      "endpoints": [
@@ -54346,8 +58214,12 @@
        "ok": true
       },
       {
-       "ref": "GET /v1/admin/reports",
-       "ok": false
+       "ref": "GET /v1/reports",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/mod/reports",
+       "ok": true
       }
      ],
      "stories": [
@@ -54375,19 +58247,39 @@
      "vsco": "yes"
     },
     "emera": {
-     "twist": "Outcome shown to both sides",
+     "twist": "The same form handles copies on Emera and anywhere on the web",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/report"
+      ],
+      "endpoints": [
+       "POST /v1/reports",
+       "GET /v1/reports"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/report",
+       "ok": true,
+       "key": "app:/report"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/reports",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/reports",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54408,19 +58300,44 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Free for every creator; trained on the reports dataset",
+     "twist": "Opted-in posts are checked against the open web by image search; Free covers the 10 newest posts every 30 days",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/protect"
+      ],
+      "endpoints": [
+       "POST /v1/protect/opt-in",
+       "POST /v1/protect/scan-now",
+       "GET /v1/protect/matches"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/protect",
+       "ok": true,
+       "key": "app:/protect"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "POST /v1/protect/opt-in",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/protect/scan-now",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/protect/matches",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54444,9 +58361,15 @@
      "twist": "Free; every filing and outcome shown",
      "maps_to": {
       "screens": [
-       "/admin/reports"
+       "/reports"
       ],
-      "endpoints": [],
+      "endpoints": [
+       "GET /v1/reports/:id/takedown",
+       "POST /v1/reports/:id/confirm",
+       "GET /v1/protect/takedowns",
+       "POST /v1/admin/takedowns/:id/send-email",
+       "GET /takedown/:id"
+      ],
       "stories": [
        "report-a-copy"
       ]
@@ -54454,16 +58377,37 @@
      "help_wanted": false,
      "effort": "L"
     },
-    "status": "partial",
+    "status": "built",
     "mapped": {
      "screens": [
       {
-       "ref": "/admin/reports",
-       "ok": false,
-       "key": "app:/admin/reports"
+       "ref": "/reports",
+       "ok": true,
+       "key": "app:/reports"
       }
      ],
-     "endpoints": [],
+     "endpoints": [
+      {
+       "ref": "GET /v1/reports/:id/takedown",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/reports/:id/confirm",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/protect/takedowns",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/admin/takedowns/:id/send-email",
+       "ok": true
+      },
+      {
+       "ref": "GET /takedown/:id",
+       "ok": true
+      }
+     ],
      "stories": [
       {
        "ref": "report-a-copy",
@@ -54588,19 +58532,45 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "Undeclared bots are labelled",
+     "twist": "Accounts declare it, posts made by agents say so, moderators label the rest",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/edit-profile",
+       "/u/:handle"
+      ],
+      "endpoints": [
+       "PATCH /v1/me",
+       "PUT /v1/mod/users/:handle/automated"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "S"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/edit-profile",
+       "ok": true,
+       "key": "app:/edit-profile"
+      },
+      {
+       "ref": "/u/:handle",
+       "ok": true,
+       "key": "app:/u/:handle"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "PATCH /v1/me",
+       "ok": true
+      },
+      {
+       "ref": "PUT /v1/mod/users/:handle/automated",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54720,19 +58690,61 @@
      "vsco": "no"
     },
     "emera": {
-     "twist": "No ads; surplus returned instead",
+     "twist": "Half of sponsor money goes to makers by real watch time, under public rules",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/fund",
+       "/fund/:month",
+       "/earnings"
+      ],
+      "endpoints": [
+       "GET /v1/fund",
+       "GET /v1/fund/months/:month",
+       "GET /v1/me/earnings",
+       "POST /v1/watch"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "L"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/fund",
+       "ok": true,
+       "key": "app:/fund"
+      },
+      {
+       "ref": "/fund/:month",
+       "ok": true,
+       "key": "app:/fund/:month"
+      },
+      {
+       "ref": "/earnings",
+       "ok": true,
+       "key": "app:/earnings"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/fund",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/fund/months/:month",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/me/earnings",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/watch",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -54988,17 +59000,37 @@
     "emera": {
      "twist": "Every takedown and label logged with its reason",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/mod-log"
+      ],
+      "endpoints": [
+       "GET /v1/mod/log",
+       "POST /v1/mod/queue/:kind/:id"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/mod-log",
+       "ok": true,
+       "key": "app:/mod-log"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/mod/log",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/mod/queue/:kind/:id",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -55021,17 +59053,53 @@
     "emera": {
      "twist": "Appeal path shown with every action",
      "maps_to": {
-      "screens": [],
-      "endpoints": [],
+      "screens": [
+       "/mod-action/:id",
+       "/notifications"
+      ],
+      "endpoints": [
+       "GET /v1/mod/actions/:id",
+       "POST /v1/mod/actions/:id/appeal",
+       "GET /v1/mod/appeals",
+       "POST /v1/mod/appeals/:id"
+      ],
       "stories": []
      },
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "not built",
+    "status": "built",
     "mapped": {
-     "screens": [],
-     "endpoints": [],
+     "screens": [
+      {
+       "ref": "/mod-action/:id",
+       "ok": true,
+       "key": "app:/mod-action/:id"
+      },
+      {
+       "ref": "/notifications",
+       "ok": true,
+       "key": "app:/notifications"
+      }
+     ],
+     "endpoints": [
+      {
+       "ref": "GET /v1/mod/actions/:id",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/mod/actions/:id/appeal",
+       "ok": true
+      },
+      {
+       "ref": "GET /v1/mod/appeals",
+       "ok": true
+      },
+      {
+       "ref": "POST /v1/mod/appeals/:id",
+       "ok": true
+      }
+     ],
      "stories": []
     }
    },
@@ -55246,7 +59314,7 @@
      "help_wanted": true,
      "effort": "M"
     },
-    "status": "partial",
+    "status": "built",
     "mapped": {
      "screens": [
       {
@@ -55258,7 +59326,7 @@
      "endpoints": [
       {
        "ref": "GET /v1/me/export",
-       "ok": false
+       "ok": true
       }
      ],
      "stories": [
@@ -55469,18 +59537,18 @@
    }
   ],
   "coverage": {
-   "core": 98,
-   "all": 29,
+   "core": 100,
+   "all": 56,
    "coreCounts": {
-    "built": 20,
-    "partial": 1,
+    "built": 21,
+    "partial": 0,
     "missing": 0,
     "total": 21
    },
    "allCounts": {
-    "built": 24,
-    "partial": 5,
-    "missing": 62,
+    "built": 51,
+    "partial": 0,
+    "missing": 40,
     "total": 91
    }
   }

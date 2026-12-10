@@ -45,7 +45,7 @@ export async function capDailyUploads(env: Env, userId: string) {
 export async function capDailyPosts(env: Env, userId: string, createdAt: number) {
   const since = Date.now() - DAY;
   if (createdAt <= since) return;
-  const n = await count(env, 'SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created_at > ?', userId, since);
+  const n = await count(env, 'SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND draft = 0 AND created_at > ?', userId, since);
   const cap = postsPerDay(env);
   if (n >= cap) throw fail(429, 'daily_posts', `You can share ${cap} posts a day. Try again tomorrow.`);
 }

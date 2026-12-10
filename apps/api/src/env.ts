@@ -44,6 +44,8 @@ export type Env = {
 
 export type UserRow = {
   on_wall?: number;
+  automated?: number;
+  automated_by_mod?: number;
   id: string;
   email: string;
   handle: string | null;

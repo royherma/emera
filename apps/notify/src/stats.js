@@ -22,7 +22,7 @@ export async function load(env, { visitDays = 30 } = {}) {
     all(env.SITE_DB, "SELECT * FROM visits WHERE created_at >= ? AND bot = 0 ORDER BY id LIMIT 50000", since),
     all(env.SITE_DB, "SELECT * FROM cta_events WHERE created_at >= ? ORDER BY id LIMIT 50000", since),
     all(env.API_DB, "SELECT id, email, handle, display_name, invited_by, created_at, protect_opt_in_at FROM users ORDER BY created_at"),
-    all(env.API_DB, "SELECT id, user_id, caption, created_at FROM posts ORDER BY created_at"),
+    all(env.API_DB, "SELECT id, user_id, caption, created_at FROM posts WHERE draft = 0 ORDER BY created_at"),
     all(env.API_DB, "SELECT post_id, kind, COUNT(*) AS n FROM media WHERE post_id IS NOT NULL GROUP BY post_id, kind"),
     all(env.API_DB, "SELECT id, post_id, reporter_user_id, copy_url, note, status, created_at FROM reports ORDER BY created_at"),
     all(env.API_DB, "SELECT id, reporter_user_id, target_type, target_id, reason, note, status, created_at FROM flags ORDER BY created_at"),
