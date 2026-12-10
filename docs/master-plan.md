@@ -190,7 +190,7 @@ Week 1 starts Monday 2026-11-16. M0 ends week 1. M1 target is week 7. M2 begins 
 
 ## 8. App Review log
 
-Live state of the iOS app (app id `6834311747`). Update here, never in CLAUDE.md. Checked in App Store Connect 2026-11-28.
+Live state of the iOS app (app id `6834311747`). Update here, never in CLAUDE.md. Checked in App Store Connect 2026-12-11.
 
 | Build | Date | What happened |
 | --- | --- | --- |
@@ -200,6 +200,16 @@ Live state of the iOS app (app id `6834311747`). Update here, never in CLAUDE.md
 | 4 | 2026-11-24 | Uploaded, never submitted |
 | 5 | 2026-11-28 | Commit 05d9fa8. Roy 9:57 AM Bangkok: release now. Submission fb831508 (build 3) canceled, build 5 attached to 1.0, notes gained "Changes in build 5", new submission `8fadfe8e` waiting for review; releases by itself on approval |
 | 6 | 2026-12-10 | Commit 30d3415 (PR #17 Dec 4 sprint: saves, repost, drafts, caption edit, tags + mentions, data export, AI/sensitive/bot labels, mod log + appeals, why this post, suggestions; PR #18 Protect strip + Spotted a copy). Roy 7:25 PM Bangkok: build 5 waited 12 days, resubmit with improvements. 7:57 PM: submission 8fadfe8e canceled, build 6 attached, notes gained "Changes in build 6", new submission `260fd6a8` waiting for review |
+
+### Submission 260fd6a8 (1.0 build 6, sent 2026-12-10 12:57Z) - unresolved issues 2026-12-10 9:15 PM Bangkok
+
+Read 2026-12-11 with `ShowAndTell/bin/asc-rejection 260fd6a8-02d8-4353-86ee-b0d55ca6ebbe`. Reviewed on iPad Air 11-inch (M3). Reason code: **2.3 Performance: Accurate Metadata 2.3.6**. Apple's text, verbatim:
+
+> The capability selected for the app's Age Rating is inconsistent with the content of the app. Since the app includes messaging and chat functionality, you must select "Yes" for "Messaging and Chat" in App Store Connect.
+>
+> Update the Age Rating selections to select "Yes" for "Messaging and Chat." The Age Rating selections can be found on the App Information page after selecting the app in App Store Connect.
+
+Cause: age rating declaration `a76b94d9` had `messagingAndChat: false` while the app ships direct messages (`apps/api/src/chat.ts`). Fixed 2026-12-11 12:55 AM Bangkok by API PATCH; re-read shows `messagingAndChat: true` (social media and user content stay Yes). No new build needed. Left for Roy: reply in the App Review thread (text in `.claude/artifacts/app-review/260fd6a8-reply.txt`) and resubmit build 6.
 
 ### Submission 3c2f646f (1.0 build 1, sent 2026-11-13 14:27Z) - rejected 2026-11-14 3:29 AM Bangkok
 
