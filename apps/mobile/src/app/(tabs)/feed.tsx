@@ -8,6 +8,7 @@ import { NotificationBell, UnreadDot } from "@/components/Engage";
 import { useDmUnread, useRefreshDmUnread } from "@/state/dmUnread";
 import { Icon } from "@/components/Icon";
 import { SuggestedPeople } from "@/components/SuggestedPeople";
+import { ProtectStrip } from "@/components/ProtectStrip";
 import { FeedEnd } from "@/components/FeedEnd";
 import { Button, EmptyState, ErrorState, Segmented, Wordmark } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -81,6 +82,7 @@ export default function Feed() {
             </View>
           </View>
         )}
+        <ProtectStrip />
         {banner && <SponsorLine sponsor={banner} />}
         <Segmented
           value={mode}

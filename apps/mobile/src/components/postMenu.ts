@@ -24,6 +24,7 @@ export function usePostMenu(onDeleted?: (id: string) => void, onChanged?: (post:
       own
         ? { label: "Report a copy", icon: "flag" as const, onPress: () => router.push({ pathname: "/report", params: { id: post.id } }) }
         : { label: "This copies my work", icon: "flag" as const, onPress: () => router.push({ pathname: "/report", params: { url: post.url } }) },
+      ...(own ? [] : [{ label: "Spotted a copy of this", icon: "eye" as const, onPress: () => router.push({ pathname: "/spot", params: { id: post.id, handle: post.author.handle } }) }]),
       ...(own ? [] : [{ label: "Report", icon: "flag" as const, onPress: () => router.push({ pathname: "/flag", params: { type: "post", id: post.id } }) }]),
       ...(post.why ? [{ label: "Why am I seeing this", icon: "eye" as const, onPress: () => openWhy(post.why!) }] : []),
       { label: "Share", icon: "share", onPress: async () => (await shareLink(post.url, `A post by @${post.author.handle}`)) === "copied" && toast("Link copied") },

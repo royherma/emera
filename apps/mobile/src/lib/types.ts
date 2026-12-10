@@ -238,6 +238,7 @@ export interface Backend {
   takedownCopy(id: string): Promise<FoundCopy>;
   scanNow(): Promise<void>;
   spotted(): Promise<SpottedCopy[]>;
+  spotCopy(postId: string, url: string): Promise<{ duplicate: boolean }>;
   handleSpotted(id: string, action: "file" | "dismiss"): Promise<SpottedCopy>;
   proof(postId: string): Promise<PostProof>;
   reports(): Promise<CopyReport[]>;
