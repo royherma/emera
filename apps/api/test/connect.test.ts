@@ -176,4 +176,60 @@ describe('connect an AI app with OAuth, then import over MCP', () => {
     const list = await c.json('GET', '/v1/sources');
     expect(list.body.sources[0]).toMatchObject({ autoPost: true, lastError: null });
   });
+
+  it('auto-import still finishes when the first D1 call hits an internal error once', async () => {
+    fakeNet();
+    const c = new Client();
+    await c.signIn('blip@example.test');
+    await c.withHandle('blipuser', 'Blip User');
+    feedXml = FEED([]);
+    await c.json('POST', '/v1/sources', { from: 'https://pix.test/feed?u=blip' });
+    const env = makeEnv();
+    await env.DB.prepare("UPDATE sources SET since = ? WHERE spec LIKE '%u=blip'").bind(Date.now() - 10 * 60_000).run();
+    feedXml = FEED([{ guid: 'blip1', date: new Date(Date.now() - 60_000).toUTCString(), text: 'After the blip', img: 'https://pix.test/img/b.png' }]);
+    let calls = 0;
+    const DB = new Proxy(env.DB, {
+      get(db, key) {
+        if (key === 'prepare') return (sql: string) => { if (++calls === 1) throw new Error('D1_ERROR: internal error; reference = e_test'); return db.prepare(sql); };
+        const v = Reflect.get(db, key);
+        return typeof v === 'function' ? v.bind(db) : v;
+      },
+    });
+    const report = await runAutoImports({ ...env, DB }, 'https://internal.emera');
+    expect(calls).toBeGreaterThan(1);
+    expect(report.find((r) => r.source.includes('pix.test'))).toMatchObject({ imported: 1 });
+    expect((await c.json('GET', '/v1/users/blipuser')).body.posts.map((p: any) => p.caption)).toEqual(['After the blip & more']);
+    expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE client_id = 'auto-import'").first<{ n: number }>())!.n).toBe(0);
+  });
+
+  it('one source failing does not stop the next one', async () => {
+    fakeNet();
+    feedXml = FEED([]);
+    const env = makeEnv();
+    const ids: string[] = [];
+    for (const who of ['first', 'second']) {
+      const c = new Client();
+      await c.signIn(`${who}@example.test`);
+      await c.withHandle(`${who}user`, `${who} user`);
+      await c.json('POST', '/v1/sources', { from: `https://pix.test/feed?u=${who}` });
+      await env.DB.prepare('UPDATE sources SET since = ?, last_checked = ? WHERE spec LIKE ?').bind(Date.now() - 10 * 60_000, who === 'first' ? 1 : 2, `%u=${who}`).run();
+      ids.push((await env.DB.prepare('SELECT user_id FROM sources WHERE spec LIKE ?').bind(`%u=${who}`).first<{ user_id: string }>())!.user_id);
+    }
+    feedXml = FEED([{ guid: 'two1', date: new Date(Date.now() - 60_000).toUTCString(), text: 'Still here', img: 'https://pix.test/img/t.png' }]);
+    const DB = new Proxy(env.DB, {
+      get(db, key) {
+        if (key === 'prepare') return (sql: string) => {
+          const st = db.prepare(sql);
+          if (sql !== 'SELECT * FROM users WHERE id = ?') return st;
+          return new Proxy(st, { get: (t, k) => (k === 'bind' ? (...a: unknown[]) => (a[0] === ids[0] ? { first: async () => { throw new Error('D1_ERROR: internal error; reference = e_other'); } } : t.bind(...a)) : Reflect.get(t, k)) });
+        };
+        const v = Reflect.get(db, key);
+        return typeof v === 'function' ? v.bind(db) : v;
+      },
+    });
+    const report = await runAutoImports({ ...env, DB }, 'https://internal.emera');
+    expect(report.filter((r) => r.error?.startsWith('D1_ERROR: internal error'))).toHaveLength(1);
+    expect((await env.DB.prepare('SELECT caption FROM posts WHERE user_id = ?').bind(ids[1]).all<{ caption: string }>()).results.map((r) => r.caption)).toEqual(['Still here & more']);
+    expect((await env.DB.prepare('SELECT last_error FROM sources WHERE user_id = ?').bind(ids[0]).first<{ last_error: string }>())!.last_error).toMatch(/^D1_ERROR/);
+  });
 });

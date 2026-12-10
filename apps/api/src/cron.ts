@@ -7,6 +7,17 @@ export const captureError = (err: unknown) =>
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+export async function retryD1<T>(run: () => Promise<T>, tries = 3, wait = sleep): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await run();
+    } catch (err) {
+      if (!isD1Internal(err) || attempt >= tries) throw err;
+      await wait(200 * attempt);
+    }
+  }
+}
+
 // Only for jobs that are safe to run again: the next tick picks up whatever a D1 outage left undone.
 export async function repeatable<T>(name: string, run: () => Promise<T>, tries = 3, wait = sleep): Promise<T | null> {
   for (let attempt = 1; ; attempt++) {
