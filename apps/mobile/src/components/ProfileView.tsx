@@ -101,6 +101,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
           {back ? <IconButton icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/feed"))} /> : <View />}
           {own && (
             <View style={{ flexDirection: "row", gap: space[2] }}>
+              {tabs && <IconButton icon="bookmark" label="Saved" onPress={() => router.push("/saved")} />}
               {onInvite && <IconButton icon="userplus" label="Invite people" onPress={onInvite} />}
               <IconButton icon="sliders" label="Settings" onPress={() => router.push("/settings")} />
             </View>
@@ -130,7 +131,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
                 <>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <Text style={[type.title, { fontSize: 19, color: c.ink }]}>{user.displayName}</Text>
-                    <RoleBadge role={user.role} />
+                    <RoleBadge role={user.role} automated={user.automated} />
                   </View>
                   <Text style={[type.meta, { color: c.ink3 }]}>@{user.handle}</Text>
                   {user.bio ? <Text style={[type.bodySm, { color: c.ink, maxWidth: 420, marginTop: 2 }]}>{user.bio}</Text> : null}
@@ -176,7 +177,7 @@ export function ProfileView({ handle, own, tabs, back, onInvite, below }: { hand
                     <Pressable key={g} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => setGroup(g)} style={{ width: 60, alignItems: "center", gap: 5 }}>
                       <LinearGradient colors={on ? [colors.from, colors.to] : [c.sunk, c.sunk]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ width: 56, height: 56, borderRadius: 28, padding: 2 }}>
                         <View style={{ flex: 1, borderRadius: 26, borderWidth: 2, borderColor: c.bg, overflow: "hidden" }}>
-                          <MediaImage media={cover.media[0]} style={{ flex: 1 }} playSize={20} />
+                          <MediaImage media={cover.media[0]} style={{ flex: 1 }} playSize={20} sensitive={cover.labels.sensitive} />
                         </View>
                       </LinearGradient>
                       <Text style={[type.meta, { fontSize: 11, color: on ? c.ink : c.ink2 }]}>{groupLabel[g]}</Text>

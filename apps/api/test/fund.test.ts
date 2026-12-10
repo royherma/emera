@@ -338,3 +338,21 @@ describe('switch and admin key', () => {
     expect((await admin().json('POST', '/v1/admin/fund/close', { month: '2025-01' })).status).toBe(200);
   });
 });
+
+describe('closing a month when a write fails', () => {
+  it('saves the month and its shares together, so the next close still pays everyone', async () => {
+    const month = '2026-03';
+    const creator = await rawCreator();
+    const viewer = await rawCreator();
+    await watchRow(`${month}-10`, viewer.id, creator, 60);
+    await db.prepare(`CREATE TRIGGER fail_shares BEFORE INSERT ON fund_shares BEGIN SELECT RAISE(ABORT, 'share write failed'); END`).run();
+    try {
+      expect((await close(month)).status).toBe(500);
+    } finally {
+      await db.prepare('DROP TRIGGER fail_shares').run();
+    }
+    expect(await db.prepare('SELECT month FROM fund_months WHERE month = ?').bind(month).first()).toBeNull();
+    expect((await close(month)).status).toBe(200);
+    expect((await db.prepare('SELECT creator_id, seconds FROM fund_shares WHERE month = ?').bind(month).all()).results).toEqual([{ creator_id: creator.id, seconds: 60 }]);
+  });
+});

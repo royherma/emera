@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { Avatar } from "@/components/Avatar";
 import { SquareGrid, GridSkeleton } from "@/components/Grid";
 import { Icon } from "@/components/Icon";
+import { SuggestedPeople } from "@/components/SuggestedPeople";
 import { Screen } from "@/components/Screen";
 import { Button, EmptyState, ErrorState, IconButton, Segmented, type PS } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -108,7 +109,7 @@ export default function Search() {
         />
 
         {!term ? (
-          <EmptyState icon="search" title="Find a creator or a piece of work" body="Try a name, a handle, a craft, or a word from a caption or description." />
+          kind === "people" ? <SuggestedPeople /> : <EmptyState icon="search" title="Find a piece of work" body="Try a craft, or a word from a caption or description." />
         ) : error && !found ? (
           <ErrorState message={error} onRetry={() => setQ((v) => v + " ")} />
         ) : loading && !found ? (

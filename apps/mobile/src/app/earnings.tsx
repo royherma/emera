@@ -58,7 +58,7 @@ function Body({ data, poolCents, openFund, openPost }: { data: EarningsData; poo
         <Section title="Most watched">
           {topPosts.map(({ post, seconds }) => (
             <Pressable key={post.id} accessibilityRole="link" accessibilityLabel={`Open post, watched ${duration(seconds)}`} onPress={() => openPost(post.id)} style={({ hovered }: PS) => [{ flexDirection: "row", alignItems: "center", gap: space[3], paddingVertical: 6 }, hovered && { opacity: 0.85 }]}>
-              <MediaImage media={post.media[0]} style={{ width: 44, height: 55, borderRadius: radius.tile - 4 }} playSize={18} />
+              <MediaImage media={post.media[0]} style={{ width: 44, height: 55, borderRadius: radius.tile - 4 }} playSize={18} sensitive={post.labels.sensitive} />
               <Text numberOfLines={1} style={[type.bodySm, { flex: 1, color: c.ink }]}>{post.caption || "Untitled"}</Text>
               <Text style={[type.name, tabular, { color: c.ink2 }]}>{duration(seconds)}</Text>
             </Pressable>

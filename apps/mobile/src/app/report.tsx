@@ -154,7 +154,7 @@ export default function Report() {
                   return (
                     <Pressable key={p.id} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`Pick post: ${p.caption.slice(0, 40)}`} onPress={() => setPicked(p.id)}>
                       <View style={{ width: 92, height: 122, borderRadius: radius.tile, overflow: "hidden", borderWidth: 3, borderColor: on ? c.sun : "transparent" }}>
-                        <MediaImage media={p.media[0]} style={{ flex: 1 }} playSize={0} />
+                        <MediaImage media={p.media[0]} style={{ flex: 1 }} playSize={0} sensitive={p.labels.sensitive} />
                         {on && (
                           <View style={{ position: "absolute", right: 5, bottom: 5, width: 22, height: 22, borderRadius: 11, backgroundColor: c.sun, alignItems: "center", justifyContent: "center" }}>
                             <Icon name="check" size={14} color={c.onSun} strokeWidth={2.6} />

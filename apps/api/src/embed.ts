@@ -12,7 +12,7 @@ const MIN_WIDTH = 240;
 const FOOTER = 96;
 
 const postFrom = async (c: Context<AppEnv>, id: string) => {
-  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>();
+  const row = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(id).first<PostRow>();
   return row ? (await loadPosts(c, [row]))[0] : null;
 };
 
@@ -83,6 +83,7 @@ body{margin:0;background:${colors.bg};color:${colors.ink};font:15px/1.45 -apple-
 a{color:inherit;text-decoration:none}
 .card{display:block}
 .media{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#140f0b}
+.sens{display:grid;place-items:center;height:240px;color:#fff;font-weight:600}
 .meta{padding:12px 14px}
 .who{font-weight:700}
 .who span{font-weight:400;opacity:.65;margin-left:6px}
@@ -95,7 +96,9 @@ embedRoutes.get('/embed/:id', async (c) => {
   if (!post) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   const a = post.author;
   const m = post.media[0];
-  const media = !m ? '' : m.kind === 'image'
+  const media = !m ? '' : post.labels.sensitive
+    ? `<a class="media sens" href="${esc(post.url)}" target="_blank" rel="noopener">Sensitive</a>`
+    : m.kind === 'image'
     ? `<img class="media" src="${esc(m.url)}" width="${m.width}" height="${m.height}" draggable="false" alt="${esc(m.alt || `Photo by @${a.handle}`)}">`
     : `<video class="media" src="${esc(m.url)}"${m.posterUrl ? ` poster="${esc(m.posterUrl)}"` : ''} width="${m.width}" height="${m.height}" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>`;
   const html = `<!doctype html>

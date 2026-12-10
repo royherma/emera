@@ -163,16 +163,17 @@ export async function closeMonth(db: D1Database, month: string, now = Date.now()
   const body = statementBody({ ...statement, status: 'closed' });
   const json = canonicalJson(body);
   const sha = await sha256Hex(json);
-  const created = await db.prepare(
-    `INSERT OR IGNORE INTO fund_months (month, sponsored_cents, carry_in_cents, carry_out_cents, creator_pool_cents, emera_cents,
-       total_seconds, creators, sponsors, rules_version, statement, sha256, closed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).bind(month, body.sponsoredCents, body.carryInCents, body.carryOutCents, body.creatorPoolCents, body.emeraCents,
-    body.totalSeconds, body.creators, body.sponsors, body.rulesVersion, json, sha, now).run();
-  if (created.meta.changes && rows.length) {
-    await db.batch(rows.map((r) => db.prepare(
-      'INSERT OR IGNORE INTO fund_shares (month, creator_id, seconds, share_ppm, amount_cents) VALUES (?, ?, ?, ?, ?)',
-    ).bind(month, r.creatorId, r.seconds, r.sharePpm, r.amountCents)));
-  }
+  await db.batch([
+    db.prepare(
+      `INSERT OR IGNORE INTO fund_months (month, sponsored_cents, carry_in_cents, carry_out_cents, creator_pool_cents, emera_cents,
+         total_seconds, creators, sponsors, rules_version, statement, sha256, closed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(month, body.sponsoredCents, body.carryInCents, body.carryOutCents, body.creatorPoolCents, body.emeraCents,
+      body.totalSeconds, body.creators, body.sponsors, body.rulesVersion, json, sha, now),
+    ...rows.map((r) => db.prepare(
+      `INSERT OR IGNORE INTO fund_shares (month, creator_id, seconds, share_ppm, amount_cents)
+       SELECT month, ?, ?, ?, ? FROM fund_months WHERE month = ? AND sha256 = ?`,
+    ).bind(r.creatorId, r.seconds, r.sharePpm, r.amountCents, month, sha)),
+  ]);
   return frozenStatement((await frozenRow(db, month))!);
 }
 
@@ -207,7 +208,7 @@ fundRoutes.post('/v1/watch', fundOn, requireAuth, async (c) => {
 
   const db = c.env.DB;
   const post = await db.prepare(
-    `SELECT p.user_id, EXISTS (SELECT 1 FROM media m WHERE m.post_id = p.id AND m.kind = 'video') AS video FROM posts p WHERE p.id = ?`,
+    `SELECT p.user_id, EXISTS (SELECT 1 FROM media m WHERE m.post_id = p.id AND m.kind = 'video') AS video FROM posts p WHERE p.id = ? AND p.draft = 0`,
   ).bind(postId).first<{ user_id: string; video: number }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
 
@@ -252,7 +253,7 @@ fundRoutes.get('/v1/fund', fundOn, async (c) => {
     `SELECT p.name, p.url, p.line, SUM(s.amount_cents) AS cents FROM sponsors p JOIN sponsorships s ON s.sponsor_id = p.id
      WHERE p.banner = 'approved' AND s.status = 'paid' AND s.month = ? GROUP BY p.id ORDER BY cents DESC, p.name LIMIT 20`,
   ).bind(statement.month).all<{ name: string; url: string | null; line: string | null }>()).results;
-  const posts = (await db.prepare('SELECT COUNT(*) AS n FROM posts').first<{ n: number }>())?.n ?? 0;
+  const posts = (await db.prepare('SELECT COUNT(*) AS n FROM posts WHERE draft = 0').first<{ n: number }>())?.n ?? 0;
   return c.json({
     rules: rulesJson(),
     banners: banners.map(({ name, url, line }) => ({ name, url, line })),

@@ -56,7 +56,7 @@ async function seal(env: Env, threadId: string, text: string): Promise<string> {
   return `v1.${b64u(iv)}.${b64u(new Uint8Array(ct))}`;
 }
 
-async function unseal(env: Env, threadId: string, sealed: string): Promise<string> {
+export async function unseal(env: Env, threadId: string, sealed: string): Promise<string> {
   const [v, iv, ct] = sealed.split('.');
   if (v !== 'v1' || !iv || !ct) return '';
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(iv), additionalData: new TextEncoder().encode(threadId) }, await chatKey(env), unb64u(ct));
@@ -92,7 +92,7 @@ function messageJson(r: MsgRow, body: string, me: string, post: unknown = null) 
 async function postsById(c: Context<AppEnv>, ids: (string | null | undefined)[]) {
   const want = [...new Set(ids.filter((x): x is string => !!x))];
   if (!want.length) return new Map<string, unknown>();
-  const rows = (await c.env.DB.prepare(`SELECT id, user_id, caption, created_at FROM posts WHERE id IN (${want.map(() => '?').join(',')})`).bind(...want).all<PostRow>()).results;
+  const rows = (await c.env.DB.prepare(`SELECT id, user_id, caption, created_at, ai_made, sensitive FROM posts WHERE draft = 0 AND id IN (${want.map(() => '?').join(',')})`).bind(...want).all<PostRow>()).results;
   return new Map((await loadPosts(c, rows)).map((p) => [p.id, p as unknown]));
 }
 
@@ -244,7 +244,7 @@ async function threadFor(c: Context<AppEnv>, id = c.req.param('id')): Promise<Th
 
 async function contentOf(c: Context<AppEnv>, body: Record<string, unknown>) {
   const postId = typeof body.postId === 'string' && body.postId ? body.postId : null;
-  if (postId && !(await c.env.DB.prepare('SELECT 1 AS x FROM posts WHERE id = ?').bind(postId).first())) throw fail(404, 'not_found', 'That post is gone.');
+  if (postId && !(await c.env.DB.prepare('SELECT 1 AS x FROM posts WHERE id = ? AND draft = 0').bind(postId).first())) throw fail(404, 'not_found', 'That post is gone.');
   const raw = typeof body.body === 'string' ? body.body.trim() : '';
   return { text: postId && !raw ? '' : bodyOf(raw), postId };
 }

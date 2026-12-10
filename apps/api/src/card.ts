@@ -81,7 +81,7 @@ export async function renderCard(svg: string): Promise<Uint8Array> {
 export const cardRoutes = new Hono<AppEnv>();
 
 cardRoutes.get('/p/:id/card.png', async (c) => {
-  const post = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(c.req.param('id')).first<PostRow>();
+  const post = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ? AND draft = 0').bind(c.req.param('id')).first<PostRow>();
   if (!post) return notFoundPage('We could not find that post.');
   const [author, media] = await Promise.all([
     c.env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(post.user_id).first<UserRow>(),
@@ -92,7 +92,7 @@ cardRoutes.get('/p/:id/card.png', async (c) => {
   const line = first?.signed_at && first.sha256
     ? `Proof of origin: signed on ${day(first.signed_at)}`
     : `Shared on ${BRAND.name} on ${day(post.created_at)}`;
-  const back = await backdrop(c.env, media.results);
+  const back = post.sensitive ? null : await backdrop(c.env, media.results);
   const narrow = back?.layout.mode === 'framed';
   const png = await renderCard(cardSvg({
     photo: back?.photo ?? null,

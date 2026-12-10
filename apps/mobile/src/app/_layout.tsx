@@ -69,9 +69,11 @@ function Routes() {
               <Stack.Screen name="comments/[id]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="views/[id]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="notifications" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="tags/[tag]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="u/[handle]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="followers/[handle]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="following/[handle]" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="feed-rules" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="blocked" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="settings" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="report" options={{ animation: "slide_from_right" }} />
@@ -81,12 +83,17 @@ function Routes() {
               <Stack.Screen name="search" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="edit-profile" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="flag" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="spot" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="chat" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/index" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/[id]" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="connect" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="messages/compose" options={{ animation: "slide_from_right" }} />
               <Stack.Screen name="earnings" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="saved" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="mod-log" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="mod-action/[id]" options={{ animation: "slide_from_right" }} />
+              <Stack.Screen name="drafts" options={{ animation: "slide_from_right" }} />
             </Stack.Protected>
           </Stack>
         </View>

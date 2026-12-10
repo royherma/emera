@@ -7,6 +7,8 @@ import { PeopleRail, PostRow, RowSkeleton, useFeedColumn } from "@/components/Gr
 import { NotificationBell, UnreadDot } from "@/components/Engage";
 import { useDmUnread, useRefreshDmUnread } from "@/state/dmUnread";
 import { Icon } from "@/components/Icon";
+import { SuggestedPeople } from "@/components/SuggestedPeople";
+import { ProtectStrip } from "@/components/ProtectStrip";
 import { FeedEnd } from "@/components/FeedEnd";
 import { Button, EmptyState, ErrorState, Segmented, Wordmark } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -80,6 +82,7 @@ export default function Feed() {
             </View>
           </View>
         )}
+        <ProtectStrip />
         {banner && <SponsorLine sponsor={banner} />}
         <Segmented
           value={mode}
@@ -100,7 +103,10 @@ export default function Feed() {
             <RowSkeleton width={column} />
           </View>
         ) : data.posts.length === 0 && mode === "following" ? (
-          <EmptyState icon="user" title="Follow people to fill this feed" body="Work from the people you follow shows up here, newest first." action={<Button label="See everyone" kind="secondary" onPress={() => setMode("all")} />} />
+          <View style={{ gap: space[5] }}>
+            <EmptyState icon="user" title="Follow people to fill this feed" body="Work from the people you follow shows up here, newest first." action={<Button label="See everyone" kind="secondary" onPress={() => setMode("all")} />} />
+            <SuggestedPeople onFollowed={reload} />
+          </View>
         ) : data.posts.length === 0 ? (
           <EmptyState icon="image" title="Your feed starts with you" body="Share the first piece. It appears here the moment you post it." action={<Button label="Post something" icon="plus" onPress={() => router.push("/upload")} />} />
         ) : (

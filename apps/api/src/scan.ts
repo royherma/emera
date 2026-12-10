@@ -112,6 +112,8 @@ export function parseLens(json: any): Candidate[] {
   return out;
 }
 
+export const exactConfirmed = (frames: number, answered: number) => answered < 2 || frames >= 2;
+
 export function keepForeign(cands: Candidate[], own: Own): Candidate[] {
   return cands.filter((c) => c.url && hostOf(c.url) && !isOwnUrl(c.url, own));
 }
@@ -233,7 +235,7 @@ export async function runScan(env: Env, now = Date.now()) {
   const batch = Math.max(1, Number(env.SCAN_BATCH) || 5);
   const due = (await env.DB.prepare(
     `SELECT m.id, m.post_id, m.user_id, m.r2_key, m.poster_key, m.bytes, m.kind, p.created_at AS post_at, u.plan, u.plan_until, u.handle, u.links, u.other_handles, il.username AS ig_username
-     FROM media m JOIN posts p ON p.id = m.post_id JOIN users u ON u.id = m.user_id
+     FROM media m JOIN posts p ON p.id = m.post_id AND p.draft = 0 JOIN users u ON u.id = m.user_id
      LEFT JOIN instagram_links il ON il.user_id = m.user_id
      LEFT JOIN scans s ON s.media_id = m.id
      WHERE m.status = 'done' AND ((${liveSql}) OR (${freeSql})) AND (s.media_id IS NULL OR s.next_scan_at <= ?)
@@ -255,7 +257,7 @@ export async function runScan(env: Env, now = Date.now()) {
       stats.skipped++;
       continue;
     }
-    const found = new Map<string, { c: Candidate; at: string }>();
+    const found = new Map<string, { c: Candidate; at: string; frames: number }>();
     let answered = 0;
     let budgetHit = false;
     try {
@@ -271,7 +273,11 @@ export async function runScan(env: Env, now = Date.now()) {
             break;
           }
           answered++;
-          for (const c of parseLens(json)) if (!found.has(c.url)) found.set(c.url, { c, at: shot.at });
+          for (const c of new Map(parseLens(json).map((c) => [c.url, c])).values()) {
+            const f = found.get(c.url);
+            if (f) f.frames++;
+            else found.set(c.url, { c, at: shot.at, frames: 1 });
+          }
         } catch (e) {
           console.error('scan: lens call failed', m.id, shot.key, e);
         }
@@ -288,7 +294,9 @@ export async function runScan(env: Env, now = Date.now()) {
       }
       const own = ownAccounts(env, m);
       const atOf = new Map([...found.values()].map((f) => [f.c, f.at]));
-      const foreign = keepForeign([...found.values()].map((f) => f.c), own);
+      const framesOf = new Map([...found.values()].map((f) => [f.c, f.frames]));
+      const foreign = keepForeign([...found.values()].map((f) => f.c), own)
+        .filter((c) => c.kind !== 'exact' || exactConfirmed(framesOf.get(c) ?? 0, answered));
       const checkable = foreign.filter((c) => c.kind === 'exact').concat(foreign.filter((c) => c.kind === 'visual').slice(0, MAX_THUMBS));
       const originals = checkable.some((c) => c.kind === 'visual') ? await originalHashes(env, shots.map((s) => s.key)) : [];
       for (let i = 0; i < checkable.length; i += 5) {

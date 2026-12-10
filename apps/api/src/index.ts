@@ -1,15 +1,20 @@
 import { Hono } from 'hono';
 import * as Sentry from '@sentry/cloudflare';
+import { captureError, repeatable } from './cron';
 import { cors } from 'hono/cors';
 import type { AppEnv, Env } from './env';
 import { ApiError } from './http';
 import { auth } from './auth';
 import { mediaRoutes, runVideoJob, type VideoJob } from './media';
 import { postRoutes } from './posts';
+import { whyRoutes } from './why';
 import { reportRoutes } from './reports';
 import { proofRoutes } from './proof';
 import { social } from './social';
+import { suggestionRoutes } from './suggestions';
 import { engageRoutes } from './engage';
+import { saveRoutes } from './saves';
+import { repostRoutes } from './repost';
 import { notificationRoutes } from './notifications';
 import { searchRoutes } from './search';
 import { profileRoutes } from './profile';
@@ -23,6 +28,7 @@ import { takedownRoutes, runTakedownRecheck } from './takedown';
 import { chatRoutes } from './chat';
 import { adminRoutes } from './admin';
 import { modQueueRoutes } from './modqueue';
+import { modLogRoutes } from './modlog';
 import { liveSocket } from './live';
 import { pages, notFoundPage } from './pages';
 import { wallRoutes } from './wall';
@@ -35,6 +41,7 @@ import { mcpRoutes } from './mcp';
 import { instagramRoutes } from './instagram';
 import { writeLimits } from './limits';
 import { accountRoutes } from './account';
+import { exportRoutes } from './export';
 import { spottedRoutes } from './spotted';
 import { badgeRoutes } from './badge';
 
@@ -57,15 +64,20 @@ app.get('/health', (c) => c.json({ ok: true, commit: c.env.GIT_SHA ?? null }));
 app.route('/', auth);
 app.route('/', mediaRoutes);
 app.route('/', postRoutes);
+app.route('/', whyRoutes);
 app.route('/', reportRoutes);
 app.route('/', proofRoutes);
 app.route('/', social);
+app.route('/', suggestionRoutes);
 app.route('/', engageRoutes);
+app.route('/', saveRoutes);
+app.route('/', repostRoutes);
 app.route('/', notificationRoutes);
 app.route('/', searchRoutes);
 app.route('/', profileRoutes);
 app.route('/', adminRoutes);
 app.route('/', modQueueRoutes);
+app.route('/', modLogRoutes);
 app.route('/', flagRoutes);
 app.route('/', fundRoutes);
 app.route('/', stripeRoutes);
@@ -81,6 +93,7 @@ app.route('/', oauthRoutes);
 app.route('/', mcpRoutes);
 app.route('/', instagramRoutes);
 app.route('/', accountRoutes);
+app.route('/', exportRoutes);
 app.route('/', spottedRoutes);
 app.route('/', badgeRoutes);
 app.route('/', wallRoutes);
@@ -90,8 +103,7 @@ app.route('/', adviseRoutes);
 app.onError((err, c) => {
   if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, err.status as 400);
   console.error('[error]', err);
-  const d1Internal = /^D1_ERROR: internal error/.test(String((err as Error)?.message));
-  Sentry.captureException(err, d1Internal ? { fingerprint: ['d1-internal-error'], level: 'warning' } : undefined);
+  captureError(err);
   return c.json({ error: { code: 'internal', message: 'Something went wrong on our side.' } }, 500);
 });
 
@@ -118,14 +130,14 @@ export default Sentry.withSentry(
         return;
       }
       if (event.cron === SCAN_CRON) {
-        console.log('scan', JSON.stringify(await runScan(env)));
+        console.log('scan', JSON.stringify(await repeatable('scan', () => runScan(env), 1)));
         return;
       }
       if (event.cron === TAKEDOWN_CRON) {
-        console.log('takedown recheck', JSON.stringify(await runTakedownRecheck(env)));
+        console.log('takedown recheck', JSON.stringify(await repeatable('takedown recheck', () => runTakedownRecheck(env))));
         return;
       }
-      console.log('auto-import', JSON.stringify(await runAutoImports(env, 'https://internal.emera')));
+      console.log('auto-import', JSON.stringify(await repeatable('auto-import', () => runAutoImports(env, 'https://internal.emera'))));
     },
     async queue(batch: MessageBatch<VideoJob>, env: Env) {
       for (const msg of batch.messages) {

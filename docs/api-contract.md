@@ -27,7 +27,7 @@ The brand name is never hardcoded. Read it from `packages/brand/brand.json`.
 | PUT | `uploadUrl/parts/:n` | raw bytes of part `n` (1 to `partCount`) | `{ partNumber, etag }` |
 | POST | `uploadUrl/complete` | `{ parts: [{ partNumber, etag }] }` | `{ media }` |
 
-`media` = `{ id, kind: "image"|"video", contentType, width, height, alt, url, sha256, proof }`. `alt` is the description for people who cannot see it, an empty string when none was given. `proof` = `{ sha256, signedAt, signer }` - who uploaded it, and when, signed by the server. C2PA comes later.
+`media` = `{ id, kind: "image"|"video", contentType, width, height, alt, url, sha256, proof }`. `alt` is the description for people who cannot see it, an empty string when none was given. Images posted without an alt get one written automatically a few seconds after the post is created (Workers AI `@cf/moondream/moondream3.1-9B-A2B`, one sentence under 150 characters, also added to post search); an alt a person or import set is never overwritten, videos are skipped, and with no AI binding or on a model error the alt stays empty. Clients send no extra field and re-read the post to see it. `proof` = `{ sha256, signedAt, signer }` - who uploaded it, and when, signed by the server. C2PA comes later.
 
 Images (jpeg, png, webp, heic, up to 20 MB) are re-encoded on upload to WebP, longest side at most 2048 px, quality 82, with all metadata (EXIF, GPS) removed; `contentType` and `url` then say `image/webp`. `proof.sha256` is the stored file anyone can download; `proof.sourceSha256` is the file the creator sent. If the re-encoder is down, the original is stored and both hashes match. Videos get `width`/`height` read from the file (phone rotation applied). A video longer edge over 1920 px, up to 60 s and under 100 MB, is re-encoded in the background to H.264 1080p MP4 a minute or so after upload: the `url`, `sha256` and `signature` then change, `signedAt` and `sourceSha256` stay. Every video gets `posterUrl`, a JPEG frame at 1 s (0 s for shorter clips, longest side 1280 px), filled in by the same background job seconds after upload; until then it is `null` and the app shows the first frame of the video itself. Images have `posterUrl: null`. Every video with speech also gets `captionsUrl`, a WebVTT file (`text/vtt`) written by Workers AI Whisper (`@cf/openai/whisper-large-v3-turbo`, spoken language detected) in the same background job; short lines of up to ~7 words. It is `null` for images, for videos nobody speaks in, and until the job finishes. The app shows captions only when the viewer turns them on (CC button, remembered like sound); the public post page adds them as a `<track kind="captions">`. Notification `thumbUrl` uses the poster for a video post.
 
@@ -41,11 +41,21 @@ Videos over 100 MB (104,857,600 bytes) upload in parts of 50 MB, so app builds t
 | --- | --- | --- | --- |
 | POST | `/v1/posts` | `{ mediaIds: [], caption, alt?, createdAt? }` | `{ post }` - `alt` is an object `{ "<mediaId>": "description" }`, up to 1000 characters each, only for files in this post (`bad_alt` otherwise) | `createdAt` (ISO, past only) is for imports.
 | GET | `/v1/posts/:id` | - | `{ post }` |
+| PATCH | `/v1/posts/:id` | `{ caption }` | `{ post }` - owner only (404 for anyone else), same caption rules as create (`bad_caption`); sets `editedAt`, re-indexes search |
 | DELETE | `/v1/posts/:id` | - | `{ ok: true }` (owner only) |
+| PATCH | `/v1/posts/:id/labels` | `{ aiMade?, sensitive? }` (booleans) | `{ post }` - owner only (404 for anyone else, 401 signed out); omitted keys stay as they were |
+| POST | `/v1/posts` with `draft: true` | `{ mediaIds: [], caption?, alt?, draft: true }` | `201 { post }` saved as a draft: no daily-cap count, not searchable, no notifications, `createdAt` is the save time and `createdAt` in the body is ignored |
+| GET | `/v1/me/drafts` | - | `{ posts: [post] }` your drafts, newest first (up to 100); `GET /v1/posts/:id` on a draft is 404 for everyone but you |
+| POST | `/v1/posts/:id/publish` | `{ caption? }` | `{ post }` owner only, draft only (404 `not_found` otherwise); sets `createdAt` to now, counts toward `POSTS_PER_DAY` (429 `daily_posts`), indexes it for search |
 | GET | `/v1/users/:handle` | - | `{ user, posts: [] }` newest first, `?cursor=` pages |
 | GET | `/v1/feed` | - | `{ posts: [], cursor }` - newest first from everyone (chronological; ranking comes later). `?mode=following` (sign-in required) returns only people you follow. Signed-in viewers never see posts from accounts they blocked or muted, or that blocked them |
+| GET | `/v1/feed/rules` | - | `{ rules: [{ id, template, source, emittedBy }] }` public, cacheable (1 hour). Every reason a post can be in a feed, in plain words, with a link to the source file on GitHub. `emittedBy` is `api` or `app` (the app places sponsor cards itself) |
 
-`post` = `{ id, author: user, caption, media: [media], createdAt, url }`
+`post` = `{ id, author: user, caption, media: [media], createdAt, editedAt, url }` - `editedAt` is an ISO time after the owner changed the caption, else `null`; the app and `/p/:id` show a small "Edited" mark. The signed proof covers the files, never the caption, so edits do not touch it.
+
+Posts from `GET /v1/feed`, `GET /v1/search?type=posts` and `GET /v1/users/:handle` also carry `why: { rule, text }`: the rule that put the post there (`following`, `newest`, `search`, `profile`; the app adds `sponsor` for sponsor cards) and a plain sentence that is true for that code path, e.g. `You follow @maker`. Nothing is ranked, so no text says "recommended". Single-post responses carry no `why`.
+
+Labels: every `post` also carries `labels: { aiMade, sensitive }` (both default false). `POST /v1/posts` takes optional `aiMade` and `sensitive` booleans (`bad_labels` if not boolean). They are what the maker says, never a detection result. `GET /v1/posts/:id/proof` adds `aiMade` (the maker said it was made with AI). Sensitive posts render blurred with a tap to show on the app and `/p/:id`; their link-preview card and embed carry no picture of the post.
 
 ## Reports (copies of your work)
 
@@ -61,6 +71,19 @@ Only the post's author can report a copy of it (403 `forbidden` otherwise). `url
 
 `user` also carries `followers`, `following` and, when the request is signed in, `viewer: { following, blocked, muted }`.
 
+## Moderation log and appeals
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/mod/log` | - | public, newest first, `?cursor=&limit=` (max 50): `{ actions: [{ id, action, targetKind, target, rule, reason, moderator, createdAt, appealOf, appeal }], cursor }` |
+| GET | `/v1/mod/actions/:id` | - | `{ action, canAppeal }`; only the affected person (404 for anyone else) |
+| POST | `/v1/mod/actions/:id/appeal` | `{ text }` | `201 { appeal: { id, actionId, status: "open" } }`; 401 signed out, 403 not the affected person, 409 already appealed or a decision (`already_appealed`, `not_appealable`), 400 `bad_text` (3 to 1000 characters) |
+| GET | `/v1/mod/appeals` | - | `{ appeals: [{ id, text, createdAt, action }] }` open ones, oldest first; admin or mod only |
+| POST | `/v1/mod/appeals/:id` | `{ decision, reason }` | `{ appeal: { id, status, decidedAt, decisionReason }, restored }`; `decision` is `upheld` or `reversed`; 409 `already_decided`; admin or mod only |
+| POST | `/v1/mod/queue/flag/:id` | `{ action: "remove", rule, reason }` | removes the flagged post and its files, resolves its open flags, writes the log row, notifies the author; `rule` is one flag reason (`bad_rule`), `reason` 3 to 500 characters (`bad_reason`); returns `{ item, modActionId }` |
+
+`action` is `remove_post`, `appeal_upheld` or `appeal_reversed`. `target` reads "a post by @handle": removed content, reporters, appeal text and moderator identity (only `moderator`: `mod` or `admin`) are never in the log. `appeal` is `null` or `{ status: "open"|"upheld"|"reversed", decidedAt }`; a decision is its own row with `appealOf` set to the original. A removal deletes the post and its files like an author delete, so `restored` is always `false`: a `reversed` decision is recorded, logged and sent to the person, but nothing is put back.
+
 ## Follow, block and mute
 
 All writes need a signed-in user with a handle. Each returns `{ user }` with fresh counts and `viewer` flags. Repeating a call is safe.
@@ -71,6 +94,7 @@ All writes need a signed-in user with a handle. Each returns `{ user }` with fre
 | DELETE | `/v1/follows/:handle` | unfollow |
 | GET | `/v1/users/:handle/followers` | `{ users: [], cursor }` newest first, `?cursor=&limit=` pages |
 | GET | `/v1/users/:handle/following` | `{ users: [], cursor }` same shape |
+| GET | `/v1/suggestions` | sign-in required. `{ users: [] }` up to 20 people to follow, each a `user` plus one `reason` stating the rule that picked them: `Followed by @a` / `Followed by @a and N other(s)` (followed by people you follow, most shared first), then `Posting this week` (posted in the last 7 days, newest first), then `New on Emera` (joined in the last 30 days). Only people with a handle and at least one post; never you, people you follow, blocked either way, or muted |
 | POST | `/v1/blocks/:handle` | block: removes follows in both directions |
 | DELETE | `/v1/blocks/:handle` | unblock |
 | GET | `/v1/me/blocks` | `{ users: [], cursor }` accounts you blocked |
@@ -121,7 +145,18 @@ Post JSON also carries `likeCount`, `commentCount`, `viewCount` (people who watc
 
 `comment` = `{ id, postId, parentId, author: user, body, createdAt, replies: [comment] }`. `body` is 1 to 500 characters after trimming. `parentId` must be a top-level comment on the same post, so threads are one level deep (`bad_parent` otherwise). More than 10 comments in a minute from one person returns 429 `slow_down`. Errors: `bad_comment`, `comment_too_long`, `bad_parent`.
 
-`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked", actor: user, count, postId, thumbUrl, commentId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
+`notification` = `{ id, kind: "like"|"comment"|"reply"|"follow"|"spotted"|"checked"|"mention"|"repost"|"mod_action", actor: user, count, postId, thumbUrl, commentId, modActionId, preview, createdAt, read }`. Likes on the same post fold into one unread notification (`count` grows, `actor` is the latest person). Nobody is notified of their own actions. `follow` notifications are created by the follow endpoints through `notify()` in `apps/api/src/notifications.ts`. `checked` is written by the monthly free scan (`actor` is the user, `count` = copies found, `preview` = the sentence to show, no post).
+
+## Reposts
+
+Post JSON also carries `repostCount` and `viewer.reposted`. Reposting puts someone else's post in your followers' Following feed, always credited to the maker and never copied. No quote-posts.
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| POST | `/v1/posts/:id/repost` | - | `{ reposted: true, repostCount }` - safe to repeat; `401` signed out; `404` unknown post or one whose author blocked you or you blocked; `400 own_post` for your own post |
+| DELETE | `/v1/posts/:id/repost` | - | `{ reposted: false, repostCount }` - safe to repeat |
+
+`GET /v1/feed?mode=following` also returns posts reposted by people you follow. Each item is the original post (`author` is always the maker) and, when the repost is why it is there, carries `repostedBy: { handle, name }` (the most recent follower who reposted it). An item shows once, ordered by the newest of its post time (if you follow the maker) and its latest repost time; `cursor` pages that order. Reposts by blocked or muted people, and posts by blocked or muted makers, are left out. The Everyone feed (`mode=all`), profiles and search do not change. The maker gets a `repost` notification (`kind: "repost"`, folded per post like likes); deleting the post or the account removes the reposts.
 
 ## Spotted a copy, and the protected badge
 
@@ -279,6 +314,36 @@ Design and rules: `docs/chat.md`. Everything needs sign-in; sending needs a hand
 
 Paging: `latest` is the cursor for `?after=` (new messages, oldest first); `before` is for older history (50 per page). The live socket never carries message text, only that something changed; the app then calls `?after=latest`. `kind: "me"` is your own room: it pings whenever someone messages you, for the unread badge.
 
+## Download my data
+
+`GET /v1/me/export` (signed in, 401 otherwise): one JSON file sent as an attachment (`emera-<handle>-YYYY-MM-DD.json`). Fields: `format` ("emera-export"), `version` (1), `exportedAt`, `profile` (handle, displayName, bio, links, avatarUrl, your own email, createdAt), `posts` (id, caption, createdAt, url, media with absolute URLs, alt, kind, proof), `comments` you wrote, `likes` (post id, url, author handle), `following`, `followers`, `blocks`, `mutes` (handles and time), `messages` (your direct messages in both directions: `with` handle, `direction` sent or received, `text`, `at`), `channelMessages`, `reports` (`copies`, `flags`), `protect` (plan, optedIn, optedInAt), `sources`. Never includes other people's emails, session tokens or moderation notes. Each list is capped at 20000 items, newest first. 429 `slow_down` when the per-minute limiter trips.
+
+## Hashtags and mentions
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/v1/tags/:tag` | - | `{ tag, posts: [post], cursor }` newest first, `?cursor=&limit=` pages; blocked and muted authors are hidden for a signed-in viewer; 400 `bad_tag` |
+
+Tags in a post caption (`#Sunset`) are stored lowercased in `post_tags` when the post is created: letters, numbers and underscores (Unicode letters allowed), up to 50 characters each, up to 30 per post, digits-only tags and `#` inside links ignored. They go when the post goes. Existing captions are not backfilled.
+
+`@handle` in a caption or comment notifies that person once with `notification.kind = "mention"` (`postId`, plus `commentId` and `preview` for comments). Nobody is notified for mentioning themselves, for a handle that does not exist, across a block in either direction, past the first 10 handles in one caption or comment, or when they already get a `comment` or `reply` notification for that same comment. Public `/p/:id` pages link `@handle` in the caption to `/@handle`.
+
+## Automated accounts
+
+`PATCH /v1/me` also takes `automated: boolean` (`bad_automated`), the account saying it is run by software. `PUT /v1/mod/users/:handle/automated` with `{ "automated": boolean }` lets a moderator or admin label an account (403 `forbidden` for anyone else, 404 `not_found`); it sets a separate flag the owner cannot clear. Every `user` has `automated: boolean`, true when either flag is set.
+
+Every `post` has `via`: `"agent"` when it was created with an AI app's OAuth token (MCP `create_post`, or `POST /v1/posts` with that token), otherwise `"app"`. Imports (`import_posts`, `POST /v1/import`, auto-post) stay `"app"`: they copy the person's own archive. `GET /v1/posts/:id/proof` adds `proof.author.automated` and `proof.via`. Public `/@handle` and `/p/:id` pages show an "Automated" badge, and `/p/:id` says "Posted through an agent" when `via` is `agent`.
+
 ## Limits
 
 Every write from the internet (POST, PUT, PATCH, DELETE) is limited to 120 a minute per sign-in (per network when signed out): 429 `slow_down`. `POST /v1/auth/start` and `/oauth/register` allow 5 a minute per network: 429 `slow_down`. Each account can share `POSTS_PER_DAY` posts dated within the last 24 hours (default 5; backdated imports don't count): 429 `daily_posts`. Uploads: `UPLOADS_PER_DAY` (default 300): 429 `daily_uploads`. Sign-in emails stop at `SIGNIN_EMAILS_PER_DAY` across everyone (default 20000): 503 `busy`. The Cloudflare zone also blocks an IP that sends more than 8 sign-in, site sign-up box or OAuth POSTs in 10 seconds.
+
+## Saved posts
+
+Post JSON `viewer` also carries `saved` (false when the request has no sign-in). Saving is private: the author is never notified and no count is shown anywhere. Named collections do not exist yet.
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| POST | `/v1/posts/:id/save` | - | `{ saved: true }` - safe to repeat; 401 signed out; 404 unknown post or one from a blocked account |
+| DELETE | `/v1/posts/:id/save` | - | `{ saved: false }` - safe to repeat; 404 unknown post |
+| GET | `/v1/me/saved` | - | `{ posts: [post], cursor }` - newest saved first, `?cursor=&limit=` pages (limit up to 50, default 24); posts from blocked accounts and deleted posts are left out |

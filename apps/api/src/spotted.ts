@@ -38,7 +38,7 @@ export async function submitSpotted(c: Context<AppEnv>, postId: string, input: {
     email = String(input.email).trim();
     if (email.length > 254 || !EMAIL.test(email)) throw fail(400, 'bad_email', 'That email address does not look right.');
   }
-  const post = await c.env.DB.prepare('SELECT id, user_id FROM posts WHERE id = ?').bind(postId).first<{ id: string; user_id: string }>();
+  const post = await c.env.DB.prepare('SELECT id, user_id FROM posts WHERE id = ? AND draft = 0').bind(postId).first<{ id: string; user_id: string }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
 
   const dup = await c.env.DB.prepare('SELECT id, status FROM spotted WHERE post_id = ? AND url = ?').bind(postId, url).first<{ id: string; status: string }>();
