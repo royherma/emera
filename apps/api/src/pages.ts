@@ -186,6 +186,14 @@ async function transcriptOf(c: Context<AppEnv>, media: Media[]): Promise<string>
 
 export const pages = new Hono<AppEnv>();
 
+pages.use('*', async (c, next) => {
+  const site = c.env.PUBLIC_ORIGIN?.replace(/\/$/, '');
+  const url = new URL(c.req.url);
+  const isPage = url.pathname === '/' || /^\/(@|p\/|invite\/)/.test(url.pathname);
+  if (!site || !isPage || !['GET', 'HEAD'].includes(c.req.method) || url.host === new URL(site).host) return next();
+  return c.redirect(site + url.pathname + url.search, 301);
+});
+
 const GUARD = `for (const t of ['contextmenu', 'dragstart']) document.addEventListener(t, (e) => { if (e.target.closest && e.target.closest('.media')) e.preventDefault(); });`;
 
 pages.get('/guard.js', () => new Response(GUARD, { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } }));
