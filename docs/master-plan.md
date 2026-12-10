@@ -199,6 +199,7 @@ Live state of the iOS app (app id `6834311747`). Update here, never in CLAUDE.md
 | 3 | 2026-11-17 | Submission `fb831508` for 1.0, set A screenshots, waiting for review since 17 Nov |
 | 4 | 2026-11-24 | Uploaded, never submitted |
 | 5 | 2026-11-28 | Commit 05d9fa8. Roy 9:57 AM Bangkok: release now. Submission fb831508 (build 3) canceled, build 5 attached to 1.0, notes gained "Changes in build 5", new submission `8fadfe8e` waiting for review; releases by itself on approval |
+| 6 | 2026-12-10 | Commit 30d3415 (PR #17 Dec 4 sprint: saves, repost, drafts, caption edit, tags + mentions, data export, AI/sensitive/bot labels, mod log + appeals, why this post, suggestions; PR #18 Protect strip + Spotted a copy). Roy 7:25 PM Bangkok: build 5 waited 12 days, resubmit with improvements. 7:57 PM: submission 8fadfe8e canceled, build 6 attached, notes gained "Changes in build 6", new submission `260fd6a8` waiting for review |
 
 ### Submission 3c2f646f (1.0 build 1, sent 2026-11-13 14:27Z) - rejected 2026-11-14 3:29 AM Bangkok
 
