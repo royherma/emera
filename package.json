@@ -8,6 +8,7 @@
     "app": "npm --prefix apps/mobile run web",
     "atlas": "node tools/atlas/build.mjs --watch",
     "atlas:shots": "node tools/atlas/shots.mjs",
+    "atlas:compare": "node tools/atlas/build.mjs && node tools/atlas/comparison.mjs",
     "agents": "node tools/agents.mjs",
     "demo": "node tools/demo.mjs",
     "migrations:replay": "node tools/replay-migrations.mjs",

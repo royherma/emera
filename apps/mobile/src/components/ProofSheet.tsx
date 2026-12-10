@@ -60,12 +60,15 @@ function ProofBody({ post, close }: { post: Post; close: (then?: () => void) => 
       ) : (
         <View style={{ gap: space[4] }}>
           <Row icon="user" title={`Posted by @${proof.author.handle}`} line={`${proof.author.displayName}. Signed in with a verified email${proof.author.role === "creator" ? ", creator account" : ""}.`} />
+          {proof.author.automated ? <Row icon="user" title="Automated account" line="This account says it is run by software, or a moderator labelled it." /> : null}
+          {proof.via === "agent" ? <Row icon="link" title="Posted through an agent" line="An AI app posted this for the account, with the owner's permission." /> : null}
           <Row icon="clock" title="First posted on Emera" line={fullDate(proof.firstPostedAt)} />
           {allMatch ? (
             <Row icon="check" title="This is the original upload" line={`The file matches the fingerprint Emera signed at upload${fingerprint ? ` (${shortHash(fingerprint)})` : ""}.`} />
           ) : (
             <Row good={false} icon="flag" title="File does not match" line={`${proof.files.total - proof.files.intact} of ${proof.files.total} files no longer match what was uploaded.`} />
           )}
+          {proof.aiMade && <Row icon="auto" title="The maker says this was made with AI" line="This is the maker's statement. Emera does not detect it." />}
           {proof.imported ? (
             <Row icon="link" title={`Brought over from ${proof.imported.from ?? "another site"}`} line={`Originally posted ${fullDate(proof.imported.originalDate)}.`} />
           ) : (

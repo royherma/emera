@@ -8,12 +8,14 @@ export type User = {
   createdAt: string;
   role?: Role | null;
   admin?: boolean;
+  automated?: boolean;
   category?: string;
   followers?: number;
   following?: number;
   viewer?: { following: boolean; blocked: boolean; muted: boolean };
 };
 
+export type Suggestion = User & { reason: string };
 export type FeedMode = "all" | "following";
 export type UserPage = { users: User[]; cursor: string | null };
 
@@ -39,12 +41,20 @@ export type Post = {
   caption: string;
   media: Media[];
   createdAt: string;
+  editedAt?: string | null;
+  via?: "app" | "agent";
   url: string;
   likeCount: number;
   commentCount: number;
   viewCount: number;
-  viewer: { liked: boolean };
+  repostCount: number;
+  viewer: { liked: boolean; saved: boolean; reposted: boolean };
+  why?: { rule: string; text: string };
+  repostedBy?: { handle: string; name: string };
+  labels: { aiMade: boolean; sensitive: boolean };
 };
+
+export type FeedRule = { id: string; template: string; source: string; emittedBy: "api" | "app" };
 
 export type ViewLedger = {
   postId: string;
@@ -61,7 +71,7 @@ export type ViewLedger = {
 
 export type Comment = { id: string; postId: string; parentId: string | null; author: User; body: string; createdAt: string; replies: Comment[] };
 
-export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked";
+export type NotificationKind = "like" | "comment" | "reply" | "follow" | "spotted" | "checked" | "mention" | "repost" | "mod_action";
 
 export type Notification = {
   id: string;
@@ -71,9 +81,25 @@ export type Notification = {
   postId: string | null;
   thumbUrl: string | null;
   commentId: string | null;
+  modActionId?: string | null;
   preview: string | null;
   createdAt: string;
   read: boolean;
+};
+
+export type AppealStatus = "open" | "upheld" | "reversed";
+
+export type ModAction = {
+  id: string;
+  action: "remove_post" | "appeal_upheld" | "appeal_reversed";
+  targetKind: string;
+  target: string;
+  rule: string;
+  reason: string;
+  moderator: string;
+  createdAt: string;
+  appealOf: string | null;
+  appeal: { status: AppealStatus; decidedAt: string | null } | null;
 };
 
 export type Invite = {
@@ -186,12 +212,18 @@ export interface Backend {
   setRole(handle: string, role: SettableRole): Promise<User>;
   logout(): Promise<void>;
   deleteAccount(): Promise<void>;
+  exportData(): Promise<{ filename: string; json: string }>;
   feed(cursor?: string | null, mode?: FeedMode): Promise<{ posts: Post[]; cursor: string | null }>;
   post(id: string): Promise<Post>;
+  updatePost(id: string, caption: string): Promise<Post>;
   deletePost(id: string): Promise<void>;
+  tag(tag: string, cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
   profile(handle: string, cursor?: string | null): Promise<{ user: User; posts: Post[]; cursor: string | null }>;
   uploadMedia(file: PickedFile, onProgress?: (share: number) => void): Promise<Media>;
-  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string> }): Promise<Post>;
+  createPost(input: { mediaIds: string[]; caption: string; alt?: Record<string, string>; aiMade?: boolean; sensitive?: boolean; draft?: boolean }): Promise<Post>;
+  setPostLabels(id: string, labels: { aiMade?: boolean; sensitive?: boolean }): Promise<Post>;
+  drafts(): Promise<Post[]>;
+  publishDraft(id: string, caption?: string): Promise<Post>;
   listInvites(): Promise<{ invites: Invite[]; limit: number; open?: boolean }>;
   createInvite(maxUses?: number): Promise<{ code: string; url: string }>;
   report(input: { postId: string; url: string; note: string }): Promise<{ id: string }>;
@@ -211,6 +243,10 @@ export interface Backend {
   reports(): Promise<CopyReport[]>;
   modReports(): Promise<CopyReport[]>;
   setReportStatus(id: string, status: ReportStatus): Promise<CopyReport>;
+  suggestions(): Promise<Suggestion[]>;
+  modLog(cursor?: string | null): Promise<{ actions: ModAction[]; cursor: string | null }>;
+  modAction(id: string): Promise<{ action: ModAction; canAppeal: boolean }>;
+  appealModAction(id: string, text: string): Promise<void>;
   follow(handle: string): Promise<User>;
   unfollow(handle: string): Promise<User>;
   followers(handle: string, cursor?: string | null): Promise<UserPage>;
@@ -223,6 +259,11 @@ export interface Backend {
   mutes(cursor?: string | null): Promise<UserPage>;
   like(postId: string): Promise<{ liked: boolean; likeCount: number }>;
   unlike(postId: string): Promise<{ liked: boolean; likeCount: number }>;
+  save(postId: string): Promise<{ saved: boolean }>;
+  unsave(postId: string): Promise<{ saved: boolean }>;
+  saved(cursor?: string | null): Promise<{ posts: Post[]; cursor: string | null }>;
+  repost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
+  unrepost(postId: string): Promise<{ reposted: boolean; repostCount: number }>;
   view(postId: string, device?: string): Promise<{ viewCount: number }>;
   views(postId: string): Promise<ViewLedger>;
   comments(postId: string, cursor?: string | null): Promise<{ comments: Comment[]; cursor: string | null; total: number }>;
@@ -232,8 +273,9 @@ export interface Backend {
   unreadCount(): Promise<number>;
   markNotificationsRead(ids?: string[]): Promise<number>;
   search(q: string, kind: SearchKind, cursor?: string | null): Promise<{ users: User[]; posts: Post[]; cursor: string | null }>;
-  updateProfile(input: { displayName?: string; bio?: string; links?: string[]; avatarMediaId?: string | null }): Promise<User>;
+  updateProfile(input: { displayName?: string; bio?: string; links?: string[]; avatarMediaId?: string | null; automated?: boolean }): Promise<User>;
   fund(): Promise<FundCards | null>;
+  feedRules(): Promise<FeedRule[]>;
   flag(input: { targetType: "post" | "user"; targetId: string; reason: FlagReason; note: string }): Promise<void>;
   channels(): Promise<Channel[]>;
   roomMessages(room: ChatRoomRef, page?: { after?: string | null; before?: string | null }): Promise<ChatPage>;
@@ -306,8 +348,10 @@ export type ReportStatus = "sent" | "filing" | "taken_down" | "not_removed";
 export type CopyReport = { id: string; postId: string; url: string; note: string; status: ReportStatus; createdAt: string; updatedAt: string; thumbUrl: string | null; reporter?: string };
 export type PostProof = {
   postId: string;
-  author: { handle: string | null; displayName: string; role: Role | null; verifiedBy: "email" };
+  author: { handle: string | null; displayName: string; role: Role | null; verifiedBy: "email"; automated?: boolean };
+  via?: "app" | "agent";
   firstPostedAt: string;
   files: { total: number; intact: number };
+  aiMade?: boolean;
   imported: { from: string | null; link: string | null; originalDate: string } | null;
 };

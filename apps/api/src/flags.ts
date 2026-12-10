@@ -27,7 +27,7 @@ flagRoutes.post('/v1/flags', requireAuth, requireHandle, async (c) => {
   if (typeof note !== 'string' || note.length > 1000) throw fail(400, 'bad_note', 'Notes can be up to 1000 characters.');
 
   const owner = targetType === 'post'
-    ? (await c.env.DB.prepare('SELECT user_id AS owner FROM posts WHERE id = ?').bind(targetId).first<{ owner: string }>())?.owner
+    ? (await c.env.DB.prepare('SELECT user_id AS owner FROM posts WHERE id = ? AND draft = 0').bind(targetId).first<{ owner: string }>())?.owner
     : (await c.env.DB.prepare('SELECT id AS owner FROM users WHERE id = ? AND handle IS NOT NULL').bind(targetId).first<{ owner: string }>())?.owner;
   if (!owner) throw fail(404, 'not_found', targetType === 'post' ? 'No such post.' : 'No such account.');
   if (owner === me.id) throw fail(400, 'own_content', 'You cannot report your own posts or account.');

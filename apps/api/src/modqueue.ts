@@ -3,6 +3,8 @@ import type { AppEnv } from './env';
 import { requireAuth } from './auth';
 import { fail, originOf, readJson } from './http';
 import { isAdmin } from './roles';
+import { parseRuleAndReason, removePostAsMod } from './modlog';
+import { FLAG_REASONS } from './flags';
 
 const ACTIONS = { resolve: 'resolved', dismiss: 'dismissed' } as const;
 const OPEN_REPORT = `r.status IN ('new', 'sent', 'filing')`;
@@ -46,8 +48,16 @@ modQueueRoutes.get('/v1/mod/queue', requireAuth, requireMod, async (c) => {
 modQueueRoutes.post('/v1/mod/queue/:kind/:id', requireAuth, requireMod, async (c) => {
   const kind = c.req.param('kind');
   if (kind !== 'report' && kind !== 'flag') throw fail(404, 'not_found', 'No such queue item.');
-  const action = (await readJson(c)).action;
-  if (typeof action !== 'string' || !(action in ACTIONS)) throw fail(400, 'bad_action', 'Action must be resolve or dismiss.');
+  const body = await readJson(c);
+  const action = body.action;
+  if (action === 'remove') {
+    if (kind !== 'flag') throw fail(400, 'bad_action', 'Only a flagged post can be removed.');
+    const { rule, reason } = parseRuleAndReason(body, FLAG_REASONS);
+    const u = c.get('user');
+    const { id, now } = await removePostAsMod(c.env, { id: u.id, role: u.role === 'mod' ? 'mod' : 'admin' }, c.req.param('id'), rule, reason);
+    return c.json({ item: { kind, id: c.req.param('id'), status: 'resolved', resolvedBy: u.id, resolvedAt: now }, modActionId: id });
+  }
+  if (typeof action !== 'string' || !(action in ACTIONS)) throw fail(400, 'bad_action', 'Action must be resolve, dismiss or remove.');
   const status = ACTIONS[action as keyof typeof ACTIONS];
   const now = Date.now();
   const me = c.get('user').id;

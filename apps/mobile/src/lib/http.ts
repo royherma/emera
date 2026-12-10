@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import { ApiError, Backend, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, PostProof, SpottedCopy } from "./types";
+import { ApiError, Backend, FeedRule, Earnings, Fund, FundCards, FundStatement, Sponsor, Comment, Media, Notification, PickedFile, Post, User, UserPage, Channel, ChatMessage, ChatPage, ChatRoomRef, DmThread, ImportItem, ImportSource, ChatSettings, DmWith, FoundCopy, Takedown, TakedownPreview, CopyReport, ModAction, PostProof, SpottedCopy, Suggestion } from "./types";
 
 let token: string | null = null;
 export const setToken = (t: string | null) => {
@@ -38,6 +38,10 @@ export const http: Backend = {
   setRole: async (handle, role) => (await send<{ user: User }>("PUT", `/v1/admin/users/${encodeURIComponent(handle)}/role`, { role })).user,
   logout: async () => void (await send("POST", "/v1/auth/logout")),
   deleteAccount: async () => void (await send("DELETE", "/v1/me")),
+  exportData: async () => {
+    const doc = await send<{ exportedAt: string; profile: { handle: string | null } }>("GET", "/v1/me/export");
+    return { filename: `emera-${doc.profile.handle ?? "me"}-${doc.exportedAt.slice(0, 10)}.json`, json: JSON.stringify(doc, null, 2) };
+  },
   feed: async (cursor, mode) => {
     const q = new URLSearchParams();
     if (cursor) q.set("cursor", cursor);
@@ -46,7 +50,13 @@ export const http: Backend = {
     const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/feed${qs ? `?${qs}` : ""}`);
     return { posts: r.posts, cursor: r.cursor ?? null };
   },
+  tag: async (tag, cursor) => {
+    const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/tags/${encodeURIComponent(tag)}${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { posts: r.posts, cursor: r.cursor ?? null };
+  },
   post: async (id) => (await send<{ post: Post }>("GET", `/v1/posts/${encodeURIComponent(id)}`)).post,
+  updatePost: async (id, caption) => (await send<{ post: Post }>("PATCH", `/v1/posts/${encodeURIComponent(id)}`, { caption })).post,
+  setPostLabels: async (id, labels) => (await send<{ post: Post }>("PATCH", `/v1/posts/${encodeURIComponent(id)}/labels`, labels)).post,
   deletePost: async (id) => void (await send("DELETE", `/v1/posts/${encodeURIComponent(id)}`)),
   profile: async (handle, cursor) => {
     const r = await send<{ user: User; posts: Post[]; cursor?: string | null }>("GET", `/v1/users/${encodeURIComponent(handle)}${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
@@ -86,6 +96,8 @@ export const http: Backend = {
     return (await call("POST", `${target}/complete`, JSON.stringify({ parts }), "application/json")).media as Media;
   },
   createPost: async (input) => (await send<{ post: Post }>("POST", "/v1/posts", input)).post,
+  drafts: async () => (await send<{ posts: Post[] }>("GET", "/v1/me/drafts")).posts,
+  publishDraft: async (id, caption) => (await send<{ post: Post }>("POST", `/v1/posts/${encodeURIComponent(id)}/publish`, caption === undefined ? {} : { caption })).post,
   listInvites: () => send("GET", "/v1/invites"),
   createInvite: (maxUses) => send("POST", "/v1/invites", maxUses ? { maxUses } : {}),
   report: async (input) => (await send<{ report: { id: string } }>("POST", "/v1/reports", input)).report,
@@ -105,6 +117,13 @@ export const http: Backend = {
   reports: async () => (await send<{ reports: CopyReport[] }>("GET", "/v1/reports")).reports,
   modReports: async () => (await send<{ reports: CopyReport[] }>("GET", "/v1/mod/reports")).reports,
   setReportStatus: async (id, status) => (await send<{ report: CopyReport }>("PATCH", `/v1/mod/reports/${encodeURIComponent(id)}`, { status })).report,
+  suggestions: async () => (await send<{ users: Suggestion[] }>("GET", "/v1/suggestions")).users,
+  modLog: async (cursor) => {
+    const r = await send<{ actions: ModAction[]; cursor?: string | null }>("GET", `/v1/mod/log${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { actions: r.actions, cursor: r.cursor ?? null };
+  },
+  modAction: async (id) => send<{ action: ModAction; canAppeal: boolean }>("GET", `/v1/mod/actions/${encodeURIComponent(id)}`),
+  appealModAction: async (id, text) => void (await send("POST", `/v1/mod/actions/${encodeURIComponent(id)}/appeal`, { text })),
   follow: async (handle) => (await send<{ user: User }>("POST", `/v1/follows/${encodeURIComponent(handle)}`)).user,
   unfollow: async (handle) => (await send<{ user: User }>("DELETE", `/v1/follows/${encodeURIComponent(handle)}`)).user,
   followers: async (handle, cursor) => userPage(await send("GET", `/v1/users/${encodeURIComponent(handle)}/followers${pageQuery(cursor)}`)),
@@ -116,7 +135,15 @@ export const http: Backend = {
   blocks: async (cursor) => userPage(await send("GET", `/v1/me/blocks${pageQuery(cursor)}`)),
   mutes: async (cursor) => userPage(await send("GET", `/v1/me/mutes${pageQuery(cursor)}`)),
   like: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/like`),
+  save: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/save`),
+  unsave: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/save`),
+  saved: async (cursor) => {
+    const r = await send<{ posts: Post[]; cursor?: string | null }>("GET", `/v1/me/saved${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+    return { posts: r.posts, cursor: r.cursor ?? null };
+  },
   unlike: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/like`),
+  repost: (postId) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/repost`),
+  unrepost: (postId) => send("DELETE", `/v1/posts/${encodeURIComponent(postId)}/repost`),
   view: (postId, device) => send("POST", `/v1/posts/${encodeURIComponent(postId)}/view`, { device }),
   views: (postId) => send("GET", `/v1/posts/${encodeURIComponent(postId)}/views`),
   comments: async (postId, cursor) => {
@@ -137,6 +164,7 @@ export const http: Backend = {
   },
   updateProfile: async (input) => (await send<{ user: User }>("PATCH", "/v1/me", input)).user,
   flag: async (input) => void (await send("POST", "/v1/flags", input)),
+  feedRules: async () => (await send<{ rules: FeedRule[] }>("GET", "/v1/feed/rules")).rules,
   fund: async () => {
     try {
       const r = await send<{ banners?: Sponsor[]; feedCards?: FundCards["feedCards"] }>("GET", "/v1/fund");

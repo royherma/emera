@@ -1,3 +1,4 @@
+import { RichText } from "@/components/RichText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -127,7 +128,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
   const { inner, wide, height } = useLayout();
   const [index, setIndex] = useState(0);
   const pager = useRef<any>(null);
-  const menu = usePostMenu(onDeleted);
+  const menu = usePostMenu(onDeleted, onChange);
   const watchRef = useWatchTime(post);
   const first = post?.media[0];
   const { width: mediaW, height: mediaH } = fitBox(aspect(first, FULL), { width: wide ? inner - 360 - space[6] - BACK_GUTTER : inner, height: wide ? height - 100 : height - 200 });
@@ -150,7 +151,7 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
                 onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / mediaW))}
               >
                 {post.media.map((m) => (
-                  <MediaFull key={m.id} media={m} style={{ width: mediaW, height: mediaH }} onWatched={() => watched(post.id)} />
+                  <MediaFull key={m.id} media={m} style={{ width: mediaW, height: mediaH }} onWatched={() => watched(post.id)} sensitive={post.labels.sensitive} />
                 ))}
               </ScrollView>
               <View style={{ position: "absolute", left: 12, top: 12 }}>
@@ -185,13 +186,13 @@ function PostItem({ post, onChange, onDeleted, protect }: { post: Post | null; o
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
                   <Text style={[type.name, { fontSize: 15, color: c.ink }]}>{post.author.displayName}</Text>
-                  <RoleBadge role={post.author.role} />
+                  <RoleBadge role={post.author.role} automated={post.author.automated} />
                 </View>
-                <Text style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}</Text>
+                <Text style={[type.meta, { color: c.ink3 }]}>@{post.author.handle} · {timeAgo(post.createdAt)}{post.editedAt ? " · Edited" : ""}{post.labels.aiMade ? " · Made with AI" : ""}</Text>
               </View>
               <IconButton icon="dots" label="More" filled={false} tint={c.ink2} onPress={() => menu(post)} />
             </Pressable>
-            {post.caption ? <Text style={[type.title, { fontFamily: type.body.fontFamily, fontSize: 17, lineHeight: 25, letterSpacing: 0, color: c.ink }]}>{post.caption}</Text> : null}
+            {post.caption ? <RichText text={post.caption} style={[type.title, { fontFamily: type.body.fontFamily, fontSize: 17, lineHeight: 25, letterSpacing: 0, color: c.ink }]} /> : null}
             <EngageBar post={post} />
             {post.author.category ? <CategoryTag label={post.author.category} color={creatorColors(post.author.handle).from} /> : null}
             {proof && (

@@ -34,7 +34,7 @@ export function parseHttpUrl(raw: unknown): string | null {
 }
 
 export async function createReport(env: Env, me: UserRow, postId: string, url: string, note: string): Promise<string> {
-  const post = await env.DB.prepare('SELECT id, user_id FROM posts WHERE id = ?').bind(postId).first<{ id: string; user_id: string }>();
+  const post = await env.DB.prepare('SELECT id, user_id FROM posts WHERE id = ? AND draft = 0').bind(postId).first<{ id: string; user_id: string }>();
   if (!post) throw fail(404, 'not_found', 'No such post.');
   if (post.user_id !== me.id) throw fail(403, 'forbidden', 'You can only report copies of your own posts.');
   const id = newId(10);

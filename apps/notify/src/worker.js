@@ -347,8 +347,8 @@ async function sendUser(env, r) {
 async function sendPost(env, r) {
   const user = await env.API_DB.prepare("SELECT email, handle FROM users WHERE id = ?").bind(r.user_id).first();
   const { results: media } = await env.API_DB.prepare("SELECT kind, COUNT(*) AS n FROM media WHERE post_id = ? GROUP BY kind").bind(r.id).all();
-  const mine = await env.API_DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND created_at <= ?").bind(r.user_id, r.created_at).first();
-  const total = await env.API_DB.prepare("SELECT COUNT(*) AS n FROM posts").first();
+  const mine = await env.API_DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE draft = 0 AND user_id = ? AND created_at <= ?").bind(r.user_id, r.created_at).first();
+  const total = await env.API_DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE draft = 0").first();
   await slack(env, {
     icon: "🖼️",
     title: mine?.n === 1 ? "First post" : "New post",
@@ -406,7 +406,7 @@ export const FEEDS = [
     ready: (r, now) => !!r.handle || now - r.created_at > 10 * MIN,
     send: sendUser,
   },
-  { key: "posts", db: "API_DB", sql: "SELECT id, user_id, caption, created_at, created_at AS cursor FROM posts WHERE created_at > ? ORDER BY created_at LIMIT 20", max: "SELECT COALESCE(MAX(created_at), 0) AS m FROM posts", send: sendPost },
+  { key: "posts", db: "API_DB", sql: "SELECT id, user_id, caption, created_at, created_at AS cursor FROM posts WHERE draft = 0 AND created_at > ? ORDER BY created_at LIMIT 20", max: "SELECT COALESCE(MAX(created_at), 0) AS m FROM posts WHERE draft = 0", send: sendPost },
   { key: "reports", db: "API_DB", sql: "SELECT *, created_at AS cursor FROM reports WHERE created_at > ? ORDER BY created_at LIMIT 20", max: "SELECT COALESCE(MAX(created_at), 0) AS m FROM reports", send: sendReport },
   {
     key: "paid", db: "API_DB",

@@ -1,3 +1,4 @@
+import { RichText } from "./RichText";
 import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -28,9 +29,9 @@ function Item({ comment, small, canDelete, onReply, onDelete }: { comment: Comme
       </Pressable>
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[type.meta, { color: c.ink3 }]}>
-          <Text style={[type.name, { color: c.ink }]}>{comment.author.displayName}</Text>{comment.author.role ? <>{" "}<RoleBadge role={comment.author.role} /></> : null} @{comment.author.handle} · {timeAgo(comment.createdAt)}
+          <Text style={[type.name, { color: c.ink }]}>{comment.author.displayName}</Text>{comment.author.role || comment.author.automated ? <>{" "}<RoleBadge role={comment.author.role} automated={comment.author.automated} /></> : null} @{comment.author.handle} · {timeAgo(comment.createdAt)}
         </Text>
-        <Text style={[type.bodySm, { color: c.ink }]}>{comment.body}</Text>
+        <RichText text={comment.body} style={[type.bodySm, { color: c.ink }]} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: space[3], minHeight: 28 }}>
           {onReply && (
             <Pressable accessibilityRole="button" accessibilityLabel={`Reply to ${comment.author.displayName}`} onPress={onReply} hitSlop={8}>

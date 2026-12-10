@@ -1,6 +1,6 @@
 import brand from "./brand";
 import { PUBLIC_ORIGIN } from "./config";
-import { ApiError, Backend, FoundCopy, Takedown, TakedownPreview, Comment, CopyReport, FeedMode, ImportSource, Invite, Media, Notification, PickedFile, Post, PostProof, ProtectPlan, ReportStatus, User, UserPage, SpottedCopy } from "./types";
+import { ApiError, Backend, FoundCopy, Takedown, TakedownPreview, Comment, CopyReport, FeedMode, ImportSource, Invite, ModAction, Media, Notification, PickedFile, Post, PostProof, ProtectPlan, ReportStatus, User, UserPage, SpottedCopy } from "./types";
 import { HANDLE_RE } from "./format";
 import { makeMockChat } from "./mockChat";
 import { mockEarnings, mockFund, mockFundMonth, mockWatch } from "./fundMock";
@@ -41,15 +41,15 @@ const seeds: Seed[] = [
   ["ila_makes", "Madder root, indigo and a lot of patience.", 1, 1, 520],
   ["odd_type", "Lowercase g, version nine. The ear finally sits right.", 4, 3, 700],
   ["bram", "Walnut stool, oiled this morning. Joined without a single screw.", 3, 4, 910],
-  ["mina", "Market stairs, golden hour.", 4, 5, 1200],
+  ["mina", "Market stairs, golden hour. #goldenhour", 4, 5, 1200],
   ["tamsin", "Sketchbook spread, fresh out of the studio.", 4, 3, 1500],
   ["koji", "Behind the scenes: the rooftop scene.", 1, 1, 1800, "video"],
   ["jonas_w", "Salt-fired bowls, drying.", 4, 5, 2200],
   ["noor", "Morning render test. Soft shadows are finally working.", 3, 4, 2800],
-  ["ila_makes", "Woven sample for the autumn series.", 4, 5, 3300],
+  ["ila_makes", "Woven sample for the autumn series. #weaving", 4, 5, 3300],
   ["bram", "The tree it came from, a year ago.", 4, 3, 4100],
   ["odd_type", "Specimen sheet, first proof.", 3, 4, 5000],
-  ["mina", "Blue hour from the ferry.", 1, 1, 6100],
+  ["mina", "Blue hour from the ferry. #goldenhour with @mina", 1, 1, 6100],
   ["tamsin", "Cover study for a children's book.", 4, 5, 7200],
   ["koji", "Rooftop at dusk, one take on the phone.", 9, 16, 30, "video"],
 ];
@@ -85,7 +85,9 @@ const posts: Post[] = seeds.map(([handle, caption, w, h, ago, kind], i) => {
     likeCount: 0,
     commentCount: 0,
     viewCount: 0,
-    viewer: { liked: false },
+    repostCount: 0,
+    viewer: { liked: false, saved: false, reposted: false },
+    labels: { aiMade: false, sensitive: false },
     media: [makeMedia(handle, w * 400, h * 400, photoFor[id] ? "image" : (kind ?? "image"), photoFor[id] ? `mock:photo/${photoFor[id]}` : `mock:art/${id}`, createdAt)],
   };
 });
@@ -159,11 +161,13 @@ const pageOf = (handles: string[], cursor?: string | null): UserPage => {
 };
 
 const likes = new Map<string, Set<string>>();
+const saves = new Map<string, Map<string, number>>();
+const reposts = new Map<string, Map<string, number>>();
 const views = new Map<string, Map<string, number>>();
 const plays = new Map<string, number>();
 const VIEW_RULE = "A view is one signed-in person who watched at least 2 seconds with half the video on screen. Each person counts once and the maker's own plays don't count. Watching again a minute or more later adds a play to that person's row, not a view.";
 const comments: { id: string; postId: string; parentId: string | null; userId: string; body: string; createdAt: string }[] = [];
-const notes: { id: string; kind: Notification["kind"]; actor: string; count: number; postId: string | null; commentId: string | null; createdAt: string; read: boolean }[] = [];
+const notes: { id: string; kind: Notification["kind"]; actor: string; count: number; postId: string | null; commentId: string | null; modActionId?: string; createdAt: string; read: boolean }[] = [];
 const COMMENT_MAX = 500;
 
 const seedLikes: [number, string[]][] = [
@@ -191,7 +195,7 @@ seedComments.forEach(([i, handle, body, ago, parentId], n) => {
 
 const view = (p: Post): Post => {
   const me = token ? sessions.get(token) : undefined;
-  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, viewer: { liked: !!me && !!likes.get(p.id)?.has(me) } };
+  return { ...p, likeCount: likes.get(p.id)?.size ?? 0, viewCount: views.get(p.id)?.size ?? 0, commentCount: comments.filter((c) => c.postId === p.id).length, repostCount: reposts.get(p.id)?.size ?? 0, viewer: { liked: !!me && !!likes.get(p.id)?.has(me), saved: !!me && !!saves.get(me)?.has(p.id), reposted: !!me && !!reposts.get(p.id)?.has(me) } };
 };
 
 const userById = (id: string) => [...users.values()].find((u) => u.id === id)!;
@@ -212,8 +216,15 @@ pushNote("like", "jonas_w", posts[0].id, null, 12, 3);
 pushNote("comment", "tamsin", posts[0].id, "c_3", 35);
 pushNote("reply", "jonas_w", posts[0].id, "c_5", 25);
 pushNote("like", "noor", posts[8].id, null, 180, 2);
+pushNote("mention", "tamsin", posts[0].id, null, 50);
 pushNote("follow", "ila_makes", null, null, 900);
 pushNote("follow", "koji", null, null, 300);
+const mockActions: ModAction[] = [
+  { id: "ma_1", action: "remove_post", targetKind: "post", target: "a post by @koji", rule: "spam", reason: "Repeated promotional links in the caption.", moderator: "mod", createdAt: iso(2600), appealOf: null, appeal: null },
+  { id: "ma_2", action: "remove_post", targetKind: "post", target: "a post by @noor", rule: "impersonation", reason: "Posted as another creator without saying so.", moderator: "mod", createdAt: iso(5200), appealOf: null, appeal: { status: "upheld", decidedAt: iso(4800) } },
+  { id: "ma_3", action: "appeal_upheld", targetKind: "post", target: "a post by @noor", rule: "impersonation", reason: "The proof of origin points to a different author.", moderator: "mod", createdAt: iso(4800), appealOf: "ma_2", appeal: null },
+];
+notes.push({ id: "n_mod", kind: "mod_action", actor: "koji", count: 1, postId: null, commentId: null, modActionId: "ma_1", createdAt: iso(2600), read: false });
 
 const noteView = (n: (typeof notes)[number]): Notification => {
   const post = n.postId ? posts.find((p) => p.id === n.postId) : undefined;
@@ -225,7 +236,8 @@ const noteView = (n: (typeof notes)[number]): Notification => {
     postId: n.postId,
     thumbUrl: post ? post.media[0].url : null,
     commentId: n.commentId,
-    preview: n.commentId ? (comments.find((c) => c.id === n.commentId)?.body ?? null) : null,
+    modActionId: n.modActionId ?? null,
+    preview: n.modActionId ? (mockActions.find((a) => a.id === n.modActionId)?.reason ?? null) : n.commentId ? (comments.find((c) => c.id === n.commentId)?.body ?? null) : null,
     createdAt: n.createdAt,
     read: n.read,
   };
@@ -303,6 +315,21 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     if (token) sessions.delete(token);
     token = null;
   },
+  async exportData() {
+    const id = token ? sessions.get(token) : undefined;
+    const me = [...users.values()].find((u) => u.id === id);
+    const mine = posts.filter((p) => p.author.id === id);
+    const exportedAt = new Date().toISOString();
+    const doc = {
+      format: "emera-export",
+      version: 1,
+      exportedAt,
+      profile: { handle: me?.handle ?? null, displayName: me?.displayName ?? "", bio: me?.bio ?? "" },
+      posts: mine.map((p) => ({ id: p.id, caption: p.caption, createdAt: p.createdAt, url: p.url, media: p.media.map((m) => ({ url: m.url, alt: m.alt, kind: m.kind })) })),
+      comments: [], likes: [], following: [], followers: [], blocks: [], mutes: [], messages: [],
+    };
+    return { filename: `emera-${me?.handle ?? "me"}-${exportedAt.slice(0, 10)}.json`, json: JSON.stringify(doc, null, 2) };
+  },
   async deleteAccount() {
     const id = token ? sessions.get(token) : undefined;
     if (id) {
@@ -315,47 +342,103 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
   async feed(cursor, mode?: FeedMode) {
     await wait();
     const me = token && sessions.has(token) ? meHandle() : null;
+    const sharer = (p: Post) => {
+      if (mode !== "following" || !me) return null;
+      const hit = [...(reposts.get(p.id) ?? [])]
+        .map(([id, at]) => ({ u: userById(id), at }))
+        .filter(({ u }) => u && edges.has(pairOf(me, u.handle)) && !blocked.has(u.handle) && !muted.has(u.handle))
+        .sort((a, b) => b.at - a.at)[0];
+      return hit ?? null;
+    };
+    const when = (p: Post) => Math.max(edges.has(pairOf(me ?? "", handleOf(p.author))) ? +new Date(p.createdAt) : 0, sharer(p)?.at ?? 0);
     const all = sorted().filter((p) => {
       const h = handleOf(p.author);
       if (me && (blocked.has(h) || muted.has(h))) return false;
-      return mode === "following" ? !!me && edges.has(pairOf(me, h)) : true;
+      return mode === "following" ? !!me && (edges.has(pairOf(me, h)) || !!sharer(p)) : true;
     });
+    if (mode === "following") all.sort((a, b) => when(b) - when(a));
     const start = cursor ? Number(cursor) : 0;
-    const page = all.slice(start, start + 20).map(view);
+    const page = all.slice(start, start + 20).map((p) => {
+      const s = sharer(p);
+      const own = edges.has(pairOf(me ?? "", handleOf(p.author))) ? +new Date(p.createdAt) : 0;
+      return s && s.at > own ? { ...view(p), repostedBy: { handle: s.u.handle, name: s.u.displayName } } : view(p);
+    }).map((p) => ({ ...p, why: mode === "following" ? { rule: "following", text: `You follow @${p.author.handle}` } : { rule: "newest", text: "Newest posts from everyone, in time order. Nothing is boosted or paid" } }));
     return { posts: page, cursor: start + 20 < all.length ? String(start + 20) : null };
+  },
+  async tag(tag, cursor) {
+    await wait();
+    const me = token && sessions.has(token) ? meHandle() : null;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_&#/])#${tag.toLowerCase()}(?![\\p{L}\\p{N}_])`, "iu");
+    const all = sorted().filter((p) => re.test(p.caption) && !(me && (blocked.has(handleOf(p.author)) || muted.has(handleOf(p.author)))));
+    const start = cursor ? Number(cursor) : 0;
+    return { posts: all.slice(start, start + 20).map(view), cursor: start + 20 < all.length ? String(start + 20) : null };
   },
   async post(id) {
     await wait(150);
-    const p = posts.find((x) => x.id === id);
+    const p = posts.find((x) => x.id === id) ?? drafts.find((x) => x.id === id && x.author.id === current().id);
     if (!p) throw new ApiError("not_found", "That post isn't here anymore.");
+    return view(p);
+  },
+  async updatePost(id, caption) {
+    await wait();
+    const me = current();
+    const p = posts.find((x) => x.id === id);
+    if (!p || p.author.id !== me.id) throw new ApiError("not_found", "That post isn't here anymore.");
+    if (caption.length > 2200) throw new ApiError("bad_caption", "Captions can be up to 2200 characters.");
+    p.caption = caption.trim();
+    p.editedAt = new Date().toISOString();
+    return view(p);
+  },
+  async setPostLabels(id, labels) {
+    await wait();
+    const me = current();
+    const p = posts.find((x) => x.id === id);
+    if (!p || p.author.id !== me.id) throw new ApiError("not_found", "That post isn't here anymore.");
+    p.labels = { aiMade: labels.aiMade ?? p.labels.aiMade, sensitive: labels.sensitive ?? p.labels.sensitive };
     return view(p);
   },
   async deletePost(id) {
     await wait();
     const me = current();
-    const i = posts.findIndex((p) => p.id === id);
-    if (i < 0 || posts[i].author.id !== me.id) throw new ApiError("forbidden", "You can only delete your own posts.");
-    posts.splice(i, 1);
+    const list = posts.some((p) => p.id === id) ? posts : drafts;
+    const i = list.findIndex((p) => p.id === id);
+    if (i < 0 || list[i].author.id !== me.id) throw new ApiError("forbidden", "You can only delete your own posts.");
+    list.splice(i, 1);
   },
   async profile(handle) {
     await wait();
     const user = users.get(handle.toLowerCase());
     if (!user) throw new ApiError("not_found", `Nobody here goes by @${handle}.`);
-    return { user: decorate(user), posts: sorted().filter((p) => p.author.handle === user.handle).map(view), cursor: null };
+    return { user: decorate(user), posts: sorted().filter((p) => p.author.handle === user.handle).map(view).map((p) => ({ ...p, why: { rule: "profile", text: `On @${user.handle}'s page` } })), cursor: null };
   },
   async uploadMedia(file: PickedFile) {
     await wait(500);
     const me = current();
     return makeMedia(me.handle, file.width || 1200, file.height || 1200, file.kind, file.uri, new Date().toISOString(), file.mimeType);
   },
-  async createPost({ mediaIds, caption, alt }) {
+  async drafts() {
+    await wait();
+    const me = current();
+    return drafts.filter((d) => d.author.id === me.id).map(view);
+  },
+  async publishDraft(id, caption) {
+    await wait();
+    const me = current();
+    const i = drafts.findIndex((d) => d.id === id && d.author.id === me.id);
+    if (i < 0) throw new ApiError("not_found", "That draft isn't here anymore.");
+    const [post] = drafts.splice(i, 1);
+    const live: Post = { ...post, caption: caption === undefined ? post.caption : caption.trim(), createdAt: new Date().toISOString() };
+    posts.unshift(live);
+    return view(live);
+  },
+  async createPost({ mediaIds, caption, alt, aiMade, sensitive, draft }) {
     await wait();
     const me = current();
     const id = `p_${++counter}`;
     const media = pending.filter((m) => mediaIds.includes(m.id)).map((m) => ({ ...m, alt: alt?.[m.id]?.trim() ?? "" }));
     if (!media.length) throw new ApiError("bad_request", "Add at least one photo or video.");
-    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, viewer: { liked: false } };
-    posts.unshift(post);
+    const post: Post = { id, author: me, caption: caption.trim(), media, createdAt: new Date().toISOString(), url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false }, labels: { aiMade: !!aiMade, sensitive: !!sensitive } };
+    (draft ? drafts : posts).unshift(post);
     return view(post);
   },
   async listInvites() {
@@ -478,9 +561,11 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const imp = mockImported[postId];
     return {
       postId,
-      author: { handle: p.author.handle, displayName: p.author.displayName, role: p.author.role ?? null, verifiedBy: "email" },
+      author: { handle: p.author.handle, displayName: p.author.displayName, role: p.author.role ?? null, verifiedBy: "email", automated: !!p.author.automated },
+      via: p.via ?? "app",
       firstPostedAt: p.media[0].proof.signedAt,
       files: { total: p.media.length, intact: p.media.length },
+      aiMade: p.labels.aiMade,
       imported: imp ? { from: imp.from, link: imp.link, originalDate: p.createdAt } : null,
     };
   },
@@ -501,6 +586,38 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     if (!r) throw new ApiError("not_found", "No such report.");
     r.report = { ...r.report, status, updatedAt: new Date().toISOString() };
     return { ...r.report, reporter: r.reporter };
+  },
+  async suggestions() {
+    await wait();
+    const me = meHandle();
+    const mine = [...edges].filter((e) => e.startsWith(`${me}>`)).map((e) => e.split(">")[1]);
+    const rows = [...users.values()]
+      .filter((u) => u.handle && u.handle !== me && !edges.has(pairOf(me, u.handle)) && !blocked.has(u.handle) && !muted.has(u.handle))
+      .map((u) => {
+        const via = mine.filter((h) => edges.has(pairOf(h, u.handle)));
+        return { u, via };
+      })
+      .sort((a, b) => b.via.length - a.via.length || a.u.handle.localeCompare(b.u.handle))
+      .slice(0, 20);
+    return rows.map(({ u, via }) => ({ ...decorate(u), reason: via.length ? `Followed by @${via[0]}${via.length > 1 ? ` and ${via.length - 1} other${via.length > 2 ? "s" : ""}` : ""}` : "Posting this week" }));
+  },
+  async modLog() {
+    await wait(160);
+    return { actions: [...mockActions].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)), cursor: null };
+  },
+  async modAction(id: string) {
+    await wait(120);
+    const action = mockActions.find((a) => a.id === id);
+    if (!action) throw new ApiError("not_found", "No such action.");
+    return { action, canAppeal: !action.appeal && !action.appealOf };
+  },
+  async appealModAction(id: string, text: string) {
+    await wait(200);
+    const action = mockActions.find((a) => a.id === id);
+    if (!action) throw new ApiError("not_found", "No such action.");
+    if (action.appeal) throw new ApiError("already_appealed", "You already appealed this action.");
+    if (text.trim().length < 3) throw new ApiError("bad_text", "Tell us why in a few words.");
+    action.appeal = { status: "open", decidedAt: null };
   },
   async follow(handle) {
     await wait(160);
@@ -575,6 +692,45 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     set?.delete(me.id);
     return { liked: false, likeCount: set?.size ?? 0 };
   },
+  async save(postId) {
+    await wait(120);
+    const me = current();
+    if (!posts.some((p) => p.id === postId)) throw new ApiError("not_found", "That post isn't here anymore.");
+    const mine = saves.get(me.id) ?? new Map<string, number>();
+    if (!mine.has(postId)) mine.set(postId, Date.now());
+    saves.set(me.id, mine);
+    return { saved: true };
+  },
+  async unsave(postId) {
+    await wait(120);
+    saves.get(current().id)?.delete(postId);
+    return { saved: false };
+  },
+  async saved(cursor) {
+    await wait();
+    const me = current();
+    const mine = [...(saves.get(me.id) ?? [])].sort((a, b) => b[1] - a[1]).map(([id]) => posts.find((p) => p.id === id)).filter((p): p is Post => !!p && !blocked.has(handleOf(p.author)));
+    const start = cursor ? Number(cursor) : 0;
+    return { posts: mine.slice(start, start + 24).map(view), cursor: start + 24 < mine.length ? String(start + 24) : null };
+  },
+  async repost(postId) {
+    await wait(120);
+    const me = current();
+    const post = posts.find((p) => p.id === postId);
+    if (!post) throw new ApiError("not_found", "That post isn't here anymore.");
+    if (post.author.id === me.id) throw new ApiError("own_post", "You can't repost your own post.");
+    const map = reposts.get(postId) ?? new Map<string, number>();
+    if (!map.has(me.id)) map.set(me.id, Date.now());
+    reposts.set(postId, map);
+    return { reposted: true, repostCount: map.size };
+  },
+  async unrepost(postId) {
+    await wait(120);
+    const me = current();
+    const map = reposts.get(postId);
+    map?.delete(me.id);
+    return { reposted: false, repostCount: map?.size ?? 0 };
+  },
   async view(postId) {
     await wait(60);
     const me = current();
@@ -642,7 +798,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const hit = (text: string) => words.every((w) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).some((t) => t.startsWith(w)));
     if (!words.length) return { users: [], posts: [], cursor: null };
     if (kind === "people") return { users: [...users.values()].filter((u) => u.handle && hit(`${u.handle} ${u.displayName} ${u.bio}`)), posts: [], cursor: null };
-    return { users: [], posts: sorted().filter((p) => hit(`${p.caption} ${p.media.map((m) => m.alt ?? "").join(" ")}`)), cursor: null };
+    return { users: [], posts: sorted().filter((p) => hit(`${p.caption} ${p.media.map((m) => m.alt ?? "").join(" ")}`)).map((p) => ({ ...p, why: { rule: "search", text: `Matches your search for "${q.trim()}"` } })), cursor: null };
   },
   async updateProfile(input) {
     await wait();
@@ -656,7 +812,9 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       bio: input.bio === undefined ? me.bio : input.bio.trim(),
       links: input.links ?? me.links,
       avatarUrl: avatar,
+      automated: input.automated ?? me.automated,
     });
+    posts.forEach((p) => { if (p.author.id === me.id) p.author = { ...p.author, automated: me.automated }; });
     return me;
   },
   async importPreview(from) {
@@ -682,7 +840,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
       if (imported.has(it.id)) continue;
       const src = posts.find((p) => `mock:${p.id}` === it.id)!;
       const id = `p_${++counter}`;
-      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, viewer: { liked: false } });
+      posts.unshift({ ...src, id, author: me, url: `${PUBLIC_ORIGIN}/p/${id}`, likeCount: 0, commentCount: 0, repostCount: 0, viewer: { liked: false, saved: false, reposted: false } });
       imported.add(it.id);
       n++;
     }
@@ -715,6 +873,12 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
     const own = targetType === "post" ? posts.find((p) => p.id === targetId)?.author.id === me.id : targetId === me.id;
     if (own) throw new ApiError("own_content", "You cannot report your own posts or account.");
   },
+  feedRules: async () => [
+    { id: "following", template: "You follow @{handle}", source: "https://github.com/royherma/emera/blob/main/apps/api/src/viewer.ts", emittedBy: "api" },
+    { id: "newest", template: "Newest posts from everyone, in time order. Nothing is boosted or paid", source: "https://github.com/royherma/emera/blob/main/apps/api/src/posts.ts", emittedBy: "api" },
+    { id: "search", template: 'Matches your search for "{q}"', source: "https://github.com/royherma/emera/blob/main/apps/api/src/search.ts", emittedBy: "api" },
+    { id: "profile", template: "On @{handle}'s page", source: "https://github.com/royherma/emera/blob/main/apps/api/src/posts.ts", emittedBy: "api" },
+  ],
   fund: async () => ({
     banners: [{ name: "Quillfern Paper", url: null, line: "Paper for people who draw" }],
     feedCards: { on: false, posts: 0, needed: 0, every: 8 },
@@ -741,6 +905,7 @@ export const mock: Backend & { _setToken: (t: string | null) => void; _demoSessi
 };
 
 const pending: Media[] = [];
+const drafts: Post[] = [];
 const imported = new Set<string>();
 const MOCK_AUTH_TEXT = [
   "I have a good faith belief that the use of my work at the web addresses I report is not authorized by me, my agent, or the law.",
