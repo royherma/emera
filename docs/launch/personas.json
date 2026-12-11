@@ -1,0 +1,635 @@
+{
+  "note": "Who Emera protects. how: watch = open-web scan can find it (Google Lens, not inside Instagram, TikTok or Facebook); report = you or fans send the link, we file. Skipped on purpose: adult creators.",
+  "updated": "2026-12-11",
+  "groups": [
+    {
+      "slug": "creators-founders",
+      "label": "Creators and founders",
+      "hook": "Your name and face are your business. We guard both",
+      "lead": "You post in public, so anyone can copy you. Emera signs what you make and goes after the copies.",
+      "image": {
+        "file": "techguyver-reel.jpg",
+        "alt": "A creator in a yellow tie-dye shirt filming a talking-head reel",
+        "own": true
+      },
+      "threats": [
+        {
+          "id": "impersonation",
+          "line": "A fake profile with your photos DMs your followers for money"
+        },
+        {
+          "id": "reupload",
+          "line": "Your reels re-uploaded by accounts that take the views"
+        },
+        {
+          "id": "scam-ad",
+          "line": "Your face in an ad for an app or coin you never mentioned"
+        },
+        {
+          "id": "clipped-talk",
+          "line": "Your podcast clip captioned and sold as someone else's"
+        },
+        {
+          "id": "ai-clone",
+          "line": "A synthetic you, saying things you never said"
+        }
+      ],
+      "takedownProof": "Every post is signed with your name and the date at upload. A takedown notice is built from that signed original, filed as your agent, and ends in a Removed receipt.",
+      "stats": [
+        {
+          "value": "$3.5B",
+          "text": "reported lost to imposter scams in the US in 2025",
+          "source": "FTC",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+        }
+      ]
+    },
+    {
+      "slug": "brands-stores",
+      "label": "Brands and online stores",
+      "hook": "Knockoff stores and fake listings, found and taken down",
+      "lead": "A copycat store can open in an afternoon with your logo and photos. Emera watches the open web for it and files the notices.",
+      "image": {
+        "file": "kora-mug.jpg",
+        "alt": "Two ceramic coffee cups on a sunlit table",
+        "ai": true
+      },
+      "threats": [
+        {
+          "id": "clone-store",
+          "line": "A look-alike shop with your logo, your photos and your product names"
+        },
+        {
+          "id": "counterfeit",
+          "line": "Knockoffs of your product on marketplaces, using your photos"
+        },
+        {
+          "id": "scam-ad",
+          "line": "Ads that send shoppers to a fake version of your store"
+        },
+        {
+          "id": "merch-theft",
+          "line": "Your product designs printed and sold by someone else"
+        },
+        {
+          "id": "impersonation",
+          "line": "Fake social accounts answering your customers"
+        }
+      ],
+      "takedownProof": "Your product photos are signed with the date they were first published. Notices to hosts and marketplaces cite that record, and each removal comes back as a receipt.",
+      "stats": [
+        {
+          "value": "44,000+",
+          "text": "brands mimicked by one network of about 119,000 fake .shop stores",
+          "source": "Malwarebytes",
+          "url": "https://www.malwarebytes.com/blog/scams/2026/09/more-than-100000-fake-stores-are-out-to-steal-your-card-details"
+        }
+      ]
+    },
+    {
+      "slug": "doctors-coaches-pros",
+      "label": "Doctors, coaches and pros",
+      "hook": "Your credentials, your face and your voice belong to you",
+      "lead": "People trust a doctor, a coach or an adviser on sight, which is why scammers borrow them. Emera helps you prove which one is real.",
+      "image": {
+        "file": "dr-lin.jpg",
+        "alt": "A doctor in a white coat with a stethoscope speaking to the camera",
+        "ai": true
+      },
+      "threats": [
+        {
+          "id": "ai-clone",
+          "line": "A synthetic video of you recommending a supplement or a treatment"
+        },
+        {
+          "id": "clipped-talk",
+          "line": "A talk or webinar clipped and re-captioned to sell a product"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake profile or clinic page using your name and photo"
+        },
+        {
+          "id": "scam-ad",
+          "line": "Your face in an ad promising results you never promised"
+        },
+        {
+          "id": "reupload",
+          "line": "Your explainer videos re-posted with another name on them"
+        }
+      ],
+      "takedownProof": "Your real videos are signed with your name and date, so the original is provable. Reports about fakes carry that proof, and the notice ends in a Removed receipt.",
+      "stats": [
+        {
+          "value": "365,000",
+          "text": "views on one deepfake of a real academic selling supplements, before it was taken down",
+          "source": "Full Fact",
+          "url": "https://fullfact.org/health/academics-deepfaked-tiktok-wellness-nest/"
+        }
+      ]
+    },
+    {
+      "slug": "musicians",
+      "label": "Musicians",
+      "hook": "Your songs and your name, back in your hands",
+      "lead": "Your sound is easy to copy and your name is easy to borrow. Emera signs your releases and chases the copies.",
+      "image": {
+        "file": "nova-single.jpg",
+        "alt": "A singer in headphones at a studio microphone",
+        "ai": true
+      },
+      "threats": [
+        {
+          "id": "fake-release",
+          "line": "A track you never made, uploaded under your artist name"
+        },
+        {
+          "id": "reupload",
+          "line": "Your videos re-posted with your song and no credit"
+        },
+        {
+          "id": "merch-theft",
+          "line": "Your cover art and logo on merch you did not make"
+        },
+        {
+          "id": "clone-store",
+          "line": "A fake store selling your tour merch"
+        },
+        {
+          "id": "ai-clone",
+          "line": "A cloned voice singing words you never wrote"
+        }
+      ],
+      "takedownProof": "Your artwork and video are signed at upload with your name and date. Takedown notices cite the signed original, and each one ends in a receipt.",
+      "stats": [
+        {
+          "value": "~90,000",
+          "text": "fully AI-generated tracks reach Deezer every day, over half of daily uploads at the June 2026 peak",
+          "source": "Deezer",
+          "url": "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/"
+        }
+      ]
+    },
+    {
+      "slug": "public-figures",
+      "label": "Public figures and celebrities",
+      "hook": "When a fake you sells crypto, we file the report",
+      "lead": "The more people know you, the more your face is worth to a scammer. Emera keeps proof of what is really you and files the reports.",
+      "who": "Example: Mara Quill, an invented TV host",
+      "image": null,
+      "threats": [
+        {
+          "id": "scam-ad",
+          "line": "Your face in ads for crypto, miracle products and get-rich schemes"
+        },
+        {
+          "id": "ai-clone",
+          "line": "Deepfake videos of you endorsing things you never heard of"
+        },
+        {
+          "id": "impersonation",
+          "line": "Fan-club and fan-page look-alikes that ask followers for money"
+        },
+        {
+          "id": "clipped-talk",
+          "line": "Interviews clipped to look like an endorsement"
+        },
+        {
+          "id": "reupload",
+          "line": "Your appearances re-uploaded by accounts selling something"
+        }
+      ],
+      "takedownProof": "Your real posts carry a signed record of who shared them and when, so a fake has nothing to match. Reports to the host cite that record and end in a receipt.",
+      "stats": [
+        {
+          "value": "£370,000",
+          "text": "lost by one person to a crypto scam ad that used famous faces, the biggest celebrity scam loss in one bank's yearly ranking",
+          "source": "Which?",
+          "url": "https://www.which.co.uk/news/article/celebrity-investment-scams-surge-with-victims-losing-up-to-370000-aftZQ3T4Rj30"
+        }
+      ]
+    },
+    {
+      "slug": "podcasters-streamers",
+      "label": "Podcasters and streamers",
+      "hook": "Your voice is your brand. Keep it yours",
+      "lead": "Hours of your voice are public, which is all a cloning tool needs. Emera signs your episodes and files reports on the fakes.",
+      "image": {
+        "file": "voice-model.jpg",
+        "alt": "A laptop showing a glowing audio waveform",
+        "ai": true
+      },
+      "threats": [
+        {
+          "id": "ai-clone",
+          "line": "A cloned voice reading ads for products you never touched"
+        },
+        {
+          "id": "clipped-talk",
+          "line": "Episode clips re-captioned to push a product"
+        },
+        {
+          "id": "reupload",
+          "line": "Full episodes or stream highlights re-uploaded as someone else's"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake channel with your name and avatar"
+        },
+        {
+          "id": "scam-ad",
+          "line": "Your voice over an ad for a get-rich app"
+        }
+      ],
+      "takedownProof": "Your episodes and clips are signed with your name and the date at upload. Reports carry that original, and each removal ends in a receipt.",
+      "stats": [
+        {
+          "value": "1 in 10",
+          "text": "Americans surveyed have been hit by a voice clone scam",
+          "source": "McAfee, via InvestigateTV",
+          "url": "https://www.fox19.com/2026/04/20/deepfake-scams-infiltrate-social-media-voice-cloning-becomes-easier/"
+        }
+      ]
+    },
+    {
+      "slug": "fitness-wellness",
+      "label": "Fitness and wellness coaches",
+      "hook": "Stolen transformations and fake coaches, handled",
+      "lead": "Your before and after photos are your proof, and they get copied into other people's ads. Emera signs them and files the reports.",
+      "image": {
+        "file": "ringsbw.jpg",
+        "alt": "An athlete swinging on gymnastic rings on a beach",
+        "credit": "ringsbw"
+      },
+      "threats": [
+        {
+          "id": "copied-work",
+          "line": "Your client results used in someone else's ad or sales page"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake coach account selling plans in your name"
+        },
+        {
+          "id": "scam-ad",
+          "line": "Your face on a supplement ad you never agreed to"
+        },
+        {
+          "id": "reupload",
+          "line": "Your workouts re-uploaded and sold as a course"
+        },
+        {
+          "id": "ai-clone",
+          "line": "A synthetic you promoting a diet pill"
+        }
+      ],
+      "takedownProof": "Your photos and workouts are signed with your name and date at upload. Notices cite the signed original and come back as a Removed receipt.",
+      "stats": []
+    },
+    {
+      "slug": "chefs-food",
+      "label": "Chefs and food creators",
+      "hook": "Your recipes and dish photos, signed and watched",
+      "lead": "A recipe video gets copied the week it goes up. Emera signs yours and watches the open web for the copies.",
+      "image": {
+        "file": "ramen.jpg",
+        "alt": "A bowl of ramen with chopsticks beside a plate of sashimi",
+        "credit": "ramen"
+      },
+      "threats": [
+        {
+          "id": "reupload",
+          "line": "Your cooking videos re-posted without credit"
+        },
+        {
+          "id": "copied-work",
+          "line": "Your dish photos on blogs and recipe farms"
+        },
+        {
+          "id": "merch-theft",
+          "line": "Your cookbook cover or kitchen merch copied and sold"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake restaurant or chef page taking bookings in your name"
+        },
+        {
+          "id": "counterfeit",
+          "line": "Knockoff versions of your sauce or spice line"
+        }
+      ],
+      "takedownProof": "Each recipe post is signed at upload with your name and the date. Takedown notices cite it, and every removal ends in a receipt.",
+      "stats": []
+    },
+    {
+      "slug": "real-estate-agents",
+      "label": "Real estate agents",
+      "hook": "Fake listings with your photos and your name, reported",
+      "lead": "Scammers copy a real listing, lower the price and take the deposit. Emera watches for copies of your photos and files the reports.",
+      "image": null,
+      "threats": [
+        {
+          "id": "fake-listing",
+          "line": "Your listing photos on a rental ad you did not post"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake agent profile with your name and headshot"
+        },
+        {
+          "id": "clone-store",
+          "line": "A look-alike agency site collecting deposits"
+        },
+        {
+          "id": "copied-work",
+          "line": "Your property photography reused by other agents"
+        },
+        {
+          "id": "ai-clone",
+          "line": "A synthetic you on a video call asking for a transfer"
+        }
+      ],
+      "takedownProof": "Your listing photos are signed with your name and the first publish date. Reports to hosts cite the original, and each removal ends in a receipt.",
+      "stats": [
+        {
+          "value": "$275M",
+          "text": "lost to online real estate fraud in 2025, across 12,368 complaints",
+          "source": "FBI IC3, via NAR",
+          "url": "https://www.nar.realtor/magazine/real-estate-news/online-real-estate-fraud-climbed-to-275m-in-2025-fbi-says"
+        }
+      ]
+    },
+    {
+      "slug": "photographers-filmmakers",
+      "label": "Photographers and filmmakers",
+      "hook": "Every frame signed. Every copy chased",
+      "lead": "A frame travels the web in minutes. Emera signs it at upload and watches where it lands.",
+      "image": {
+        "file": "nightstreet.jpg",
+        "alt": "A quiet street at night lit by lamps",
+        "credit": "nightstreet"
+      },
+      "threats": [
+        {
+          "id": "copied-work",
+          "line": "Your photos on sites and boards with no credit"
+        },
+        {
+          "id": "merch-theft",
+          "line": "Your frames printed on posters and phone cases"
+        },
+        {
+          "id": "reupload",
+          "line": "Your films and reels re-uploaded by other accounts"
+        },
+        {
+          "id": "ai-clone",
+          "line": "AI images built to look like your signature work"
+        },
+        {
+          "id": "fake-listing",
+          "line": "Stock and marketplace listings selling your shots"
+        }
+      ],
+      "takedownProof": "Every photo carries a signed record of who made it and when. Notices cite that record and each takedown ends in a receipt.",
+      "stats": []
+    },
+    {
+      "slug": "authors-writers",
+      "label": "Authors and writers",
+      "hook": "Your name on someone else's book. We report it",
+      "lead": "Fake summaries and sham books show up days after a release. Emera keeps a signed record of the real one and files the reports.",
+      "image": null,
+      "threats": [
+        {
+          "id": "fake-books",
+          "line": "A sham book listed under your name or a blend of it"
+        },
+        {
+          "id": "fake-books",
+          "line": "An AI summary of your new release sold as the real thing"
+        },
+        {
+          "id": "copied-work",
+          "line": "Your essays copied onto content sites"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake author page collecting reader messages"
+        },
+        {
+          "id": "clipped-talk",
+          "line": "Your interviews clipped and re-captioned for someone's course"
+        }
+      ],
+      "takedownProof": "Your posts and excerpts are signed with your name and date. Reports to hosts and stores cite the signed original and end in a receipt.",
+      "stats": [
+        {
+          "value": "2 days",
+          "text": "after a release, fake summaries can already be on sale, the Authors Guild reports",
+          "source": "Authors Guild",
+          "url": "https://www.authorsguild.org/news/ai-driving-new-surge-of-sham-books-on-amazon"
+        }
+      ]
+    },
+    {
+      "slug": "designers-illustrators",
+      "label": "Designers and illustrators",
+      "hook": "Your designs on strangers' shirts. Gone",
+      "lead": "Print-on-demand shops can list your design in minutes. Emera watches the open web for it and files the notices.",
+      "image": {
+        "file": "lettering.jpg",
+        "alt": "White calligraphy lettering on a black sheet beside a pen",
+        "credit": "lettering"
+      },
+      "threats": [
+        {
+          "id": "merch-theft",
+          "line": "Your designs on shirts, mugs and prints in shops you never heard of"
+        },
+        {
+          "id": "counterfeit",
+          "line": "Fake listings of your products on marketplaces"
+        },
+        {
+          "id": "copied-work",
+          "line": "Your illustrations used on sites and boards with no credit"
+        },
+        {
+          "id": "ai-clone",
+          "line": "AI images made to copy your style and sold as yours"
+        },
+        {
+          "id": "impersonation",
+          "line": "A fake account selling prints under your name"
+        }
+      ],
+      "takedownProof": "Your work is signed with your name and date at upload. Notices cite the original, and the host's reply comes back as a Removed receipt.",
+      "stats": [
+        {
+          "value": "2,500",
+          "text": "fake listings taken down in under a year for one designer",
+          "source": "FOX19",
+          "url": "https://www.fox19.com/2025/09/08/fashion-graphic-designers-say-their-work-is-being-stolen-marketed-with-ai/"
+        }
+      ]
+    }
+  ],
+  "useCases": [
+    {
+      "id": "impersonation",
+      "label": "Fake account using your name or face",
+      "example": "A profile with your photos and your name asks your followers for money",
+      "how": "report",
+      "groups": [
+        "creators-founders",
+        "brands-stores",
+        "doctors-coaches-pros",
+        "public-figures",
+        "podcasters-streamers",
+        "fitness-wellness",
+        "chefs-food",
+        "real-estate-agents",
+        "authors-writers",
+        "designers-illustrators"
+      ]
+    },
+    {
+      "id": "scam-ad",
+      "label": "Your face or voice in a scam ad",
+      "example": "An ad with you recommending a get-rich app you never heard of",
+      "how": "report",
+      "groups": [
+        "creators-founders",
+        "brands-stores",
+        "doctors-coaches-pros",
+        "public-figures",
+        "podcasters-streamers",
+        "fitness-wellness"
+      ]
+    },
+    {
+      "id": "ai-clone",
+      "label": "AI clone of your voice or face",
+      "example": "A synthetic video of you saying things you never said",
+      "how": "report",
+      "groups": [
+        "creators-founders",
+        "doctors-coaches-pros",
+        "musicians",
+        "public-figures",
+        "podcasters-streamers",
+        "fitness-wellness",
+        "real-estate-agents",
+        "photographers-filmmakers",
+        "designers-illustrators"
+      ]
+    },
+    {
+      "id": "reupload",
+      "label": "Re-uploads of what you posted",
+      "example": "Your reel posted again by another account, no credit",
+      "how": "report",
+      "groups": [
+        "creators-founders",
+        "doctors-coaches-pros",
+        "musicians",
+        "public-figures",
+        "podcasters-streamers",
+        "fitness-wellness",
+        "chefs-food",
+        "photographers-filmmakers"
+      ]
+    },
+    {
+      "id": "clipped-talk",
+      "label": "Your talks clipped to sell something",
+      "example": "Ten seconds of your keynote, cut and captioned to push a product",
+      "how": "report",
+      "groups": [
+        "creators-founders",
+        "doctors-coaches-pros",
+        "public-figures",
+        "podcasters-streamers",
+        "authors-writers"
+      ]
+    },
+    {
+      "id": "counterfeit",
+      "label": "Counterfeit listings of your products",
+      "example": "Knockoffs of your product on a marketplace, with your photos",
+      "how": "watch",
+      "groups": [
+        "brands-stores",
+        "chefs-food",
+        "designers-illustrators"
+      ]
+    },
+    {
+      "id": "clone-store",
+      "label": "A clone of your store or site",
+      "example": "A look-alike shop with your logo and your product photos",
+      "how": "watch",
+      "groups": [
+        "brands-stores",
+        "musicians",
+        "real-estate-agents"
+      ]
+    },
+    {
+      "id": "merch-theft",
+      "label": "Your designs printed on merch",
+      "example": "Your artwork on shirts and mugs in a print-on-demand shop",
+      "how": "watch",
+      "groups": [
+        "brands-stores",
+        "musicians",
+        "chefs-food",
+        "photographers-filmmakers",
+        "designers-illustrators"
+      ]
+    },
+    {
+      "id": "copied-work",
+      "label": "Your work copied without credit",
+      "example": "Your photo, text or illustration on a blog, a pin board or someone else's page",
+      "how": "watch",
+      "groups": [
+        "fitness-wellness",
+        "chefs-food",
+        "real-estate-agents",
+        "photographers-filmmakers",
+        "authors-writers",
+        "designers-illustrators"
+      ]
+    },
+    {
+      "id": "fake-listing",
+      "label": "Fake listings with your photos or name",
+      "example": "A rental or sale listing that uses your photos and your agency name",
+      "how": "watch",
+      "groups": [
+        "real-estate-agents",
+        "photographers-filmmakers"
+      ]
+    },
+    {
+      "id": "fake-release",
+      "label": "AI tracks released under your name",
+      "example": "A song you never made, uploaded under your artist name",
+      "how": "report",
+      "groups": [
+        "musicians"
+      ]
+    },
+    {
+      "id": "fake-books",
+      "label": "Sham books under your name",
+      "example": "An AI summary of your book, or a new book credited to you",
+      "how": "watch",
+      "groups": [
+        "authors-writers"
+      ]
+    }
+  ]
+}
