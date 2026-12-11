@@ -79,11 +79,12 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero)}
-.hero:before{content:"";position:absolute;z-index:-1;left:50%;top:-34vmin;width:84vmin;height:84vmin;margin-left:-42vmin;background:var(--glow);filter:blur(16px);pointer-events:none}
+.hero:before{content:"";position:absolute;z-index:-1;left:50%;top:-34vmin;width:92vmin;height:92vmin;margin-left:-46vmin;background:var(--glow);filter:blur(22px);pointer-events:none;animation:emBreath 12s ease-in-out infinite alternate}
+@keyframes emBreath{0%{transform:translate3d(-3%,0,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-2%,2%,0) scale(.97)}}
 .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.042;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero>.wrap{position:relative;z-index:1}
-.cursor-glow{position:absolute;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,232,184,.42) 0%,rgba(255,205,130,.12) 38%,transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity .35s ease}
-:root[data-theme=dark] .cursor-glow{background:radial-gradient(circle,rgba(255,165,64,.16) 0%,rgba(255,150,50,.04) 40%,transparent 70%);mix-blend-mode:screen}
+.cursor-glow{position:absolute;width:680px;height:680px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,232,184,.48) 0%,rgba(255,205,130,.15) 38%,transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity .35s ease}
+:root[data-theme=dark] .cursor-glow{background:radial-gradient(circle,rgba(255,165,64,.18) 0%,rgba(255,150,50,.05) 40%,transparent 70%);mix-blend-mode:screen}
 .hero:hover .cursor-glow{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px;border-bottom:1px solid var(--line)}
 .nav-l{display:flex;align-items:center;gap:24px}
@@ -132,8 +133,41 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.16e
 .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:16px 0 0 6px;font-size:.86rem;color:var(--ink3);animation:emReveal .78s var(--ease-expo) .12s both}
 .hero-meta .plans{margin:0;color:var(--ink);font:600 .88rem var(--body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sun)}
 .hero-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink3);opacity:.65}
+.mv-proof{display:flex;align-items:center;gap:14px;margin-top:26px;padding:11px 16px;border-radius:18px;background:color-mix(in srgb,var(--card) 68%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);max-width:510px;animation:emReveal .84s var(--ease-expo) .16s both}
+.mv-stack{display:flex;align-items:center}
+.mv-stack img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-left:-10px;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .25s var(--ease-expo)}
+.mv-stack img:first-child{margin-left:0}
+.mv-stack img:hover{transform:translateY(-3px) scale(1.1);z-index:2}
+.mv-txt{font-size:.82rem;line-height:1.35;color:var(--ink2)}
+.mv-txt b{color:var(--ink);font-weight:700}
+.mv-cycle{color:var(--sunink);font-weight:700;display:inline-block;transition:opacity .25s,transform .25s var(--ease-expo)}
+.mv-cycle.out{opacity:0;transform:translateY(-4px)}
 .hm{position:relative;min-width:0;width:100%;max-width:560px;margin-left:auto;perspective:1200px}
-.hm-card{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:28px;box-shadow:0 36px 80px -24px rgba(90,45,10,.32),0 4px 16px -6px rgba(90,45,10,.1);padding:20px;transform-style:preserve-3d;transition:transform .35s var(--ease-expo)}
+.hm-tabs{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.hm-tab{position:relative;overflow:hidden;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(8px);color:var(--ink2);font:600 .74rem var(--body);padding:7px 13px;border-radius:99px;cursor:pointer;transition:color .2s,background .2s,border-color .2s,transform .2s var(--ease-expo)}
+.hm-tab:hover{color:var(--ink);transform:translateY(-1px)}
+.hm-tab.on{background:var(--ink);color:var(--bg);border-color:transparent}
+:root[data-theme=dark] .hm-tab.on{background:var(--sun);color:#1a1008}
+.hm-tab .hm-prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--sun);opacity:.9}
+:root[data-theme=dark] .hm-tab.on .hm-prog{background:#1a1008}
+.hm-tab.on.auto .hm-prog{animation:emTabProg 6.5s linear forwards}
+@keyframes emTabProg{from{width:0}to{width:100%}}
+.hm-card{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:28px;box-shadow:0 36px 80px -24px rgba(90,45,10,.32),0 4px 16px -6px rgba(90,45,10,.1);padding:20px;transform-style:preserve-3d;transition:transform .35s var(--ease-expo);position:relative}
+.hm-card.swap .hm-vid,.hm-card.swap .hm-rows{opacity:0;transform:translateY(6px)}
+.hm-vid,.hm-rows{transition:opacity .26s ease,transform .32s var(--ease-expo)}
+.hm-toast{position:absolute;left:50%;bottom:10px;transform:translate(-50%,10px);opacity:0;pointer-events:none;z-index:12;background:var(--ink);color:var(--bg);font:600 .72rem var(--mono);padding:7px 14px;border-radius:99px;box-shadow:0 14px 32px rgba(0,0,0,.28);white-space:nowrap;transition:opacity .25s ease,transform .32s var(--ease-expo)}
+:root[data-theme=dark] .hm-toast{background:var(--green);color:#0b2410}
+.hm-toast.show{opacity:1;transform:translate(-50%,0)}
+.hm-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:99;animation:emSpark .65s var(--ease-expo) forwards}
+@keyframes emSpark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.marquee-wrap{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-top:8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;gap:28px;animation:emMarquee 32s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes emMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:center;gap:10px;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.mq-item b{color:var(--ink);font-weight:700}
+.mq-sep{color:var(--sunink);opacity:.7}
+@media (prefers-reduced-motion:reduce){.hero:before,.marquee-track,.hm-scan,.pulse-dot{animation:none}}
 .hm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 .95rem var(--disp,inherit);letter-spacing:-.02em;margin-bottom:14px;color:var(--ink)}
 .hm-hd-l{display:flex;align-items:center;gap:10px}
 .hm-live{display:inline-flex;align-items:center;gap:6px;font:500 .66rem/1 var(--mono);color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:99px}
@@ -572,27 +606,65 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
           <span class="dot" aria-hidden="true"></span>
           <span data-e="d91fe71e">Open source</span>
         </div>
+        <div class="mv-proof" aria-label="Creators joining the movement">
+          <div class="mv-stack" id="mvStack">
+            <img src="/assets/work/techguyver-avatar.jpg" alt="">
+            <img src="/assets/work/swirl3d.jpg" alt="">
+            <img src="/assets/work/nightstreet.jpg" alt="">
+            <img src="/assets/work/watercolor.jpg" alt="">
+            <img src="/assets/work/ceramics.jpg" alt="">
+          </div>
+          <div data-e="61919042" class="mv-txt">
+            <b>Built for everyone who creates</b><br>
+            Defending <span class="mv-cycle" id="mvCycle">video creators</span> on the open web
+          </div>
+        </div>
       </div>
-      <div class="hm" aria-label="Interactive takedown demo: a reel by @techguyver, a re-uploaded copy with 1.2 million stolen views and a Take it down button, and a Removed receipt. Below it, a fake account using your face and a design on a T-shirt shop.">
+      <div class="hm" id="hmWrap" aria-label="Interactive takedown demo across video, 3D, photography, and illustration.">
+      <div class="hm-tabs" role="tablist" aria-label="Creator examples">
+        <button data-e="d855d1d2" type="button" class="hm-tab on auto" data-case="0" role="tab" aria-selected="true">Video<span class="hm-prog"></span></button>
+        <button data-e="0a5e795e" type="button" class="hm-tab" data-case="1" role="tab" aria-selected="false">3D &amp; Design<span class="hm-prog"></span></button>
+        <button data-e="7a576081" type="button" class="hm-tab" data-case="2" role="tab" aria-selected="false">Photography<span class="hm-prog"></span></button>
+        <button data-e="3ba741c7" type="button" class="hm-tab" data-case="3" role="tab" aria-selected="false">Illustration<span class="hm-prog"></span></button>
+      </div>
       <div class="hm-card" id="hmCard">
+      <div class="hm-toast" id="hmToast" role="status" aria-live="polite"></div>
       <div class="hm-hd"><div data-e="d3d19e8e" class="hm-hd-l">Found copies<span class="hm-live"><span class="pulse-dot" aria-hidden="true"></span>24/7 AGENT</span></div><span data-e="d868f09b" class="hm-cnt" id="hmCnt">3 active</span></div>
       <div class="hm-vid">
       <div class="hm-col"><div data-e="28141c4b" class="hm-lbl">Original</div>
-      <div class="hm-reel"><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="hm-meta"><b data-e="eec82c58">Your reel</b><span data-e="77d3f8c8">@techguyver</span></div></div>
+      <div class="hm-reel" id="hmOrigReel"><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="hm-meta"><b data-e="eec82c58" id="hmOrigTitle">Your reel</b><span data-e="77d3f8c8" id="hmOrigSub">@techguyver</span></div></div>
       <span data-e="8b013cf5" class="hm-act dim">Signed at upload</span></div>
       <div class="hm-col"><div data-e="827374c7" class="hm-lbl bad" id="hmCopyLbl">TikTok copy</div>
       <div class="hm-reel hm-copy" id="hmCopyReel"><span class="hm-scan" aria-hidden="true"></span><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="hm-wm"></span><span data-e="8455a0d1" class="hm-bar" id="hmCopyBar">caption hack you NEED 🤯</span><div class="hm-meta"><b data-e="54992846" class="stolen" id="hmCopyTitle">1.2M stolen views</b><span data-e="3691b748" id="hmCopySub">@ai.clips.daily</span></div></div>
       <button data-e="815bd51a" type="button" class="hm-act" id="hmCopyBtn">Take it down</button></div>
       <div class="hm-col"><div data-e="90e70454" class="hm-lbl ok">Removed</div>
-      <div class="hm-reel hm-copy hm-rm"><img src="/assets/work/techguyver-reel.jpg" alt=""><span class="hm-seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="hm-meta"><b data-e="e605259a">Taken down</b><span data-e="11011b1d">Receipt saved</span></div></div>
+      <div class="hm-reel hm-copy hm-rm" id="hmRmReel"><img id="hmRmImg" src="/assets/work/techguyver-reel.jpg" alt=""><span class="hm-seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="hm-meta"><b data-e="e605259a">Taken down</b><span data-e="11011b1d">Receipt saved</span></div></div>
       <span data-e="4cdabc4d" class="hm-act done">Receipt ready</span></div>
       </div>
       <div class="hm-rows">
-      <div class="hm-row" data-hm-row><span class="t"><img src="/assets/work/techguyver-avatar.jpg" alt=""></span><div><strong data-e="1c0daeb1">Fake account using your face</strong><small data-e="15edcd34">instagram.com/techguyver.official</small></div><button data-e="815bd51a-2" type="button" class="hm-act">Take it down</button></div>
-      <div class="hm-row" data-hm-row><span class="t hm-shirt"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="hm-c"><rect x="21" y="22" width="22" height="20" rx="2"/></clipPath></defs><path d="M22 8l10 5 10-5 18 9-7 14-7-3v27H18V28l-7 3L4 17z" fill="#e9ddc9" stroke="#cdbb9f" stroke-width="1.2" stroke-linejoin="round"/><image href="/assets/work/swirl3d.jpg" x="18" y="20" width="28" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#hm-c)"/></svg></span><div><strong data-e="ae74e20e">Your design on a T-shirt shop</strong><small data-e="8ed0174d">shirtbarn.example · 93% match</small></div><button data-e="815bd51a-3" type="button" class="hm-act">Take it down</button></div>
+      <div class="hm-row" data-hm-row="0"><span class="t" id="hmRow0Thumb"><img src="/assets/work/techguyver-avatar.jpg" alt=""></span><div><strong data-e="1c0daeb1" id="hmRow0Title">Fake account using your face</strong><small data-e="15edcd34" id="hmRow0Sub">instagram.com/techguyver.official</small></div><button data-e="815bd51a-2" type="button" class="hm-act">Take it down</button></div>
+      <div class="hm-row" data-hm-row="1"><span class="t hm-shirt" id="hmRow1Thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="hm-c"><rect x="21" y="22" width="22" height="20" rx="2"/></clipPath></defs><path d="M22 8l10 5 10-5 18 9-7 14-7-3v27H18V28l-7 3L4 17z" fill="#e9ddc9" stroke="#cdbb9f" stroke-width="1.2" stroke-linejoin="round"/><image href="/assets/work/swirl3d.jpg" x="18" y="20" width="28" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#hm-c)"/></svg></span><div><strong data-e="ae74e20e" id="hmRow1Title">Your design on a T-shirt shop</strong><small data-e="8ed0174d" id="hmRow1Sub">shirtbarn.example · 93% match</small></div><button data-e="815bd51a-3" type="button" class="hm-act">Take it down</button></div>
       </div>
-      <div class="hm-foot"><span data-e="0fa13481">SHA-256 · SIGNED AT UPLOAD · TRY CLICKING</span><button data-e="e4c645b8" type="button" class="hm-reset" id="hmReset">Reset</button></div>
+      <div class="hm-foot"><span data-e="0fa13481" id="hmFootTxt">SHA-256 · SIGNED AT UPLOAD · TRY CLICKING</span><button data-e="e4c645b8" type="button" class="hm-reset" id="hmReset">Reset</button></div>
       </div>
+      </div>
+    </div>
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span data-e="1bbd0f33" class="mq-item"><b>VIDEO</b><span class="mq-sep">✦</span>SIGNED AT UPLOAD</span>
+        <span data-e="5f23c7dd" class="mq-item"><b>PHOTOGRAPHY</b><span class="mq-sep">✦</span>OPEN-WEB RADAR</span>
+        <span data-e="21182443" class="mq-item"><b>3D &amp; DESIGN</b><span class="mq-sep">✦</span>BOOTLEG DETECTION</span>
+        <span data-e="239873ef" class="mq-item"><b>ILLUSTRATION</b><span class="mq-sep">✦</span>ONE-TAP TAKEDOWNS</span>
+        <span data-e="7f32bf11" class="mq-item"><b>MUSIC &amp; AUDIO</b><span class="mq-sep">✦</span>CREATOR REPRESENTATION</span>
+        <span data-e="837efcf3" class="mq-item"><b>CRAFT &amp; FASHION</b><span class="mq-sep">✦</span>LEGAL RECEIPTS</span>
+        <span data-e="21a1a7d4" class="mq-item"><b>LOCAL NEWS</b><span class="mq-sep">✦</span>VERIFIED HUMANS</span>
+        <span data-e="1bbd0f33-2" class="mq-item"><b>VIDEO</b><span class="mq-sep">✦</span>SIGNED AT UPLOAD</span>
+        <span data-e="5f23c7dd-2" class="mq-item"><b>PHOTOGRAPHY</b><span class="mq-sep">✦</span>OPEN-WEB RADAR</span>
+        <span data-e="21182443-2" class="mq-item"><b>3D &amp; DESIGN</b><span class="mq-sep">✦</span>BOOTLEG DETECTION</span>
+        <span data-e="239873ef-2" class="mq-item"><b>ILLUSTRATION</b><span class="mq-sep">✦</span>ONE-TAP TAKEDOWNS</span>
+        <span data-e="7f32bf11-2" class="mq-item"><b>MUSIC &amp; AUDIO</b><span class="mq-sep">✦</span>CREATOR REPRESENTATION</span>
+        <span data-e="837efcf3-2" class="mq-item"><b>CRAFT &amp; FASHION</b><span class="mq-sep">✦</span>LEGAL RECEIPTS</span>
+        <span data-e="21a1a7d4-2" class="mq-item"><b>LOCAL NEWS</b><span class="mq-sep">✦</span>VERIFIED HUMANS</span>
       </div>
     </div>
     <div class="pillars" aria-label="Core pillars">
@@ -879,7 +951,7 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
 })()</script>
 <script>
 (function(){
-  var hero=document.getElementById("heroTop"),glow=document.getElementById("heroGlow"),card=document.getElementById("hmCard");
+  var hero=document.getElementById("heroTop"),glow=document.getElementById("heroGlow"),card=document.getElementById("hmCard"),wrap=document.getElementById("hmWrap");
   if(hero&&glow&&window.matchMedia("(pointer:fine)").matches){
     hero.addEventListener("mousemove",function(e){
       var r=hero.getBoundingClientRect();
@@ -894,18 +966,157 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
     },{passive:true});
     card.addEventListener("mouseleave",function(){card.style.transform=""});
   }
-  var cnt=document.getElementById("hmCnt"),copyReel=document.getElementById("hmCopyReel"),copyBtn=document.getElementById("hmCopyBtn"),
-      copyLbl=document.getElementById("hmCopyLbl"),copyBar=document.getElementById("hmCopyBar"),copyTitle=document.getElementById("hmCopyTitle"),
-      copySub=document.getElementById("hmCopySub"),resetBtn=document.getElementById("hmReset"),
-      rows=Array.prototype.slice.call(document.querySelectorAll("[data-hm-row]")),active=3;
+
+  var CASES=[
+    {
+      label:"video creators",
+      isVideo:true,src:"/assets/work/techguyver-reel.mp4",poster:"/assets/work/techguyver-reel.jpg",
+      origTitle:"Your reel",origSub:"@techguyver",
+      copyLbl:"TikTok copy",copyBar:"caption hack you NEED 🤯",copyTitle:"1.2M stolen views",copySub:"@ai.clips.daily",receipt:"#EM-4821",
+      rows:[
+        {thumb:'<img src="/assets/work/techguyver-avatar.jpg" alt="">',cls:"",title:"Fake account using your face",sub:"instagram.com/techguyver.official"},
+        {thumb:'<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="hm-c"><rect x="21" y="22" width="22" height="20" rx="2"/></clipPath></defs><path d="M22 8l10 5 10-5 18 9-7 14-7-3v27H18V28l-7 3L4 17z" fill="#e9ddc9" stroke="#cdbb9f" stroke-width="1.2" stroke-linejoin="round"/><image href="/assets/work/swirl3d.jpg" x="18" y="20" width="28" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#hm-c)"/></svg>',cls:"hm-shirt",title:"Your design on a T-shirt shop",sub:"shirtbarn.example · 93% match"}
+      ]
+    },
+    {
+      label:"3D artists & designers",
+      isVideo:false,src:"/assets/work/swirl3d.jpg",
+      origTitle:"Chrome swirl",origSub:"@sol.render",
+      copyLbl:"Poster shop",copyBar:"LIMITED DROP · $48",copyTitle:"Bootleg print",copySub:"wallprints.example",receipt:"#EM-5104",
+      rows:[
+        {thumb:'<img src="/assets/work/stairs.jpg" alt="">',cls:"",title:"Render resold in AI prompt pack",sub:"promptvault.example · 96% match"},
+        {thumb:'<img src="/assets/work/lettering.jpg" alt="">',cls:"",title:"Logo lettering copied on merch",sub:"hoodiedrop.example · 91% match"}
+      ]
+    },
+    {
+      label:"photographers",
+      isVideo:false,src:"/assets/work/nightstreet.jpg",
+      origTitle:"Tokyo rain",origSub:"@kaito.frames",
+      copyLbl:"Uncredited ad",copyBar:"NEW COLLECTION ↗",copyTitle:"Used in paid ad",copySub:"urbanwear.example",receipt:"#EM-5298",
+      rows:[
+        {thumb:'<img src="/assets/work/lanterns.jpg" alt="">',cls:"",title:"Photo scraped to stock site",sub:"freepix-mirror.example · 98% match"},
+        {thumb:'<img src="/assets/work/reddance.jpg" alt="">',cls:"",title:"Editorial shot sold as canvas",sub:"canvasmart.example · 94% match"}
+      ]
+    },
+    {
+      label:"illustrators & makers",
+      isVideo:false,src:"/assets/work/watercolor.jpg",
+      origTitle:"Botanical ink",origSub:"@mira.atelier",
+      copyLbl:"Dropship clone",copyBar:"50% OFF TODAY",copyTitle:"Stolen listing",copySub:"craftdrop.example",receipt:"#EM-5412",
+      rows:[
+        {thumb:'<img src="/assets/work/ceramics.jpg" alt="">',cls:"",title:"Product photos copied by clone shop",sub:"homedeals.example · 95% match"},
+        {thumb:'<img src="/assets/work/origami.jpg" alt="">',cls:"",title:"Artwork printed on phone cases",sub:"casefactory.example · 92% match"}
+      ]
+    }
+  ];
+
+  var cnt=document.getElementById("hmCnt"),origReel=document.getElementById("hmOrigReel"),copyReel=document.getElementById("hmCopyReel"),
+      rmImg=document.getElementById("hmRmImg"),copyBtn=document.getElementById("hmCopyBtn"),
+      copyLbl=document.getElementById("hmCopyLbl"),copyBar=document.getElementById("hmCopyBar"),
+      copyTitle=document.getElementById("hmCopyTitle"),copySub=document.getElementById("hmCopySub"),
+      origTitle=document.getElementById("hmOrigTitle"),origSub=document.getElementById("hmOrigSub"),
+      resetBtn=document.getElementById("hmReset"),toast=document.getElementById("hmToast"),
+      mvCycle=document.getElementById("mvCycle"),
+      rows=Array.prototype.slice.call(document.querySelectorAll("[data-hm-row]")),
+      tabs=Array.prototype.slice.call(document.querySelectorAll(".hm-tab")),
+      activeIdx=0,active=3,autoTimer=null,paused=false,toastTimer=null;
+
+  function showToast(msg){
+    if(!toast)return;
+    toast.textContent=msg;toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove("show")},2400);
+  }
+  function burst(el){
+    if(!el||window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var cols=["#ff8a2b","#ffc24a","#5ce07a","#fbf3e8"];
+    for(var i=0;i<10;i++){
+      var p=document.createElement("span");p.className="hm-spark";
+      var ang=(Math.PI*2*i)/10+(Math.random()-.5)*.4,dist=28+Math.random()*34;
+      p.style.left=cx+"px";p.style.top=cy+"px";p.style.background=cols[i%cols.length];
+      p.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(1)+"px");
+      p.style.setProperty("--ty",(Math.sin(ang)*dist).toFixed(1)+"px");
+      document.body.appendChild(p);
+      setTimeout(function(node){return function(){node.remove()}}(p),700);
+    }
+  }
   function paintCnt(){
     if(!cnt)return;
     if(active<=0){cnt.textContent="All clear ✓";cnt.classList.add("clear")}
     else{cnt.textContent=active+" active";cnt.classList.remove("clear")}
   }
+  function setMedia(reelEl,c){
+    var old=reelEl.querySelector("video,img");
+    if(old)old.remove();
+    var m;
+    if(c.isVideo){
+      m=document.createElement("video");m.src=c.src;m.poster=c.poster;m.autoplay=true;m.muted=true;m.loop=true;m.playsInline=true;m.preload="metadata";
+    }else{
+      m=document.createElement("img");m.src=c.src;m.alt="";
+    }
+    reelEl.insertBefore(m,reelEl.firstChild);
+  }
+  function loadCase(idx,userTriggered){
+    activeIdx=(idx+CASES.length)%CASES.length;
+    var c=CASES[activeIdx];
+    if(card)card.classList.add("swap");
+    if(mvCycle){mvCycle.classList.add("out")}
+    setTimeout(function(){
+      active=3;paintCnt();
+      setMedia(origReel,c);
+      copyReel.classList.remove("hm-rm");
+      var seal=copyReel.querySelector(".hm-seal");if(seal)seal.remove();
+      setMedia(copyReel,c);
+      if(rmImg)rmImg.src=c.isVideo?c.poster:c.src;
+      if(origTitle)origTitle.textContent=c.origTitle;
+      if(origSub)origSub.textContent=c.origSub;
+      if(copyLbl){copyLbl.textContent=c.copyLbl;copyLbl.classList.add("bad");copyLbl.classList.remove("ok")}
+      if(copyBar){copyBar.textContent=c.copyBar;copyBar.style.display=""}
+      if(copyTitle){copyTitle.textContent=c.copyTitle;copyTitle.classList.add("stolen")}
+      if(copySub)copySub.textContent=c.copySub;
+      if(copyBtn){copyBtn.textContent="Take it down";copyBtn.classList.remove("done")}
+      c.rows.forEach(function(rd,i){
+        var row=rows[i];if(!row)return;
+        row.classList.remove("resolved");
+        var th=document.getElementById("hmRow"+i+"Thumb");
+        if(th){th.className="t"+(rd.cls?" "+rd.cls:"");th.innerHTML=rd.thumb}
+        var t=document.getElementById("hmRow"+i+"Title"),s=document.getElementById("hmRow"+i+"Sub");
+        if(t)t.textContent=rd.title;if(s)s.textContent=rd.sub;
+        var b=row.querySelector(".hm-act");if(b){b.textContent="Take it down";b.classList.remove("done")}
+      });
+      if(mvCycle){mvCycle.textContent=c.label;mvCycle.classList.remove("out")}
+      tabs.forEach(function(t,i){
+        var on=i===activeIdx;
+        t.classList.toggle("on",on);t.setAttribute("aria-selected",on?"true":"false");
+        t.classList.remove("auto");
+        if(on&&!paused&&!userTriggered){void t.offsetWidth;t.classList.add("auto")}
+      });
+      if(card)card.classList.remove("swap");
+    },180);
+  }
+  function scheduleAuto(){
+    clearInterval(autoTimer);
+    if(paused||window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    autoTimer=setInterval(function(){if(!paused)loadCase(activeIdx+1,false)},6500);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      paused=true;clearInterval(autoTimer);
+      loadCase(Number(t.getAttribute("data-case")),true);
+    });
+  });
+  if(wrap){
+    wrap.addEventListener("mouseenter",function(){paused=true;clearInterval(autoTimer);tabs.forEach(function(t){t.classList.remove("auto")})});
+    wrap.addEventListener("mouseleave",function(){if(active===3){paused=false;var cur=tabs[activeIdx];if(cur){void cur.offsetWidth;cur.classList.add("auto")}scheduleAuto()}});
+  }
+  scheduleAuto();
+
   if(copyBtn){
     copyBtn.addEventListener("click",function(){
       if(copyReel.classList.contains("hm-rm"))return;
+      paused=true;clearInterval(autoTimer);
+      var c=CASES[activeIdx];
       copyBtn.textContent="Filing notice…";
       setTimeout(function(){
         copyReel.classList.add("hm-rm");
@@ -914,10 +1125,12 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
         var s=document.createElement("span");s.className="hm-seal";s.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
         copyReel.appendChild(s);
         copyTitle.textContent="Taken down";copyTitle.classList.remove("stolen");
-        copySub.textContent="Receipt #EM-4821";
+        copySub.textContent="Receipt "+c.receipt;
         copyBtn.textContent="Receipt ready";copyBtn.classList.add("done");
         active=Math.max(0,active-1);paintCnt();
-      },380);
+        burst(copyBtn);
+        showToast("Notice filed · Receipt "+c.receipt+" saved");
+      },360);
     });
   }
   rows.forEach(function(row){
@@ -925,28 +1138,19 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
     if(!b)return;
     b.addEventListener("click",function(){
       if(row.classList.contains("resolved"))return;
+      paused=true;clearInterval(autoTimer);
       b.textContent="Filing…";
       setTimeout(function(){
         row.classList.add("resolved");b.textContent="Filed ✓";b.classList.add("done");
         active=Math.max(0,active-1);paintCnt();
-      },340);
+        burst(b);
+        showToast(active===0?"All 3 infringements handled ✓":"Takedown notice queued as your agent");
+      },320);
     });
   });
   if(resetBtn){
     resetBtn.addEventListener("click",function(){
-      active=3;paintCnt();
-      copyReel.classList.remove("hm-rm");
-      var s=copyReel.querySelector(".hm-seal");if(s)s.remove();
-      copyLbl.textContent="TikTok copy";copyLbl.classList.add("bad");copyLbl.classList.remove("ok");
-      copyBar.style.display="";
-      copyTitle.textContent="1.2M stolen views";copyTitle.classList.add("stolen");
-      copySub.textContent="@ai.clips.daily";
-      copyBtn.textContent="Take it down";copyBtn.classList.remove("done");
-      rows.forEach(function(row){
-        row.classList.remove("resolved");
-        var b=row.querySelector(".hm-act");
-        if(b){b.textContent="Take it down";b.classList.remove("done")}
-      });
+      paused=false;loadCase(activeIdx,false);scheduleAuto();
     });
   }
 })();
