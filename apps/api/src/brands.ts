@@ -223,6 +223,7 @@ brandRoutes.get('/v1/brands', async (c) => {
     reviewCount: number;
     ratingSum: number;
     shameCount: number;
+    fameCount: number;
     verifiedCount: number;
     categories: Map<string, number>;
     latestAt: number;
@@ -240,6 +241,7 @@ brandRoutes.get('/v1/brands', async (c) => {
         reviewCount: 0,
         ratingSum: 0,
         shameCount: 0,
+        fameCount: 0,
         verifiedCount: 0,
         categories: new Map(),
         latestAt: r.created_at,
@@ -249,6 +251,7 @@ brandRoutes.get('/v1/brands', async (c) => {
     entry.reviewCount++;
     entry.ratingSum += r.rating;
     if (r.rating <= 2) entry.shameCount++;
+    if (r.rating >= 4) entry.fameCount++;
     if (r.evidence_verified === 1) entry.verifiedCount++;
     if (!entry.domain && r.company_domain) entry.domain = r.company_domain;
     if (r.created_at > entry.latestAt) entry.latestAt = r.created_at;
@@ -269,19 +272,22 @@ brandRoutes.get('/v1/brands', async (c) => {
       reviewCount: e.reviewCount,
       avgRating,
       shameCount: e.shameCount,
+      fameCount: e.fameCount,
       verifiedCount: e.verifiedCount,
       topCategory,
       wallOfShame: avgRating <= 2.5 && e.shameCount > 0,
+      wallOfFame: avgRating >= 4 && e.fameCount > 0,
       latestAt: iso(e.latestAt),
     };
   });
 
   const shameCompanies = companies.filter((co) => co.wallOfShame).length;
+  const fameCompanies = companies.filter((co) => co.wallOfFame).length;
 
   // Filter reviews
   let filtered = allApproved;
   if (view === 'shame') filtered = filtered.filter((r) => r.rating <= 2);
-  else if (view === 'recommended') filtered = filtered.filter((r) => r.rating >= 4);
+  else if (view === 'fame' || view === 'recommended') filtered = filtered.filter((r) => r.rating >= 4);
 
   if (category && CATEGORY_SET.has(category)) {
     filtered = filtered.filter((r) => r.category === category);
@@ -300,7 +306,7 @@ brandRoutes.get('/v1/brands', async (c) => {
 
   // Filter companies to match view & query
   if (view === 'shame') companies = companies.filter((co) => co.shameCount > 0);
-  else if (view === 'recommended') companies = companies.filter((co) => co.avgRating >= 4);
+  else if (view === 'fame' || view === 'recommended') companies = companies.filter((co) => co.avgRating >= 4);
   if (q) {
     companies = companies.filter((co) =>
       co.name.toLowerCase().includes(q) || (co.domain?.toLowerCase().includes(q) ?? false),
@@ -323,6 +329,7 @@ brandRoutes.get('/v1/brands', async (c) => {
       totalReviews: allApproved.length,
       totalCompanies: companyMap.size,
       shameCompanies,
+      fameCompanies,
       verifiedReceipts,
     },
     companies,
@@ -556,12 +563,16 @@ brandRoutes.get('/brands/:slug', async (c) => {
   const domain = rows.find((r) => r.company_domain)?.company_domain ?? null;
   const avg = Math.round((rows.reduce((s, r) => s + r.rating, 0) / rows.length) * 10) / 10;
   const shameCount = rows.filter((r) => r.rating <= 2).length;
+  const fameCount = rows.filter((r) => r.rating >= 4).length;
   const isShame = avg <= 2.5 && shameCount > 0;
+  const isFame = avg >= 4 && fameCount > 0;
   const verifiedCount = rows.filter((r) => r.evidence_verified === 1).length;
   const pageUrl = `${origin}/brands/${slug}`;
   const title = isShame
     ? `${companyName} Creator Reviews (${avg}/5 - Wall of Shame) | Emera`
-    : `${companyName} Creator Reviews (${avg}/5) | Emera`;
+    : isFame
+      ? `${companyName} Creator Reviews (${avg}/5 - Wall of Fame) | Emera`
+      : `${companyName} Creator Reviews (${avg}/5) | Emera`;
   const description = `${rows.length} moderated creator ${rows.length === 1 ? 'review' : 'reviews'} of ${companyName} on Emera (${avg}/5 average${verifiedCount ? `, ${verifiedCount} with verified receipts` : ''}). Read firsthand reports before you sign.`;
 
   const ld = [
@@ -647,16 +658,16 @@ h1{font:800 clamp(2rem,4.5vw,3.1rem)/1.05 "Sora",system-ui,sans-serif;letter-spa
 .reply{background:var(--bg2);border-radius:12px;padding:12px 14px;font-size:.93rem}.reply b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px}
 .ft{font-size:.86rem;color:var(--ink3);padding-top:8px;border-top:1px solid var(--line)}
 </style></head><body><div class="wrap">
-<nav class="nav"><a href="/">emera</a><a class="pill" href="/brands/#submit">Submit a review</a></nav>
+<nav class="nav"><a href="/">emera</a><a class="pill" href="/report-a-brand/">Report a brand</a></nav>
 <div class="crumbs"><a href="/">Emera</a> / <a href="/brands/">Brand reviews</a> / ${escHtml(companyName)}</div>
 <h1>${escHtml(companyName)} creator reviews</h1>
 <div class="meta">
-  <span class="bdg ${isShame ? 'bad' : avg >= 4 ? 'ok' : 'warn'}">${avg} / 5 average${isShame ? ' · Wall of Shame' : ''}</span>
+  <span class="bdg ${isShame ? 'bad' : isFame ? 'ok' : 'warn'}">${avg} / 5 average${isShame ? ' · Wall of Shame' : isFame ? ' · Wall of Fame' : ''}</span>
   <span class="bdg">${rows.length} ${rows.length === 1 ? 'review' : 'reviews'}</span>
   ${verifiedCount ? `<span class="bdg ok">${verifiedCount} with verified receipts</span>` : ''}
   ${domain ? `<a class="bdg" href="https://${escHtml(domain)}" rel="noopener nofollow" target="_blank">${escHtml(domain)}</a>` : ''}
 </div>
-<div class="cta"><a class="pill" href="/brands/?company=${encodeURIComponent(slug)}#submit">Worked with ${escHtml(companyName)}? Add your review</a><a class="ghost" href="/brands/">Browse all brands</a></div>
+<div class="cta"><a class="pill" href="/report-a-brand/?company=${encodeURIComponent(slug)}">Worked with ${escHtml(companyName)}? Add your review</a><a class="ghost" href="/wall-of-shame/">Wall of Shame</a><a class="ghost" href="/wall-of-fame/">Wall of Fame</a></div>
 <section class="feed">${cards}</section>
 </div></body></html>`;
 

@@ -320,7 +320,7 @@ async function signup(request, env) {
 
 const fundingOn = (env) => env.FUNDING === "on";
 const FUND_PAGE = /^\/fund(\/(index\.html)?)?$/;
-const API_DATA_PAGE = /^\/(fund|brands)(\/(index\.html)?)?$/;
+const API_DATA_PAGE = /^\/(fund|brands|wall-of-shame|wall-of-fame|report-a-brand)(\/(index\.html)?)?$/;
 
 function fundRewrite(res, env, url) {
   const needsApi = API_DATA_PAGE.test(url.pathname);
@@ -585,7 +585,6 @@ export default {
       if (request.method === "POST") return recoveryCase(request, env);
       return json({ ok: false, error: "method_not_allowed" }, 405);
     }
-    if (pathname === "/wall-of-shame" || pathname === "/wall-of-shame/") return Response.redirect(`${url.origin}/brands/?view=shame`, 301);
     if (pathname === "/sitemap-brands.xml" && env.API_ORIGIN) {
       return fetch(`${env.API_ORIGIN.replace(/\/$/, "")}/sitemap-brands.xml`);
     }
