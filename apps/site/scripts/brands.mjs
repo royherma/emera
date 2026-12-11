@@ -9,12 +9,58 @@ import { sprite } from "./screens.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const brand = JSON.parse(readFileSync(join(root, "../../packages/brand/brand.json"), "utf8"));
 const SITE = `https://${brand.domain}`;
-const PATH = "/brands/";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const TITLE = "Creator Brand Reviews & Wall of Shame | Emera";
-const OG_TITLE = "Creator Brand Reviews & Wall of Shame";
-const DESCRIPTION = "Crowdsourced creator reviews of brands, agencies and sponsors. Submit experiences with private receipts, browse the Wall of Shame and see who pays fairly.";
+const ROUTES = [
+  {
+    path: "/brands/",
+    defaultView: "all",
+    submitFirst: false,
+    crumb: "Brand reviews",
+    eyebrow: "Creator Brand Index",
+    title: "Creator Wall of Shame & Wall of Fame | Emera",
+    ogTitle: "Creator Wall of Shame & Wall of Fame",
+    description: "Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly.",
+    h1: "Wall of Shame & Wall of Fame for creator companies",
+    lead: "Crowdsourced reviews from creators who worked with brands, agencies and sponsors. Submit what happened with private receipts, we verify before publishing, and every company gets a right of reply.",
+  },
+  {
+    path: "/wall-of-shame/",
+    defaultView: "shame",
+    submitFirst: false,
+    crumb: "Wall of Shame",
+    eyebrow: "Creator Wall of Shame",
+    title: "Creator Wall of Shame: Shady Brands & Unpaid Deals | Emera",
+    ogTitle: "Creator Wall of Shame",
+    description: "Crowdsourced Wall of Shame for brands, agencies and sponsors that ghost creators, skip invoices or abuse usage rights. Moderated with private receipt verification.",
+    h1: "Wall of Shame for creator companies",
+    lead: "Companies reported by creators for unpaid invoices, ghosting, stolen usage rights or shady contracts. Every report is moderated before going live, with private receipts on file.",
+  },
+  {
+    path: "/wall-of-fame/",
+    defaultView: "fame",
+    submitFirst: false,
+    crumb: "Wall of Fame",
+    eyebrow: "Creator Wall of Fame",
+    title: "Creator Wall of Fame: Brands That Pay Creators Fairly | Emera",
+    ogTitle: "Creator Wall of Fame",
+    description: "Crowdsourced Wall of Fame for brands, agencies and sponsors that pay creators on time, respect usage rights and run fair partnerships.",
+    h1: "Wall of Fame for creator companies",
+    lead: "Brands, agencies and sponsors that creators actually recommend. Clear briefs, fair usage terms and invoices paid on time, verified by real creators.",
+  },
+  {
+    path: "/report-a-brand/",
+    defaultView: "all",
+    submitFirst: true,
+    crumb: "Report a brand",
+    eyebrow: "Submit a creator report",
+    title: "Report a Brand, Agency or Sponsor | Emera",
+    ogTitle: "Report a brand or sponsor on Emera",
+    description: "Submit a creator review or Wall of Shame report with private contracts, invoices or screenshots. Submit via web form or programmatically through your AI agent.",
+    h1: "Report a company you worked with as a creator",
+    lead: "Good or bad, share the facts so the next creator knows before they sign. Upload receipts privately or send this straight to your AI agent.",
+  },
+];
 
 const litSvg = readFileSync(join(root, "../../brand/logo/final/mark-lit-symbol.svg"), "utf8");
 const litBox = litSvg.match(/viewBox="([^"]+)"/)[1];
@@ -33,6 +79,8 @@ a{color:inherit;text-underline-offset:3px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--sun2),var(--sun));color:#2a1406;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:.96rem;border:0;cursor:pointer;font-family:var(--body);text-align:center}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;font-weight:600;font-size:.96rem;cursor:pointer;font-family:var(--body)}
 .ghost.shame-btn{border-color:color-mix(in srgb,var(--err) 45%,transparent);color:var(--err)}
+.ghost.fame-btn{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.tab.fame.on{background:var(--ok);color:#fff}
 .eyebrow{font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sunink);margin-top:20px}
 h1{font:800 clamp(2.2rem,5vw,3.9rem)/1.02 var(--disp);letter-spacing:-.05em;margin-top:12px;max-width:16em;text-wrap:balance}
 .lead{text-wrap:pretty;color:var(--ink2);max-width:40em;margin-top:18px;font-size:clamp(1.02rem,1.4vw,1.15rem)}
@@ -159,9 +207,12 @@ var CAT={
   great_partner:"Great partner",
   other:"Other"
 };
-var state={view:"all",q:"",category:"",company:"",sort:"recent"};
+var defaultView=(main&&main.dataset.defaultView)||"all";
+var state={view:defaultView,q:"",category:"",company:"",sort:"recent"};
 var params=new URLSearchParams(location.search);
-if(["all","shame","recommended"].indexOf(params.get("view"))>=0)state.view=params.get("view");
+var pv=params.get("view");
+if(pv==="recommended")pv="fame";
+if(["all","shame","fame"].indexOf(pv)>=0)state.view=pv;
 if(params.get("q"))state.q=params.get("q");
 if(params.get("category"))state.category=params.get("category");
 if(params.get("company"))state.company=params.get("company");
@@ -173,7 +224,7 @@ var fmtDate=function(s){try{return new Date(s).toLocaleDateString(undefined,{yea
 function syncUrl(){
   var u=new URL(location.href);
   ["view","q","category","company","sort"].forEach(function(k){
-    if(state[k]&&!(k==="view"&&state[k]==="all")&&!(k==="sort"&&state[k]==="recent"))u.searchParams.set(k,state[k]);
+    if(state[k]&&!(k==="view"&&state[k]===defaultView)&&!(k==="sort"&&state[k]==="recent"))u.searchParams.set(k,state[k]);
     else u.searchParams.delete(k);
   });
   history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);
@@ -201,8 +252,8 @@ function syncControls(){
 function render(data){
   var st=data.stats||{};
   document.getElementById("st-rev").textContent=String(st.totalReviews||0);
-  document.getElementById("st-co").textContent=String(st.totalCompanies||0);
   document.getElementById("st-shame").textContent=String(st.shameCompanies||0);
+  document.getElementById("st-fame").textContent=String(st.fameCompanies||0);
   document.getElementById("st-ver").textContent=String(st.verifiedReceipts||0);
 
   if(state.company){
@@ -219,7 +270,7 @@ function render(data){
     cosEl.hidden=false;
     cosEl.innerHTML=cos.slice(0,12).map(function(co){
       var cls="co"+(co.wallOfShame?" shame":"")+(state.company===co.slug?" active":"");
-      var badge=co.wallOfShame?'<span class="bdg bad">Wall of Shame</span>':co.avgRating>=4?'<span class="bdg ok">'+co.avgRating+' / 5</span>':'<span class="bdg warn">'+co.avgRating+' / 5</span>';
+      var badge=co.wallOfShame?'<span class="bdg bad">Wall of Shame</span>':co.wallOfFame?'<span class="bdg ok">Wall of Fame · '+co.avgRating+'/5</span>':'<span class="bdg warn">'+co.avgRating+' / 5</span>';
       return '<div class="'+cls+'" data-co="'+esc(co.slug)+'" role="button" tabindex="0"><div class="co-top"><span class="co-name">'+esc(co.name)+'</span>'+badge+'</div>'+
         (co.domain?'<div class="co-dom">'+esc(co.domain)+'</div>':'')+
         '<div class="co-meta"><span>'+co.reviewCount+(co.reviewCount===1?' review':' reviews')+'</span>'+(co.verifiedCount?'<span>&middot; '+co.verifiedCount+' verified</span>':'')+'<a class="co-link" href="/brands/'+encodeURIComponent(co.slug)+'" onclick="event.stopPropagation()">SEO page &rarr;</a></div></div>';
@@ -247,8 +298,9 @@ function render(data){
 
   feedEl.innerHTML=list.map(function(r){
     var isShame=r.rating<=2;
-    var rCls=isShame?"bad":r.rating>=4?"ok":"warn";
-    var rLbl=isShame?r.rating+"/5 · Wall of Shame":r.rating+"/5";
+    var isFame=r.rating>=4;
+    var rCls=isShame?"bad":isFame?"ok":"warn";
+    var rLbl=isShame?r.rating+"/5 · Wall of Shame":isFame?r.rating+"/5 · Wall of Fame":r.rating+"/5";
     var ver=r.evidenceVerified?'<span class="bdg ok">Receipts verified</span>':(r.evidenceCount?'<span class="bdg">Receipts on file</span>':'');
     var deal=r.dealValueUsd?'<span class="bdg">$'+Number(r.dealValueUsd).toLocaleString()+' deal</span>':'';
     var dom=r.companyDomain?'<a href="https://'+esc(r.companyDomain)+'" rel="noopener nofollow" target="_blank">'+esc(r.companyDomain)+'</a>':'';
@@ -412,64 +464,21 @@ const FAQS = [
   { q: "Can I submit a claim programmatically or through my AI agent?", a: "Yes. POST JSON (with base64-encoded receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above." },
 ];
 
-function html(github) {
+function html(github, route) {
   const ld = [
-    { "@context": "https://schema.org", "@type": "CollectionPage", name: TITLE, url: `${SITE}${PATH}`, description: DESCRIPTION },
+    { "@context": "https://schema.org", "@type": "CollectionPage", name: route.title, url: `${SITE}${route.path}`, description: route.description },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
-    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: brand.name, item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Brand reviews", item: `${SITE}${PATH}` }] },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: brand.name, item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: route.crumb, item: `${SITE}${route.path}` }] },
   ];
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(TITLE)}</title>
-<meta name="description" content="${esc(DESCRIPTION)}">
-<link rel="canonical" href="${SITE}${PATH}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(brand.name)}">
-<meta property="og:title" content="${esc(OG_TITLE)}">
-<meta property="og:description" content="${esc(DESCRIPTION)}">
-<meta property="og:url" content="${SITE}${PATH}">
-<meta property="og:image" content="${SITE}/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(OG_TITLE)}">
-<meta name="twitter:description" content="${esc(DESCRIPTION)}">
-<meta name="twitter:image" content="${SITE}/assets/og.png">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-${themeBoot}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<style>${css}
-${footerCss}
-${funnelCss}</style>
-${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
-</head>
-<body>${sprite}<div class="wrap">
-<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>
-<main data-api="">
-<div class="eyebrow">Creator Brand Index</div>
-<h1>Know which companies pay creators fairly, and which ones to avoid</h1>
-<p class="lead">Crowdsourced reviews from creators who worked with brands, agencies and sponsors. Submit what happened with private receipts, we verify before publishing, and every company gets a right of reply.</p>
-<div class="cta"><a class="pill" href="#submit">Submit a review</a><a class="ghost shame-btn" href="#directory" data-jump-shame>Open Wall of Shame</a></div>
 
-<div class="stats" aria-label="Index stats">
-  <div class="stat"><b id="st-rev">0</b><span>Published reviews</span></div>
-  <div class="stat"><b id="st-co">0</b><span>Companies tracked</span></div>
-  <div class="stat bad"><b id="st-shame">0</b><span>On Wall of Shame</span></div>
-  <div class="stat ok"><b id="st-ver">0</b><span>Verified receipts</span></div>
-</div>
-
-<section id="directory" aria-labelledby="h-dir">
+  const directorySection = `<section id="directory" aria-labelledby="h-dir">
   <h2 id="h-dir">Crowdsourced creator reviews</h2>
-  <p class="sub">Filter by Wall of Shame (1–2 star warnings), solid partners (4–5 stars), or search a company before you sign.</p>
+  <p class="sub">Switch between the Wall of Shame (1–2 star warnings) and Wall of Fame (4–5 star fair partners), or search a company before you sign.</p>
   <div class="toolbar">
     <div class="tabs" role="tablist" aria-label="Filter reviews">
-      <button type="button" class="tab on" role="tab" aria-selected="true" data-view="all">All reviews</button>
-      <button type="button" class="tab shame" role="tab" aria-selected="false" data-view="shame">Wall of Shame</button>
-      <button type="button" class="tab" role="tab" aria-selected="false" data-view="recommended">Recommended</button>
+      <button type="button" class="tab${route.defaultView === "all" ? " on" : ""}" role="tab" aria-selected="${route.defaultView === "all"}" data-view="all">All reviews</button>
+      <button type="button" class="tab shame${route.defaultView === "shame" ? " on" : ""}" role="tab" aria-selected="${route.defaultView === "shame"}" data-view="shame">Wall of Shame</button>
+      <button type="button" class="tab fame${route.defaultView === "fame" ? " on" : ""}" role="tab" aria-selected="${route.defaultView === "fame"}" data-view="fame">Wall of Fame</button>
     </div>
     <div class="controls">
       <input id="f-q" type="search" placeholder="Search company or keyword" aria-label="Search company or keyword">
@@ -495,13 +504,13 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
   <div class="chipbar" id="chipbar" hidden></div>
   <div class="cos" id="cos" hidden></div>
   <div class="feed" id="feed"><div class="empty"><h3>Loading reviews...</h3></div></div>
-</section>
+</section>`;
 
-<section id="submit" class="submit-box" aria-labelledby="h-sub">
+  const submitSection = `<section id="submit" class="submit-box" aria-labelledby="h-sub">
   <div>
     <div class="eyebrow">Submit a report</div>
-    <h2 id="h-sub">Worked with a shady company? Warn the next creator</h2>
-    <p>Good or bad, share what actually happened. Upload contracts, invoices or screenshots to back up your report.</p>
+    <h2 id="h-sub">Worked with a shady company — or a great one?</h2>
+    <p>Add a company to the Wall of Shame or Wall of Fame. Upload contracts, invoices or screenshots to back up your report.</p>
     <ul class="rules">
       <li><strong>Documents stay private.</strong> Files go straight to Emera moderators for verification and are never published publicly.</li>
       <li><strong>Moderated before going live.</strong> Every submission is reviewed so the index stays credible and fair.</li>
@@ -524,11 +533,11 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
       <label>Rating</label>
       <input type="hidden" name="rating" value="1">
       <div class="stars" style="margin-top:6px">
-        <button type="button" class="sbtn shame" data-star="1">1 ★ Avoid</button>
+        <button type="button" class="sbtn shame" data-star="1">1 ★ Shame</button>
         <button type="button" class="sbtn shame" data-star="2">2 ★ Bad</button>
         <button type="button" class="sbtn" data-star="3">3 ★ Mixed</button>
         <button type="button" class="sbtn" data-star="4">4 ★ Good</button>
-        <button type="button" class="sbtn" data-star="5">5 ★ Great</button>
+        <button type="button" class="sbtn" data-star="5">5 ★ Fame</button>
       </div>
     </div>
     <label>Main issue or outcome
@@ -565,7 +574,53 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
     <div class="wide"><button class="pill" type="submit" style="width:100%">Submit for verification</button></div>
     <p class="note" id="form-note" role="status" aria-live="polite"></p>
   </form>
-</section>
+</section>`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(route.title)}</title>
+<meta name="description" content="${esc(route.description)}">
+<link rel="canonical" href="${SITE}${route.path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(brand.name)}">
+<meta property="og:title" content="${esc(route.ogTitle)}">
+<meta property="og:description" content="${esc(route.description)}">
+<meta property="og:url" content="${SITE}${route.path}">
+<meta property="og:image" content="${SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(route.ogTitle)}">
+<meta name="twitter:description" content="${esc(route.description)}">
+<meta name="twitter:image" content="${SITE}/assets/og.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${themeBoot}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>${css}
+${footerCss}
+${funnelCss}</style>
+${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n")}
+</head>
+<body>${sprite}<div class="wrap">
+<nav class="nav"><a class="mk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><div class="navr">${starButton(github)}<a class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>
+<main data-api="" data-default-view="${esc(route.defaultView)}">
+<div class="eyebrow">${esc(route.eyebrow)}</div>
+<h1>${esc(route.h1)}</h1>
+<p class="lead">${esc(route.lead)}</p>
+<div class="cta"><a class="pill" href="${route.submitFirst ? "#submit" : "/report-a-brand/"}">Report a brand</a><a class="ghost shame-btn" href="/wall-of-shame/">Wall of Shame</a><a class="ghost fame-btn" href="/wall-of-fame/">Wall of Fame</a></div>
+
+<div class="stats" aria-label="Index stats">
+  <div class="stat"><b id="st-rev">0</b><span>Published reviews</span></div>
+  <div class="stat bad"><b id="st-shame">0</b><span>On Wall of Shame</span></div>
+  <div class="stat ok"><b id="st-fame">0</b><span>On Wall of Fame</span></div>
+  <div class="stat"><b id="st-ver">0</b><span>Verified receipts</span></div>
+</div>
+
+${route.submitFirst ? `${submitSection}\n${directorySection}` : `${directorySection}\n${submitSection}`}
 
 <section aria-labelledby="h-faq">
   <h2 id="h-faq">Questions</h2>
@@ -576,16 +631,19 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
 
 <p class="fine">Reviews reflect the firsthand experiences of individual creators and are moderated before publishing. Supporting documents are never shared publicly. Represent a company listed here and want to submit a verified response or correction? Email <a href="mailto:support@emera.social">support@emera.social</a>.</p>
 </main>
-</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: "brands" })}${funnelScript}${script}</body></html>`;
+</div>${footer({ pages, mark, github, year: new Date().getFullYear() })}${funnelHtml({ source: route.path.replace(/\//g, "") || "brands" })}${funnelScript}${script}</body></html>`;
 }
 
 export function writeBrands(today, { github }) {
-  const dir = join(root, "public", PATH);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html(github));
   const sitemap = join(root, "public/sitemap.xml");
-  const xml = readFileSync(sitemap, "utf8");
-  if (!xml.includes(`${SITE}${PATH}<`)) {
-    writeFileSync(sitemap, xml.replace("</urlset>", `<url><loc>${SITE}${PATH}</loc><lastmod>${today}</lastmod></url>\n</urlset>`));
+  let xml = readFileSync(sitemap, "utf8");
+  for (const route of ROUTES) {
+    const dir = join(root, "public", route.path);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "index.html"), html(github, route));
+    if (!xml.includes(`${SITE}${route.path}<`)) {
+      xml = xml.replace("</urlset>", `<url><loc>${SITE}${route.path}</loc><lastmod>${today}</lastmod></url>\n</urlset>`);
+    }
   }
+  writeFileSync(sitemap, xml);
 }
