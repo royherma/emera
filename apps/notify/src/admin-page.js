@@ -84,8 +84,10 @@ pre.notice{white-space:pre-wrap;font:11.5px/1.4 ui-monospace,Menlo,monospace;mar
 #p-people .g{grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr}#p-people .tall{grid-row:span 2}
 #p-content .g{grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr}#p-content .tall{grid-row:span 2}
 #p-money{grid-template-rows:auto 1fr}#p-money .g{grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr}#p-money .tall{grid-row:span 2}
+#p-brands{grid-template-rows:auto 1fr}#p-brands .g{grid-template-columns:1.15fr 1.25fr}
+#p-brands textarea{width:100%;min-height:52px;margin:4px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
 #p-people,#p-content{grid-template-rows:1fr}
-@media (max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}.tiles.c6{grid-template-columns:repeat(3,1fr)}#p-overview .g,#p-protect .r1,#p-protect .r2,#p-takedowns .g,#p-people .g,#p-content .g,#p-money .g{grid-template-columns:1fr;grid-template-rows:none}.tall{grid-row:auto!important}.card{min-height:300px}.panel.on{height:auto}}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(4,1fr)}.tiles.c6{grid-template-columns:repeat(3,1fr)}#p-overview .g,#p-protect .r1,#p-protect .r2,#p-takedowns .g,#p-people .g,#p-content .g,#p-money .g,#p-brands .g{grid-template-columns:1fr;grid-template-rows:none}.tall{grid-row:auto!important}.card{min-height:300px}.panel.on{height:auto}}
 #gate{display:none;margin:80px auto;max-width:360px;text-align:center}
 #gate input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 label.tg{display:flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer}
@@ -100,6 +102,7 @@ label.tg{display:flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointe
 <button data-tab="people"><span class="k">4</span>People<span class="bd" id="bd-people"></span></button>
 <button data-tab="content"><span class="k">5</span>Content<span class="bd" id="bd-content"></span></button>
 <button data-tab="money"><span class="k">6</span>Money<span class="bd" id="bd-money"></span></button>
+<button data-tab="brands"><span class="k">7</span>Brands<span class="bd" id="bd-brands"></span></button>
 </nav>
 <div id="gate"><p>Paste the admin key</p><input id="key" type="password" autocomplete="off"><p class="muted" id="gmsg"></p></div>
 <main id="app" hidden>
@@ -154,9 +157,16 @@ label.tg{display:flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointe
 <div class="card"><h2>Protect revenue <span>paying plans</span></h2><div class="tbl" id="t-revenue"></div></div>
 </div>
 </section>
+<section class="panel" id="p-brands">
+<div class="tiles c4" id="btiles"></div>
+<div class="g">
+<div class="card"><h2>Pending brand reviews <span id="nbw"></span></h2><div class="pad" id="b-waiting"></div></div>
+<div class="card"><h2>Published &amp; rejected <span id="nbh"></span></h2><div class="tbl" id="t-brands"></div></div>
+</div>
+</section>
 </main>
 <script>
-var K="emera_admin_key",data=null,pdata=null,tdata=null,TABS=["overview","protect","takedowns","people","content","money"];
+var K="emera_admin_key",data=null,pdata=null,tdata=null,bdata=null,TABS=["overview","protect","takedowns","people","content","money","brands"];
 function store(){try{return localStorage}catch(e){return{getItem:function(){return null},setItem:function(){}}}}
 function hdr(){return{"x-admin-key":store().getItem(K)}}
 var m=location.hash.match(/key=([\w-]+)/);if(m){store().setItem(K,m[1]);history.replaceState(null,"",location.pathname)}
@@ -281,26 +291,34 @@ col("Creator",function(x){return x.handle||x.email},{r:function(x){return handle
 col("Per mo",function(x){return x.mrr},{n:1,r:function(x){return x.mrr?usd(x.mrr):'<span class="muted">comped</span>'}}),
 col("Until",function(x){return x.until||0},{r:function(x){return until(x.until)}}),
 col("Stripe",function(x){return x.stripe||""},{r:function(x){return stripeLink(x.stripe)}})],sort:[1,-1],empty:"Plans that bring in money show up here. Plans you give for free are marked comped."});
+mount("t-brands",{cols:[
+col("Company",function(x){return x.companyName},{r:function(x){return'<div class="h">'+link("/brands/"+x.companySlug,x.companyName)+'</div><div class="sm">'+esc(x.summary)+'</div>'}}),
+col("Rating",function(x){return x.rating},{n:1,r:function(x){return'<span class="tag '+(x.rating<=2?"bad":x.rating>=4?"ok":"")+'">'+x.rating+'/5</span>'}}),
+col("Status",function(x){return x.status},{r:function(x){return stag(x.status)+(x.evidenceVerified?' <span class="tag ok">verified</span>':'')}}),
+col("When",function(x){return x.createdAt},{r:function(x){return esc((x.createdAt||"").slice(0,10))}}),
+col("",function(){return""},{ns:1,r:function(x){return(x.status==="approved"?'<button class="b" data-br="'+esc(x.id)+'" data-ba="pending">Unpublish</button>':'<button class="b pri" data-br="'+esc(x.id)+'" data-ba="approve">Approve</button>')+' <button class="b dng" data-br="'+esc(x.id)+'" data-ba="reject">Reject</button>'}})],
+text:function(x){return[x.companyName,x.summary,x.status,x.contactEmail].join(" ")},sort:[3,-1],empty:"Approved and rejected brand reviews show up here."});
 
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function counts(){
-var c={td:0,copies:0,reports:0,sponsors:0,pending:0,leads:0};
+var c={td:0,copies:0,reports:0,sponsors:0,pending:0,leads:0,brands:0};
 if(tdata)c.td=tdata.filter(function(x){return x.status==="ready"}).length;
 if(pdata){c.copies=pdata.tiles.copies.new;c.pending=pdata.tiles.pending;c.leads=pdata.tiles.leads;if(!tdata)c.td=pdata.tiles.takedowns.ready}
 if(data){c.reports=data.totals.reportsOpen+data.totals.flagsOpen;c.sponsors=(data.sponsors||[]).filter(function(x){return x.banner==="pending"&&(show()||!x.test)}).length}
+if(bdata&&bdata.counts)c.brands=bdata.counts.pending||0;
 return c}
 function badge(id,n,hot){var e=document.getElementById("bd-"+id);e.textContent=n>0?n:"";e.className="bd"+(hot&&n>0?" hot":"")}
 function renderAll(){
 var c=counts();
-badge("protect",c.copies+c.pending);badge("takedowns",c.td,1);badge("content",c.reports);badge("money",c.sponsors,1);
-if(pdata)renderP();if(data)renderData();renderTd();renderOverview(c)}
+badge("protect",c.copies+c.pending);badge("takedowns",c.td,1);badge("content",c.reports);badge("money",c.sponsors,1);badge("brands",c.brands,1);
+if(pdata)renderP();if(data)renderData();renderTd();renderBrands();renderOverview(c)}
 function renderOverview(c){
 var t=data&&data.totals,p=pdata&&pdata.tiles,tiles=[];
 if(p)tiles.push(tile(p.creator+p.pro,"paying creators",p.creator+" Creator · "+p.pro+" Pro"),tile(usd(p.revenue),"MRR","per month"+(p.revenueReal!==p.revenue?" · "+usd(p.revenueReal)+" real":"")),tile(p.copies.new,"copies found new",p.copies.reported+" reported · "+p.copies.dismissed+" dismissed"));
 tiles.push(tile(c.td,"takedowns waiting","needs your approval",c.td>0));
 if(data){tiles.push(tile(data.funnel[2][1],"signups 30d","accounts made"),tile(sum(data.daily.posts),"posts 30d",t.postsTest?"+"+t.postsTest+" test overall":""),tile(t.visitors30,"visitors","last 30 days"),tile(t.early,"started sign-up",t.earlyTest?"+"+t.earlyTest+" test":""))}
 document.getElementById("otiles").innerHTML=tiles.join("");
-var rows=[[c.td,"takedowns to approve","takedowns"],[c.copies,"new copies found","protect"],[c.pending,"paid, no account yet","protect"],[c.reports,"open reports and flags","content"],[c.sponsors,"banners to approve","money"],[c.leads,"Enterprise leads","protect"]];
+var rows=[[c.td,"takedowns to approve","takedowns"],[c.brands,"brand reviews to moderate","brands"],[c.copies,"new copies found","protect"],[c.pending,"paid, no account yet","protect"],[c.reports,"open reports and flags","content"],[c.sponsors,"banners to approve","money"],[c.leads,"Enterprise leads","protect"]];
 var todo=rows.filter(function(r){return r[0]>0});
 document.getElementById("need").innerHTML=(todo.length?todo:[]).map(function(r){return'<div class="c hot">'+r[0]+"</div><div>"+r[1]+'</div><div><button class="b" data-go="'+r[2]+'">Open</button></div>'}).join("")||'<div class="c">0</div><div>All clear. Takedowns, copies, reports and sponsors waiting on you show up here.</div><div></div>'}
 function renderData(){
@@ -368,6 +386,25 @@ return'<div class="td"><div class="h">@'+esc(x.handle)+" to "+esc(x.site)+' <spa
 +'<div class="sm">'+link(x.url,x.url)+" · "+bkk(x.at)+"</div>"
 +'<pre class="notice">'+esc(x.notice)+"</pre><div>"+act+"</div></div>"}).join("")||'<div class="muted" style="padding:22px 4px;text-align:center">Nothing waiting. When a creator reports a copy, the notice we wrote shows up here for you to send, file or reject.</div>';
 setRows("t-tdhist",list.filter(function(x){return x.status!=="ready"}))}
+function renderBrands(){
+var items=(bdata&&bdata.items)||[],cnt=(bdata&&bdata.counts)||{pending:0,approved:0,rejected:0};
+var pend=items.filter(function(x){return x.status==="pending"}),shame=items.filter(function(x){return x.status==="approved"&&x.rating<=2}).length;
+document.getElementById("btiles").innerHTML=[tile(cnt.pending,"waiting for review","moderate & verify",cnt.pending>0),tile(cnt.approved,"published","live on /brands/"),tile(shame,"Wall of Shame","1-2 star warnings"),tile(cnt.rejected,"rejected","kept off site")].join("");
+document.getElementById("nbw").textContent=pend.length+" pending";
+document.getElementById("nbh").textContent=(items.length-pend.length)+" handled";
+document.getElementById("b-waiting").innerHTML=pend.map(function(x){
+var ev=(x.evidence||[]).map(function(e){return'<button class="b" data-bev="'+esc(x.id)+'" data-evid="'+esc(e.id)+'">📎 '+esc(e.filename)+' ('+Math.max(1,Math.round(e.sizeBytes/1024))+' KB)'+(e.sha256?' · '+esc(e.sha256.slice(0,8)):'')+'</button>'}).join(" ");
+return'<div class="td" data-bcard="'+esc(x.id)+'"><div class="h">'+esc(x.companyName)+(x.companyDomain?' <span class="muted">('+esc(x.companyDomain)+')</span>':'')+' <span class="tag '+(x.rating<=2?"bad":x.rating>=4?"ok":"")+'">'+x.rating+'/5 · '+esc(x.category)+'</span>'+(x.dealValueUsd?' <span class="tag">$'+x.dealValueUsd.toLocaleString()+'</span>':'')+'</div>'
++'<div class="sm"><strong>'+esc(x.summary)+'</strong></div>'
++'<pre class="notice">'+esc(x.details)+'</pre>'
++'<div class="sm">Private email: '+esc(x.contactEmail)+' · Public as: '+esc(x.creatorDisplay)+' · '+esc((x.createdAt||"").slice(0,10))+'</div>'
++(ev?'<div style="margin:6px 0">'+ev+'</div>':'<div class="sm">No supporting files uploaded</div>')
++'<textarea data-breply placeholder="Optional verified company response (shown publicly)">'+esc(x.companyReply||"")+'</textarea>'
++'<textarea data-bnote placeholder="Private moderator note">'+esc(x.modNote||"")+'</textarea>'
++'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" data-bver'+(x.evidenceVerified?" checked":"")+'> Receipts verified</label> '
++'<button class="b pri" data-br="'+esc(x.id)+'" data-ba="approve">Approve &amp; publish</button> '
++'<button class="b dng" data-br="'+esc(x.id)+'" data-ba="reject">Reject</button></div></div>'}).join("")||'<div class="muted" style="padding:22px 4px;text-align:center">No pending brand reviews. Submissions from /brands/ or AI agents show up here.</div>';
+setRows("t-brands",items.filter(function(x){return x.status!=="pending"}))}
 function setTab(t,keep){
 if(TABS.indexOf(t)<0)t="overview";
 [].forEach.call(document.querySelectorAll(".panel"),function(p){p.classList.toggle("on",p.id==="p-"+t)});
@@ -376,11 +413,12 @@ if(!keep)try{history.replaceState(null,"","#tab="+t)}catch(e){}
 document.title="Emera admin - "+t}
 function hashTab(){var m2=location.hash.match(/tab=(\w+)/);return m2?m2[1]:"overview"}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(b)setTab(b.getAttribute("data-tab"))});
-document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;var i=parseInt(e.key,10);if(i>=1&&i<=6)setTab(TABS[i-1])});
+document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;var i=parseInt(e.key,10);if(i>=1&&i<=7)setTab(TABS[i-1])});
 window.addEventListener("hashchange",function(){setTab(hashTab(),1)});
 
 function loadTd(){return fetch("/admin/takedowns",{headers:hdr()}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){tdata=j.takedowns;renderAll()}})}
 function loadP(){return fetch("/admin/protect",{headers:hdr()}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){pdata=j;renderAll()}})}
+function loadBrands(){return fetch("/admin/brands",{headers:hdr()}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.items){bdata=j;renderAll()}})}
 function pAct(path,body){return fetch("/admin/protect/"+path,{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)alert(j.error||"failed");loadP()})}
 document.addEventListener("click",function(e){
 var b=e.target.closest("button");if(!b)return;
@@ -393,9 +431,13 @@ if(b.hasAttribute("data-pu")){var a2=b.getAttribute("data-a"),id=b.getAttribute(
 if(a2==="give-plan"&&!confirm("Give "+plan+" for 30 days, free?"))return;if(a2==="end-plan"&&!confirm("End this plan now?"))return;
 b.disabled=true;pAct(a2,{id:id,plan:plan});return}
 if(b.hasAttribute("data-pm")){b.disabled=true;pAct("dismiss",{id:b.getAttribute("data-pm")});return}
-if(b.hasAttribute("data-sp")){b.disabled=true;fetch("/admin/sponsor",{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify({id:b.getAttribute("data-sp"),banner:b.getAttribute("data-b")})}).then(function(){load()})}});
+if(b.hasAttribute("data-sp")){b.disabled=true;fetch("/admin/sponsor",{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify({id:b.getAttribute("data-sp"),banner:b.getAttribute("data-b")})}).then(function(){load()});return}
+if(b.hasAttribute("data-bev")){fetch("/admin/brands/"+b.getAttribute("data-bev")+"/evidence/"+b.getAttribute("data-evid"),{headers:hdr()}).then(function(r){if(!r.ok)throw new Error("status "+r.status);return r.blob()}).then(function(bl){window.open(URL.createObjectURL(bl),"_blank","noopener")}).catch(function(e){alert("Could not open receipt: "+e)});return}
+if(b.hasAttribute("data-br")){var id2=b.getAttribute("data-br"),act2=b.getAttribute("data-ba"),card=b.closest("[data-bcard]"),payload={action:act2};
+if(card){payload.evidenceVerified=card.querySelector("[data-bver]").checked;payload.companyReply=card.querySelector("[data-breply]").value;payload.modNote=card.querySelector("[data-bnote]").value}
+b.disabled=true;fetch("/admin/brands/"+id2,{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error.message||j.error);loadBrands()});return}});
 function load(){var key=store().getItem(K);if(!key){gate();return}
-loadTd();loadP();
+loadTd();loadP();loadBrands();
 fetch("/admin/data",{headers:{"x-admin-key":key}}).then(function(r){if(r.status===401){gate("That key did not work");return null}return r.json()}).then(function(j){if(!j)return;data=j;document.getElementById("gate").style.display="none";document.getElementById("app").hidden=false;renderAll()}).catch(function(e){document.getElementById("upd").textContent="could not load: "+e})}
 function gate(msg){document.getElementById("app").hidden=true;document.getElementById("gate").style.display="block";document.getElementById("gmsg").textContent=msg||""}
 document.getElementById("key").addEventListener("change",function(e){store().setItem(K,e.target.value.trim());load()});

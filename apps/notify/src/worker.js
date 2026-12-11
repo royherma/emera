@@ -571,6 +571,40 @@ function authed(request, env) {
   return !!env.ADMIN_KEY && request.headers.get("x-admin-key") === env.ADMIN_KEY;
 }
 
+async function brandsList(request, env) {
+  if (!authed(request, env)) return Response.json({ ok: false, error: "bad_key" }, { status: 401 });
+  if (!env.API_URL || !env.FUND_ADMIN_KEY) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  const res = await fetch(`${env.API_URL}/v1/mod/brand-reviews?status=all`, {
+    headers: { authorization: `Bearer ${env.FUND_ADMIN_KEY}` },
+  });
+  const data = await res.json().catch(() => ({}));
+  return Response.json(data, { status: res.ok ? 200 : res.status, headers: { "cache-control": "no-store" } });
+}
+
+async function brandsAct(request, env, id) {
+  if (!authed(request, env)) return Response.json({ ok: false, error: "bad_key" }, { status: 401 });
+  if (!/^[\w-]{4,40}$/.test(id)) return Response.json({ ok: false, error: "bad_id" }, { status: 400 });
+  if (!env.API_URL || !env.FUND_ADMIN_KEY) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  const body = await request.text();
+  const res = await fetch(`${env.API_URL}/v1/mod/brand-reviews/${id}`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.FUND_ADMIN_KEY}`, "content-type": "application/json" },
+    body,
+  });
+  const data = await res.json().catch(() => ({}));
+  return Response.json(data, { status: res.ok ? 200 : res.status, headers: { "cache-control": "no-store" } });
+}
+
+async function brandsEvidence(request, env, id, evId) {
+  if (!authed(request, env)) return Response.json({ ok: false, error: "bad_key" }, { status: 401 });
+  if (!/^[\w-]{4,40}$/.test(id) || !/^[\w-]{4,40}$/.test(evId)) return Response.json({ ok: false, error: "bad_id" }, { status: 400 });
+  if (!env.API_URL || !env.FUND_ADMIN_KEY) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  const res = await fetch(`${env.API_URL}/v1/mod/brand-reviews/${id}/evidence/${evId}`, {
+    headers: { authorization: `Bearer ${env.FUND_ADMIN_KEY}` },
+  });
+  return new Response(res.body, { status: res.status, headers: res.headers });
+}
+
 const cors = { "access-control-allow-origin": "*", "cache-control": "public, max-age=60" };
 
 export { takedownList, takedownAct };
@@ -595,6 +629,11 @@ export default {
     if (pact) return protectAct(request, env, pact[1], await request.json().catch(() => ({})));
     const act = request.method === "POST" && pathname.match(/^\/admin\/takedowns\/([\w-]+)\/([\w-]+)$/);
     if (act) return takedownAct(request, env, act[1], act[2]);
+    if (pathname === "/admin/brands" && request.method === "GET") return brandsList(request, env);
+    const bAct = request.method === "POST" && pathname.match(/^\/admin\/brands\/([\w-]+)$/);
+    if (bAct) return brandsAct(request, env, bAct[1]);
+    const bEv = request.method === "GET" && pathname.match(/^\/admin\/brands\/([\w-]+)\/evidence\/([\w-]+)$/);
+    if (bEv) return brandsEvidence(request, env, bEv[1], bEv[2]);
     if (pathname === "/admin/data") {
       if (!authed(request, env)) return Response.json({ ok: false, error: "bad_key" }, { status: 401 });
       const mine = (request.headers.get("cookie") || "").match(/(?:^|;\s*)em_v=([\w-]{8,64})/)?.[1];

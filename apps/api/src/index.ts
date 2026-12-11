@@ -38,6 +38,7 @@ import { writeLimits } from './limits';
 import { accountRoutes } from './account';
 import { spottedRoutes } from './spotted';
 import { badgeRoutes } from './badge';
+import { brandRoutes } from './brands';
 
 const app = new Hono<AppEnv>();
 
@@ -84,6 +85,7 @@ app.route('/', instagramRoutes);
 app.route('/', accountRoutes);
 app.route('/', spottedRoutes);
 app.route('/', badgeRoutes);
+app.route('/', brandRoutes);
 app.route('/', wallRoutes);
 app.route('/', pages);
 app.route('/', adviseRoutes);
