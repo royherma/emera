@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emera: free representation for creators | The open source social network</title>
-<meta name="description" content="Free representation for creators, creatives and professionals. Emera uses AI to spot copies on the open web, file takedowns and go after infringers.">
+<title>Emera: Protecting the creative class | The open source social network</title>
+<meta name="description" content="Protecting the creative class. The open source social network that defends what you create. AI watches the open web for copies, files takedowns as your agent and goes after infringers.">
 <meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -12,15 +12,15 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Emera","url":"https://emera.social/","logo":"https://emera.social/assets/og.png","description":"Open-source, nonprofit social network for people who make things and people sharing what is happening, with proof of who posted on every post."},{"@context":"https://schema.org","@type":"WebSite","name":"Emera","url":"https://emera.social/"}]</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emera">
-<meta property="og:title" content="Emera: free representation for creators">
-<meta property="og:description" content="The open source social network that represents you. AI watches the open web for copies, files takedowns as your agent and goes after infringers.">
+<meta property="og:title" content="Emera: Protecting the creative class">
+<meta property="og:description" content="The open source social network that defends what you create. AI watches the open web for copies, files takedowns as your agent and goes after infringers.">
 <meta property="og:url" content="https://emera.social/">
 <meta property="og:image" content="https://emera.social/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Emera: free representation for creators">
-<meta name="twitter:description" content="Free representation for creators, creatives and professionals. Spot copies, file takedowns, go after infringers.">
+<meta name="twitter:title" content="Emera: Protecting the creative class">
+<meta name="twitter:description" content="Protecting the creative class. Spot copies, file takedowns, go after infringers.">
 <meta name="twitter:image" content="https://emera.social/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --sun:#ff8a2b;--sun2:#ffc24a;
@@ -52,7 +52,11 @@
   --glow:radial-gradient(circle,rgba(255,196,90,.95),rgba(255,120,40,.38) 42%,transparent 68%);
   --shadow:0 30px 60px -36px rgba(90,45,10,.45);
   --disp:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --green:#2f9e44;--green-soft:rgba(47,158,68,.14);
+  --ease-expo:cubic-bezier(.16,1,.3,1);
   --gutter:clamp(20px,5vw,72px);
   color-scheme:light;
 }
@@ -62,6 +66,7 @@
   --hero:linear-gradient(180deg,#0c0a09 0%,#1a1018 52%,#3a1c1c 100%);
   --glow:radial-gradient(circle,rgba(255,150,50,.75),rgba(255,100,30,.25) 42%,transparent 68%);
   --shadow:0 30px 60px -34px rgba(0,0,0,.9);
+  --green:#5ce07a;--green-soft:rgba(92,224,122,.16);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -75,27 +80,43 @@ a{color:inherit}
 
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero)}
 .hero:before{content:"";position:absolute;z-index:-1;left:50%;top:-34vmin;width:84vmin;height:84vmin;margin-left:-42vmin;background:var(--glow);filter:blur(16px);pointer-events:none}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:12px}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.042;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero>.wrap{position:relative;z-index:1}
+.cursor-glow{position:absolute;width:620px;height:620px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,232,184,.42) 0%,rgba(255,205,130,.12) 38%,transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity .35s ease}
+:root[data-theme=dark] .cursor-glow{background:radial-gradient(circle,rgba(255,165,64,.16) 0%,rgba(255,150,50,.04) 40%,transparent 70%);mix-blend-mode:screen}
+.hero:hover .cursor-glow{opacity:1}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px;border-bottom:1px solid var(--line)}
+.nav-l{display:flex;align-items:center;gap:24px}
 .mark{display:flex;align-items:center;gap:10px;font:600 1.5rem/1 var(--disp);letter-spacing:-.05em;text-decoration:none}
-.mark svg{width:40px;height:40px;color:var(--ink)}
+.mark svg{width:38px;height:38px;color:var(--ink);transition:transform .35s var(--ease-expo)}
+.mark:hover svg{transform:rotate(-8deg) scale(1.06)}
+.nav-status{display:inline-flex;align-items:center;gap:8px;font:500 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft);animation:emPulse 2.2s infinite}
+@keyframes emPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.55}}
 .navr{display:flex;align-items:center;gap:10px}
-.pill{font:600 .95rem var(--body);text-decoration:none;padding:11px 20px;border-radius:999px;color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun));box-shadow:0 8px 20px -8px rgba(255,120,30,.7);transition:transform .15s}
+.nav-lnk{font:600 .88rem var(--body);color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:99px;transition:color .15s,background .15s}
+.nav-lnk:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pill{font:600 .9rem var(--body);text-decoration:none;padding:10px 20px;border-radius:999px;color:var(--bg);background:var(--ink);box-shadow:0 8px 20px -10px rgba(30,20,10,.45);transition:transform .2s var(--ease-expo),opacity .15s}
 .pill:hover{transform:translateY(-1px)}
+:root[data-theme=dark] .pill{color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun))}
 .theme{display:flex;gap:3px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid var(--line);cursor:pointer;font:inherit;color:var(--ink2)}
 .theme span{display:grid;place-items:center;width:34px;height:30px;border-radius:99px}
 .theme .ic{width:17px;height:17px}
 :root:not([data-theme=dark]) .theme .d,:root[data-theme=dark] .theme .n{background:var(--ink);color:var(--bg)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4vh,48px) 0 clamp(40px,6vh,72px)}
-.eyebrow{display:inline-flex;gap:10px;align-items:center;font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sunink)}
-.eyebrow b{display:inline-block;width:28px;height:1.5px;background:currentColor}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4.2vw,64px);align-items:center;padding:clamp(30px,5vh,58px) 0 clamp(28px,4vh,46px)}
+.eyebrow-row{display:flex;align-items:center;gap:12px}
+.eyebrow-idx{font:600 .68rem/1 var(--mono);color:var(--sunink);padding:4px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--sun) 34%,transparent);background:color-mix(in srgb,var(--sun) 13%,transparent)}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .lead{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--ink2);max-width:29em;margin-top:16px}
-.signup{display:flex;gap:8px;margin-top:30px;max-width:520px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
-.signup input[type=email]{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.02rem;color:var(--ink);padding:0 8px 0 20px;outline:none}
+.signup{display:flex;gap:8px;margin-top:30px;max-width:510px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);backdrop-filter:blur(12px);box-shadow:0 18px 40px -14px rgba(90,45,10,.16);transition:border-color .2s,box-shadow .25s}
+.signup input[type=email]{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink);padding:0 8px 0 20px;outline:none}
 .signup input::placeholder{color:var(--ink3)}
 .signup:focus-within{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,138,43,.22),var(--shadow)}
-.signup button{font:700 1rem var(--body);color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun));border:0;border-radius:999px;padding:15px 24px;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .2s}
-.signup button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.signup button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 .98rem var(--body);color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun));border:0;border-radius:999px;padding:14px 24px;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease-expo),filter .2s;box-shadow:0 6px 18px -4px rgba(255,138,43,.45)}
+.signup button:hover{transform:translateY(-1px);filter:brightness(1.04)}
 .signup button:disabled{opacity:.6;cursor:wait}
+.signup button .arr{transition:transform .25s var(--ease-expo)}
+.signup button:hover .arr{transform:translateX(3px)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .note{min-height:1.2em;margin-top:10px;padding-left:22px;font-size:.95rem;color:var(--ink2)}
 .note.ok{color:var(--sunink);font-weight:600}
@@ -103,50 +124,71 @@ a{color:inherit}
 :root[data-theme=dark] .note.err{color:#ff8e78}
 
 
-h1{font:800 clamp(3rem,5.5vw,5.5rem)/.96 var(--disp);letter-spacing:-.06em;margin:20px 0 0;text-wrap:balance}
-.sub{font-size:clamp(1.08rem,1.6vw,1.3rem);color:var(--ink2);max-width:31em;margin-top:22px;text-wrap:pretty}
+h1{font:800 clamp(3rem,5.4vw,5.15rem)/.94 var(--disp);letter-spacing:-.055em;margin:20px 0 0;text-wrap:balance;animation:emReveal .65s var(--ease-expo) both}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.16em;letter-spacing:-.015em;color:var(--sunink);padding-right:.03em}
+@keyframes emReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sub{font-size:clamp(1.05rem,1.45vw,1.2rem);line-height:1.6;color:var(--ink2);max-width:30em;margin-top:22px;text-wrap:pretty;animation:emReveal .72s var(--ease-expo) .06s both}
 .note:empty{display:none}
-.plans{display:inline-block;margin:16px 0 0 8px;font:600 .98rem var(--body);color:var(--sunink)}
-.hm{position:relative;min-width:0;width:100%;max-width:560px;margin-left:auto}
-.hm-card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -36px rgba(90,45,10,.45);padding:18px}
-.hm-hd{display:flex;align-items:center;justify-content:space-between;font:700 .95rem var(--disp,inherit);letter-spacing:-.02em;margin-bottom:14px;color:var(--ink)}
-.hm-hd span{font:600 .74rem var(--body);padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--sun) 22%,transparent);color:var(--sunink)}
+.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:16px 0 0 6px;font-size:.86rem;color:var(--ink3);animation:emReveal .78s var(--ease-expo) .12s both}
+.hero-meta .plans{margin:0;color:var(--ink);font:600 .88rem var(--body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sun)}
+.hero-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink3);opacity:.65}
+.hm{position:relative;min-width:0;width:100%;max-width:560px;margin-left:auto;perspective:1200px}
+.hm-card{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:28px;box-shadow:0 36px 80px -24px rgba(90,45,10,.32),0 4px 16px -6px rgba(90,45,10,.1);padding:20px;transform-style:preserve-3d;transition:transform .35s var(--ease-expo)}
+.hm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 .95rem var(--disp,inherit);letter-spacing:-.02em;margin-bottom:14px;color:var(--ink)}
+.hm-hd-l{display:flex;align-items:center;gap:10px}
+.hm-live{display:inline-flex;align-items:center;gap:6px;font:500 .66rem/1 var(--mono);color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:99px}
+.hm-cnt{font:600 .72rem var(--mono);padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--sun) 20%,transparent);color:var(--sunink);transition:all .25s ease}
+.hm-cnt.clear{background:var(--green-soft);color:var(--green)}
 .hm-vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hm-col{min-width:0;display:flex;flex-direction:column;gap:7px}
-.hm-lbl{font:700 .68rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-lbl{font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-lbl.bad{color:#b4321a}
-.hm-lbl.ok{color:#2f7a3d}
+.hm-lbl.ok{color:var(--green)}
 :root[data-theme=dark] .hm-lbl.bad{color:#ff9a85}
-:root[data-theme=dark] .hm-lbl.ok{color:#7bd68a}
 .hm-reel{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;color:#fff}
 .hm-reel>img,.hm-reel>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hm-reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 55%,rgba(0,0,0,.72))}
+.hm-reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 55%,rgba(0,0,0,.74))}
+.hm-scan{position:absolute;z-index:4;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,194,74,.95),transparent);box-shadow:0 0 12px 2px rgba(255,138,43,.55);top:8%;animation:emScan 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes emScan{0%{top:8%;opacity:0}15%{opacity:.95}85%{opacity:.95}100%{top:92%;opacity:0}}
+.hm-reel.hm-rm .hm-scan{display:none}
 .hm-play{position:absolute;z-index:2;left:50%;top:42%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#111}
 .hm-play svg{width:18px;height:18px;margin-left:2px;fill:currentColor}
 .hm-meta{position:absolute;z-index:2;left:9px;right:9px;bottom:9px;font:600 .72rem/1.25 var(--body)}
-.hm-meta b{display:block;font:800 1.02rem/1.1 var(--disp,inherit);letter-spacing:-.03em}
+.hm-meta b{display:block;font:800 .96rem/1.12 var(--disp,inherit);letter-spacing:-.03em}
+.hm-meta b.stolen{color:#ffc778}
 .hm-meta span{opacity:.85}
-.hm-copy>img{transform:scale(1.28);transform-origin:50% 30%;filter:saturate(.8) contrast(1.05)}
-.hm-bar{position:absolute;z-index:3;left:0;right:0;bottom:30%;background:#000;color:#fff;font:700 .7rem var(--body);text-align:center;padding:6px 4px}
+.hm-copy>img,.hm-copy>video{transform:scale(1.22);transform-origin:50% 30%;filter:saturate(.82) contrast(1.05)}
+.hm-bar{position:absolute;z-index:3;left:0;right:0;bottom:30%;background:#000;color:#fff;font:700 .68rem var(--body);text-align:center;padding:6px 4px}
 .hm-wm{position:absolute;z-index:3;right:0;top:0;width:46%;height:16%;background:rgba(40,30,25,.92);filter:blur(6px)}
-.hm-rm>img{filter:grayscale(1) brightness(.55)}
-.hm-rm:after{background:rgba(12,10,9,.4)}
-.hm-seal{position:absolute;z-index:3;left:50%;top:44%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#7bd68a;display:grid;place-items:center;color:#0f2a14}
-.hm-seal svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.hm-act{display:block;text-align:center;font:700 .78rem var(--body);padding:10px 6px;border-radius:99px;color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun));white-space:nowrap}
-.hm-act.done{background:color-mix(in srgb,#7bd68a 28%,transparent);color:var(--ink)}
-.hm-act.dim{background:transparent;color:var(--ink2);border:1px solid var(--line)}
+.hm-rm>img,.hm-rm>video{filter:grayscale(1) brightness(.52)}
+.hm-rm:after{background:rgba(12,10,9,.42)}
+.hm-seal{position:absolute;z-index:4;left:50%;top:44%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#6ad67f;display:grid;place-items:center;color:#0f2a14;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:emPop .35s var(--ease-expo)}
+@keyframes emPop{from{transform:scale(.45);opacity:0}to{transform:scale(1);opacity:1}}
+.hm-seal svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hm-act{display:block;width:100%;border:0;text-align:center;font:700 .76rem var(--body);padding:10px 6px;border-radius:99px;color:#1a1008;background:linear-gradient(135deg,var(--sun2),var(--sun));white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease-expo),filter .15s,background .2s}
+.hm-act:hover:not(.done):not(.dim){transform:translateY(-1px);filter:brightness(1.04)}
+.hm-act.done{background:var(--green-soft);color:var(--green);cursor:default}
+.hm-act.dim{background:transparent;color:var(--ink2);border:1px solid var(--line);cursor:default}
 .hm-rows{display:grid;gap:8px;margin-top:14px}
-.hm-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
-.hm-row .t{flex:none;width:50px;height:50px;border-radius:11px;overflow:hidden;position:relative}
+.hm-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);transition:opacity .25s,border-color .25s}
+.hm-row.resolved{opacity:.74;border-color:color-mix(in srgb,var(--green) 36%,transparent)}
+.hm-row .t{flex:none;width:48px;height:48px;border-radius:11px;overflow:hidden;position:relative}
 .hm-row .t img{width:100%;height:100%;object-fit:cover;display:block}
 .hm-row>div{min-width:0;flex:1}
-.hm-row strong{display:block;font-weight:600;font-size:.9rem;line-height:1.25;color:var(--ink)}
-.hm-row small{display:block;color:var(--ink2);font-size:.78rem}
-.hm-row .hm-act{flex:none;padding:9px 12px}
+.hm-row strong{display:block;font-weight:600;font-size:.88rem;line-height:1.25;color:var(--ink)}
+.hm-row small{display:block;color:var(--ink2);font:400 .72rem var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-row .hm-act{width:auto;flex:none;padding:9px 13px}
 .hm-shirt{background:#f4efe6;display:grid;place-items:center}
 .hm-shirt svg{width:100%;height:100%}
-@media (max-width:560px){.hm-card{padding:14px}.hm-play{width:34px;height:34px;margin:-17px 0 0 -17px}.hm-meta b{font-size:.9rem}.hm-meta{font-size:.64rem}.hm-bar{font-size:.6rem}.hm-act{font-size:.72rem;padding:9px 4px}.hm-row .hm-act{padding:8px 10px}}
+.hm-foot{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 .64rem var(--mono);letter-spacing:.03em;color:var(--ink3)}
+.hm-reset{border:0;background:transparent;color:var(--sunink);font:600 .66rem var(--mono);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:22px 0 clamp(30px,4vh,46px);border-top:1px solid var(--line)}
+.pillar{display:flex;flex-direction:column;gap:4px}
+.pillar-n{font:600 .66rem var(--mono);letter-spacing:.06em;color:var(--sunink)}
+.pillar-t{font:700 .88rem var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.pillar-d{font-size:.78rem;line-height:1.45;color:var(--ink2)}
+@media (max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-status,.nav-lnk{display:none}}
+@media (max-width:560px){.hm-card{padding:14px}.hm-play{width:34px;height:34px;margin:-17px 0 0 -17px}.hm-meta b{font-size:.84rem}.hm-meta{font-size:.64rem}.hm-bar{font-size:.58rem}.hm-act{font-size:.7rem;padding:9px 4px}.hm-row .hm-act{padding:8px 10px}.pillars{grid-template-columns:1fr}}
 .prob{padding:clamp(64px,10vw,130px) 0 0;background:var(--bg)}
 .prob .pgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
 .prob .ptxt{color:var(--ink2);font-size:clamp(1.02rem,1.5vw,1.2rem);max-width:30em;text-wrap:pretty}
@@ -496,11 +538,17 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
 <ellipse cx="566" cy="328" rx="34" ry="22" transform="rotate(-38 566 328)" fill="#ffd25a" opacity=".85" filter="url(#emss)"/><g transform="translate(560 334) scale(1.85) translate(-566 -336)">
 <path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="#ff8a2b" opacity=".55" filter="url(#emsb)"/><path d="M548 332C534 300 552 266 572 240C586 222 594 200 596 178C622 208 640 246 634 282C630 310 608 330 584 338C570 342 556 340 548 332Z" fill="url(#emsfl)"/><path d="M562 330C556 312 566 292 580 276C588 266 594 254 596 242C610 262 616 284 610 302C606 318 594 328 580 332C572 334 566 334 562 330Z" fill="url(#emsco)"/></g></symbol>
 </defs></svg>
-<header class="hero">
+<header class="hero" id="heroTop">
+  <div class="cursor-glow" id="heroGlow" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="nav">
-      <a data-e="ac010164" class="mark" href="/" aria-label="Emera"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>emera</a>
+      <div class="nav-l">
+        <a data-e="ac010164" class="mark" href="/" aria-label="Emera"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>emera</a>
+        <span data-e="a48862f5" class="nav-status"><span class="pulse-dot" aria-hidden="true"></span>Open web watch · Active</span>
+      </div>
       <div class="navr">
+        <a data-e="d9fcd42f" class="nav-lnk" href="#problem">Manifesto</a>
+        <a data-e="b7ed2e84" class="nav-lnk" href="/protect?ref=nav">Plans</a>
         <button class="theme" type="button" onclick="__emeraTheme()" aria-label="Switch between day and night"><span class="d"><svg class="ic" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span><span class="n"><svg class="ic" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span></button>
         <a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a>
         <a data-e="db829e90" class="pill" href="/sign-in" data-cta="nav">Open Emera</a>
@@ -508,37 +556,50 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
     </nav>
     <div class="hero-grid">
       <div class="copy">
-        <div data-e="c265c672" class="eyebrow"><b></b>Free representation</div>
-        <h1 data-e="6ef17df1">Free representation for what you create</h1>
-        <p data-e="b559b833" class="sub">The open source social network that represents creators, creatives and professionals. AI watches the open web for copies, files takedowns as your agent and goes after infringers.</p>
+        <div class="eyebrow-row"><span data-e="ab903dcc" class="eyebrow-idx">01</span><span data-e="1cb4a10c" class="eyebrow">Open-source representation</span></div>
+        <h1 data-e="e33f55dd">Protecting the<br><em>creative class</em></h1>
+        <p data-e="ddcb8e84" class="sub">The open source social network that defends what you create. AI watches the open web for stolen clips, fake accounts, and knockoffs, and takes them down as your agent.</p>
         <form class="signup" data-signup data-placement="hero" novalidate>
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button data-e="21af84a1" type="submit">Get free representation</button>
+          <button data-e="4b8731fa" type="submit">Get represented <span class="arr" aria-hidden="true">→</span></button>
         </form>
         <p class="note" data-note role="status" aria-live="polite"></p>
-        <a data-e="f83e46af" class="plans" href="/protect?ref=home">See plans</a>
+        <div class="hero-meta">
+          <a data-e="f83e46af" class="plans" href="/protect?ref=home">See plans</a>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-e="04272da9">Free for individual creators</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-e="d91fe71e">Open source</span>
+        </div>
       </div>
-      <div class="hm" role="img" aria-label="A reel by @techguyver, the same reel re-uploaded on TikTok by another account with 1.2 million views and a Take it down button, then a Removed receipt. Below it, a fake account using your face and a design on a T-shirt shop.">
-      <div class="hm-card" aria-hidden="true">
-      <div data-e="210684b2" class="hm-hd">Found copies<span>3 new</span></div>
+      <div class="hm" aria-label="Interactive takedown demo: a reel by @techguyver, a re-uploaded copy with 1.2 million stolen views and a Take it down button, and a Removed receipt. Below it, a fake account using your face and a design on a T-shirt shop.">
+      <div class="hm-card" id="hmCard">
+      <div class="hm-hd"><div data-e="d3d19e8e" class="hm-hd-l">Found copies<span class="hm-live"><span class="pulse-dot" aria-hidden="true"></span>24/7 AGENT</span></div><span data-e="d868f09b" class="hm-cnt" id="hmCnt">3 active</span></div>
       <div class="hm-vid">
       <div class="hm-col"><div data-e="28141c4b" class="hm-lbl">Original</div>
       <div class="hm-reel"><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="hm-meta"><b data-e="eec82c58">Your reel</b><span data-e="77d3f8c8">@techguyver</span></div></div>
       <span data-e="8b013cf5" class="hm-act dim">Signed at upload</span></div>
-      <div class="hm-col"><div data-e="827374c7" class="hm-lbl bad">TikTok copy</div>
-      <div class="hm-reel hm-copy"><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="hm-wm"></span><span data-e="8455a0d1" class="hm-bar">caption hack you NEED 🤯</span><div class="hm-meta"><b data-e="8605f74a">1.2M views</b><span data-e="3691b748">@ai.clips.daily</span></div></div>
-      <span data-e="4d71d1d1" class="hm-act">Take it down</span></div>
+      <div class="hm-col"><div data-e="827374c7" class="hm-lbl bad" id="hmCopyLbl">TikTok copy</div>
+      <div class="hm-reel hm-copy" id="hmCopyReel"><span class="hm-scan" aria-hidden="true"></span><video src="/assets/work/techguyver-reel.mp4" poster="/assets/work/techguyver-reel.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="hm-wm"></span><span data-e="8455a0d1" class="hm-bar" id="hmCopyBar">caption hack you NEED 🤯</span><div class="hm-meta"><b data-e="54992846" class="stolen" id="hmCopyTitle">1.2M stolen views</b><span data-e="3691b748" id="hmCopySub">@ai.clips.daily</span></div></div>
+      <button data-e="815bd51a" type="button" class="hm-act" id="hmCopyBtn">Take it down</button></div>
       <div class="hm-col"><div data-e="90e70454" class="hm-lbl ok">Removed</div>
       <div class="hm-reel hm-copy hm-rm"><img src="/assets/work/techguyver-reel.jpg" alt=""><span class="hm-seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="hm-meta"><b data-e="e605259a">Taken down</b><span data-e="11011b1d">Receipt saved</span></div></div>
       <span data-e="4cdabc4d" class="hm-act done">Receipt ready</span></div>
       </div>
       <div class="hm-rows">
-      <div class="hm-row"><span class="t"><img src="/assets/work/techguyver-avatar.jpg" alt=""></span><div><strong data-e="5641faec">A fake account using your face</strong><small data-e="15edcd34">instagram.com/techguyver.official</small></div><span data-e="4d71d1d1-2" class="hm-act">Take it down</span></div>
-      <div class="hm-row"><span class="t hm-shirt"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="hm-c"><rect x="21" y="22" width="22" height="20" rx="2"/></clipPath></defs><path d="M22 8l10 5 10-5 18 9-7 14-7-3v27H18V28l-7 3L4 17z" fill="#e9ddc9" stroke="#cdbb9f" stroke-width="1.2" stroke-linejoin="round"/><image href="/assets/work/swirl3d.jpg" x="18" y="20" width="28" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#hm-c)"/></svg></span><div><strong data-e="ae74e20e">Your design on a T-shirt shop</strong><small data-e="5626dc4e">shirtbarn.example, 93% match</small></div><span data-e="4d71d1d1-3" class="hm-act">Take it down</span></div>
+      <div class="hm-row" data-hm-row><span class="t"><img src="/assets/work/techguyver-avatar.jpg" alt=""></span><div><strong data-e="1c0daeb1">Fake account using your face</strong><small data-e="15edcd34">instagram.com/techguyver.official</small></div><button data-e="815bd51a-2" type="button" class="hm-act">Take it down</button></div>
+      <div class="hm-row" data-hm-row><span class="t hm-shirt"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="hm-c"><rect x="21" y="22" width="22" height="20" rx="2"/></clipPath></defs><path d="M22 8l10 5 10-5 18 9-7 14-7-3v27H18V28l-7 3L4 17z" fill="#e9ddc9" stroke="#cdbb9f" stroke-width="1.2" stroke-linejoin="round"/><image href="/assets/work/swirl3d.jpg" x="18" y="20" width="28" height="24" preserveAspectRatio="xMidYMid slice" clip-path="url(#hm-c)"/></svg></span><div><strong data-e="ae74e20e">Your design on a T-shirt shop</strong><small data-e="8ed0174d">shirtbarn.example · 93% match</small></div><button data-e="815bd51a-3" type="button" class="hm-act">Take it down</button></div>
+      </div>
+      <div class="hm-foot"><span data-e="0fa13481">SHA-256 · SIGNED AT UPLOAD · TRY CLICKING</span><button data-e="e4c645b8" type="button" class="hm-reset" id="hmReset">Reset</button></div>
       </div>
       </div>
-      </div>
+    </div>
+    <div class="pillars" aria-label="Core pillars">
+      <div class="pillar"><span data-e="b4d850dc" class="pillar-n">01 / PROVENANCE</span><span data-e="3ffe2973" class="pillar-t">Signed the second you post</span><span data-e="392728f1" class="pillar-d">Cryptographic proof of authorship attached to every frame, photo, and file.</span></div>
+      <div class="pillar"><span data-e="a8a9728f" class="pillar-n">02 / DETECTION</span><span data-e="ca0c092b" class="pillar-t">24/7 open-web radar</span><span data-e="ff2cfd24" class="pillar-d">Catches cropped reels, impersonator profiles, and bootleg merch shops.</span></div>
+      <div class="pillar"><span data-e="31599104" class="pillar-n">03 / ENFORCEMENT</span><span data-e="6ebfae3a" class="pillar-t">One-tap agent takedowns</span><span data-e="fcbb7df4" class="pillar-d">Files formal notices as your agent and archives every legal receipt.</span></div>
+      <div class="pillar"><span data-e="c5f97a3b" class="pillar-n">04 / ALIGNMENT</span><span data-e="b0731eb1" class="pillar-t">Open source, creator-first</span><span data-e="f67e22dd" class="pillar-d">No lock-in. Free representation for independent creators everywhere.</span></div>
     </div>
   </div>
 </header>
@@ -563,7 +624,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
     <div class="wrap">
       <div class="head reveal"><h2 data-e="e77c6a11">Add it once. We handle the rest</h2><p data-e="d66378a1">Video, photos, music and designs. We scan the open web, take reports from you and your fans, and file every notice as your agent.</p></div>
       <div class="steps">
-        <article class="stp reveal"><span data-e="ab903dcc" class="n">01</span><h3 data-e="538d320a">Sign your originals</h3><p data-e="34d2434f">Upload or link your work. Each post carries your name and date.</p>
+        <article class="stp reveal"><span data-e="ab903dcc-2" class="n">01</span><h3 data-e="538d320a">Sign your originals</h3><p data-e="34d2434f">Upload or link your work. Each post carries your name and date.</p>
           <div class="viz"><div class="pane"><div class="tiles"><img src="/assets/work/nightstreet.jpg" alt="" loading="lazy"><img src="/assets/work/reddance.jpg" alt="" loading="lazy"><img src="/assets/work/stairs.jpg" alt="" loading="lazy"><img src="/assets/work/swirl3d.jpg" alt="" loading="lazy"></div></div></div></article>
         <article class="stp reveal"><span data-e="c0bca411" class="n">02</span><h3 data-e="1b4204cb">We spot copies</h3><p data-e="695e4c09">Open-web matches and fan reports land next to your original.</p>
           <div class="viz"><div class="pane"><div class="r"><span class="th"><img src="/assets/work/nightstreet.jpg" alt="" style="transform:scale(1.4)" loading="lazy"></span><span><strong data-e="9ea244b8">@ai.clips.daily</strong><small data-e="48e0fdc6">TikTok, 93% match</small></span></div></div></div></article>
@@ -663,7 +724,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
       <form class="signup" data-signup data-placement="bottom" novalidate>
         <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button data-e="21af84a1-2" type="submit">Get free representation</button>
+        <button data-e="21af84a1" type="submit">Get free representation</button>
       </form>
       <p class="note" data-note role="status" aria-live="polite"></p>
     </div></div>
@@ -692,7 +753,7 @@ blockquote p+p{margin-top:.7em;font-size:clamp(1.1rem,1.8vw,1.45rem);font-weight
 <form class="em-mf" data-signup data-placement="modal" data-source="home" novalidate>
 <input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button data-e="21af84a1-3" type="submit">Get free representation</button>
+<button data-e="21af84a1-2" type="submit">Get free representation</button>
 </form>
 <p class="note" data-note role="status" aria-live="polite"></p>
 <p data-e="6cae163d" class="em-fine">Free forever for 10 posts. Open source, no ads, no card needed.</p>
@@ -816,6 +877,80 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
   });
 });
 })()</script>
+<script>
+(function(){
+  var hero=document.getElementById("heroTop"),glow=document.getElementById("heroGlow"),card=document.getElementById("hmCard");
+  if(hero&&glow&&window.matchMedia("(pointer:fine)").matches){
+    hero.addEventListener("mousemove",function(e){
+      var r=hero.getBoundingClientRect();
+      glow.style.left=(e.clientX-r.left)+"px";
+      glow.style.top=(e.clientY-r.top)+"px";
+    },{passive:true});
+  }
+  if(card&&window.matchMedia("(pointer:fine)").matches){
+    card.addEventListener("mousemove",function(e){
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="rotateY("+(x*4.5)+"deg) rotateX("+(-y*3.8)+"deg)";
+    },{passive:true});
+    card.addEventListener("mouseleave",function(){card.style.transform=""});
+  }
+  var cnt=document.getElementById("hmCnt"),copyReel=document.getElementById("hmCopyReel"),copyBtn=document.getElementById("hmCopyBtn"),
+      copyLbl=document.getElementById("hmCopyLbl"),copyBar=document.getElementById("hmCopyBar"),copyTitle=document.getElementById("hmCopyTitle"),
+      copySub=document.getElementById("hmCopySub"),resetBtn=document.getElementById("hmReset"),
+      rows=Array.prototype.slice.call(document.querySelectorAll("[data-hm-row]")),active=3;
+  function paintCnt(){
+    if(!cnt)return;
+    if(active<=0){cnt.textContent="All clear ✓";cnt.classList.add("clear")}
+    else{cnt.textContent=active+" active";cnt.classList.remove("clear")}
+  }
+  if(copyBtn){
+    copyBtn.addEventListener("click",function(){
+      if(copyReel.classList.contains("hm-rm"))return;
+      copyBtn.textContent="Filing notice…";
+      setTimeout(function(){
+        copyReel.classList.add("hm-rm");
+        copyLbl.textContent="Removed";copyLbl.classList.remove("bad");copyLbl.classList.add("ok");
+        copyBar.style.display="none";
+        var s=document.createElement("span");s.className="hm-seal";s.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        copyReel.appendChild(s);
+        copyTitle.textContent="Taken down";copyTitle.classList.remove("stolen");
+        copySub.textContent="Receipt #EM-4821";
+        copyBtn.textContent="Receipt ready";copyBtn.classList.add("done");
+        active=Math.max(0,active-1);paintCnt();
+      },380);
+    });
+  }
+  rows.forEach(function(row){
+    var b=row.querySelector(".hm-act");
+    if(!b)return;
+    b.addEventListener("click",function(){
+      if(row.classList.contains("resolved"))return;
+      b.textContent="Filing…";
+      setTimeout(function(){
+        row.classList.add("resolved");b.textContent="Filed ✓";b.classList.add("done");
+        active=Math.max(0,active-1);paintCnt();
+      },340);
+    });
+  });
+  if(resetBtn){
+    resetBtn.addEventListener("click",function(){
+      active=3;paintCnt();
+      copyReel.classList.remove("hm-rm");
+      var s=copyReel.querySelector(".hm-seal");if(s)s.remove();
+      copyLbl.textContent="TikTok copy";copyLbl.classList.add("bad");copyLbl.classList.remove("ok");
+      copyBar.style.display="";
+      copyTitle.textContent="1.2M stolen views";copyTitle.classList.add("stolen");
+      copySub.textContent="@ai.clips.daily";
+      copyBtn.textContent="Take it down";copyBtn.classList.remove("done");
+      rows.forEach(function(row){
+        row.classList.remove("resolved");
+        var b=row.querySelector(".hm-act");
+        if(b){b.textContent="Take it down";b.classList.remove("done")}
+      });
+    });
+  }
+})();
+</script>
 <script>
 (function(){
   var els=document.querySelectorAll(".reveal");
