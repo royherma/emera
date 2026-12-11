@@ -2474,7 +2474,8 @@
         }
       ],
       "pick": "disable it"
-    }
+    },
+    {"id":"hero-headline","kind":"pick","when":"now, 1 tap","title":"Pick the emera.social hero headline","why":"5 headlines rendered in the real hero at desktop and phone, small line FREE REPRESENTATION, no single-word lines. Note: \"Protecting the creative class\" already went live at 10:42 AM Bangkok (ffc75d0) from another session; your pick replaces it.","list":["1 Protecting the creative class (my pick)","2 Representation was for stars. Now it’s free","3 Every creator gets an agent","4 The network that fights for creators","5 Nobody steals from you here"],"links":[["Headline review page","http://agora-headlines.localhost:5182/"]],"options":[{"id":"h1","label":"1","primary":true},{"id":"h2","label":"2"},{"id":"h3","label":"3"},{"id":"h4","label":"4"},{"id":"h5","label":"5"}],"pick":"1"}
   ],
   "reviewDone": [
     [
