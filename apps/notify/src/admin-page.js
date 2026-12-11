@@ -176,7 +176,7 @@ function ago(ms){var s=(Date.now()-ms)/1000;if(s<90)return"just now";if(s<5400)r
 function usd(n){return"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2})}
 function tile(n,l,t,hot){return'<div class="tile'+(hot?" hot":"")+'"><div class="n">'+n+'</div><div class="l">'+l+'</div><div class="t">'+(t||"&nbsp;")+'</div></div>'}
 function test(x){return x.test?'<span class="tag">test</span>':""}
-function stag(s){var c={removed:"ok",paid:"ok",approved:"ok",sent:"",ready:"hot",still_up:"bad",rejected:"bad",expired:"",pending:"hot",new:"hot"}[s];return'<span class="tag '+(c||"")+'">'+esc(s)+"</span>"}
+function stag(s){var c={removed:"ok",paid:"ok",approved:"ok",sent:"",ready:"hot",still_up:"bad",rejected:"bad",expired:"",pending:"hot",company_notified:"hot",new:"hot"}[s];return'<span class="tag '+(c||"")+'">'+esc(s.replace(/_/g," "))+"</span>"}
 function link(href,text,pre){return'<a class="r" target="_blank" rel="noopener" href="'+esc(href)+'">'+(pre||"")+esc(text)+"</a>"}
 function until(ms){return ms?bkk(ms):"no end"}
 function stripeLink(id){return id?link("https://dashboard.stripe.com/customers/"+id,id):'<span class="muted">none</span>'}
@@ -305,7 +305,7 @@ var c={td:0,copies:0,reports:0,sponsors:0,pending:0,leads:0,brands:0};
 if(tdata)c.td=tdata.filter(function(x){return x.status==="ready"}).length;
 if(pdata){c.copies=pdata.tiles.copies.new;c.pending=pdata.tiles.pending;c.leads=pdata.tiles.leads;if(!tdata)c.td=pdata.tiles.takedowns.ready}
 if(data){c.reports=data.totals.reportsOpen+data.totals.flagsOpen;c.sponsors=(data.sponsors||[]).filter(function(x){return x.banner==="pending"&&(show()||!x.test)}).length}
-if(bdata&&bdata.counts)c.brands=bdata.counts.pending||0;
+if(bdata&&bdata.counts)c.brands=(bdata.counts.pending||0)+(bdata.counts.companyNotified||0);
 return c}
 function badge(id,n,hot){var e=document.getElementById("bd-"+id);e.textContent=n>0?n:"";e.className="bd"+(hot&&n>0?" hot":"")}
 function renderAll(){
@@ -387,24 +387,27 @@ return'<div class="td"><div class="h">@'+esc(x.handle)+" to "+esc(x.site)+' <spa
 +'<pre class="notice">'+esc(x.notice)+"</pre><div>"+act+"</div></div>"}).join("")||'<div class="muted" style="padding:22px 4px;text-align:center">Nothing waiting. When a creator reports a copy, the notice we wrote shows up here for you to send, file or reject.</div>';
 setRows("t-tdhist",list.filter(function(x){return x.status!=="ready"}))}
 function renderBrands(){
-var items=(bdata&&bdata.items)||[],cnt=(bdata&&bdata.counts)||{pending:0,approved:0,rejected:0};
-var pend=items.filter(function(x){return x.status==="pending"}),shame=items.filter(function(x){return x.status==="approved"&&x.rating<=2}).length;
-document.getElementById("btiles").innerHTML=[tile(cnt.pending,"waiting for review","moderate & verify",cnt.pending>0),tile(cnt.approved,"published","live on /brands/"),tile(shame,"Wall of Shame","1-2 star warnings"),tile(cnt.rejected,"rejected","kept off site")].join("");
-document.getElementById("nbw").textContent=pend.length+" pending";
+var items=(bdata&&bdata.items)||[],cnt=(bdata&&bdata.counts)||{pending:0,companyNotified:0,approved:0,rejected:0};
+var pend=items.filter(function(x){return x.status==="pending"||x.status==="company_notified"}),shame=items.filter(function(x){return x.status==="approved"&&x.rating<=2}).length;
+document.getElementById("btiles").innerHTML=[tile(cnt.pending,"new submissions","needs human review",cnt.pending>0),tile(cnt.companyNotified||0,"company notified","awaiting right of reply",(cnt.companyNotified||0)>0),tile(cnt.approved,"published","live on /brands/ · "+shame+" shame"),tile(cnt.rejected,"rejected","kept off site")].join("");
+document.getElementById("nbw").textContent=pend.length+" open";
 document.getElementById("nbh").textContent=(items.length-pend.length)+" handled";
 document.getElementById("b-waiting").innerHTML=pend.map(function(x){
 var ev=(x.evidence||[]).map(function(e){return'<button class="b" data-bev="'+esc(x.id)+'" data-evid="'+esc(e.id)+'">📎 '+esc(e.filename)+' ('+Math.max(1,Math.round(e.sizeBytes/1024))+' KB)'+(e.sha256?' · '+esc(e.sha256.slice(0,8)):'')+'</button>'}).join(" ");
-return'<div class="td" data-bcard="'+esc(x.id)+'"><div class="h">'+esc(x.companyName)+(x.companyDomain?' <span class="muted">('+esc(x.companyDomain)+')</span>':'')+' <span class="tag '+(x.rating<=2?"bad":x.rating>=4?"ok":"")+'">'+x.rating+'/5 · '+esc(x.category)+'</span>'+(x.dealValueUsd?' <span class="tag">$'+x.dealValueUsd.toLocaleString()+'</span>':'')+'</div>'
+return'<div class="td" data-bcard="'+esc(x.id)+'"><div class="h">'+esc(x.companyName)+(x.companyDomain?' <span class="muted">('+esc(x.companyDomain)+')</span>':'')+' <span class="tag '+(x.rating<=2?"bad":x.rating>=4?"ok":"")+'">'+x.rating+'/5 · '+esc(x.category)+'</span>'+(x.dealValueUsd?' <span class="tag">$'+x.dealValueUsd.toLocaleString()+'</span>':'')+' '+stag(x.status)+'</div>'
 +'<div class="sm"><strong>'+esc(x.summary)+'</strong></div>'
 +'<pre class="notice">'+esc(x.details)+'</pre>'
-+'<div class="sm">Private email: '+esc(x.contactEmail)+' · Public as: '+esc(x.creatorDisplay)+' · '+esc((x.createdAt||"").slice(0,10))+'</div>'
++'<div class="sm">Private email: '+esc(x.contactEmail)+' · Public as: '+esc(x.creatorDisplay)+' · '+esc((x.createdAt||"").slice(0,10))+(x.companyNotifiedAt?' · Company notified '+esc(x.companyNotifiedAt.slice(0,10)):'')+'</div>'
 +(ev?'<div style="margin:6px 0">'+ev+'</div>':'<div class="sm">No supporting files uploaded</div>')
 +'<textarea data-breply placeholder="Optional verified company response (shown publicly)">'+esc(x.companyReply||"")+'</textarea>'
 +'<textarea data-bnote placeholder="Private moderator note">'+esc(x.modNote||"")+'</textarea>'
-+'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" data-bver'+(x.evidenceVerified?" checked":"")+'> Receipts verified</label> '
++'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
++'<label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" data-bver'+(x.evidenceVerified?" checked":"")+'> Receipts verified</label> '
++'<label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" data-bpii'+(x.piiRedacted?" checked":"")+'> Personal details blurred/redacted</label> '
++'<button class="b" data-br="'+esc(x.id)+'" data-ba="notify_company">Mark company notified</button> '
 +'<button class="b pri" data-br="'+esc(x.id)+'" data-ba="approve">Approve &amp; publish</button> '
-+'<button class="b dng" data-br="'+esc(x.id)+'" data-ba="reject">Reject</button></div></div>'}).join("")||'<div class="muted" style="padding:22px 4px;text-align:center">No pending brand reviews. Submissions from /brands/ or AI agents show up here.</div>';
-setRows("t-brands",items.filter(function(x){return x.status!=="pending"}))}
++'<button class="b dng" data-br="'+esc(x.id)+'" data-ba="reject">Reject</button></div></div>'}).join("")||'<div class="muted" style="padding:22px 4px;text-align:center">No pending brand reviews. Submissions from /report-a-brand/ or AI agents show up here.</div>';
+setRows("t-brands",items.filter(function(x){return x.status!=="pending"&&x.status!=="company_notified"}))}
 function setTab(t,keep){
 if(TABS.indexOf(t)<0)t="overview";
 [].forEach.call(document.querySelectorAll(".panel"),function(p){p.classList.toggle("on",p.id==="p-"+t)});
@@ -434,7 +437,7 @@ if(b.hasAttribute("data-pm")){b.disabled=true;pAct("dismiss",{id:b.getAttribute(
 if(b.hasAttribute("data-sp")){b.disabled=true;fetch("/admin/sponsor",{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify({id:b.getAttribute("data-sp"),banner:b.getAttribute("data-b")})}).then(function(){load()});return}
 if(b.hasAttribute("data-bev")){fetch("/admin/brands/"+b.getAttribute("data-bev")+"/evidence/"+b.getAttribute("data-evid"),{headers:hdr()}).then(function(r){if(!r.ok)throw new Error("status "+r.status);return r.blob()}).then(function(bl){window.open(URL.createObjectURL(bl),"_blank","noopener")}).catch(function(e){alert("Could not open receipt: "+e)});return}
 if(b.hasAttribute("data-br")){var id2=b.getAttribute("data-br"),act2=b.getAttribute("data-ba"),card=b.closest("[data-bcard]"),payload={action:act2};
-if(card){payload.evidenceVerified=card.querySelector("[data-bver]").checked;payload.companyReply=card.querySelector("[data-breply]").value;payload.modNote=card.querySelector("[data-bnote]").value}
+if(card){payload.evidenceVerified=card.querySelector("[data-bver]").checked;payload.piiRedacted=card.querySelector("[data-bpii]").checked;payload.companyReply=card.querySelector("[data-breply]").value;payload.modNote=card.querySelector("[data-bnote]").value}
 b.disabled=true;fetch("/admin/brands/"+id2,{method:"POST",headers:{"x-admin-key":store().getItem(K),"content-type":"application/json"},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error.message||j.error);loadBrands()});return}});
 function load(){var key=store().getItem(K);if(!key){gate();return}
 loadTd();loadP();loadBrands();
