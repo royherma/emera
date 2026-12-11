@@ -52,3 +52,7 @@ New angles Roy adds go here first, dated, in his words where possible. Fold into
 ## 2026-12-03
 
 - **Free representation angle (Roy, 2026-12-03).** "Get representation" / "Get free representation" for creators, creatives, and independent professionals: using AI and software, Emera acts as your agent to watch for copies, file takedowns, and go after people who profit from your work (with partner copyright lawyers when a claim goes to court). Previously only big names and studios had representation; technology makes it free for everyone. Update landing pages, SEO pages, and copy while cutting ~20% fat across the site so pages read sharply with zero AI-generated feel.
+
+## 2026-12-11
+
+- **Creator Brand Reviews & Wall of Shame on emera.social (Roy, 2026-12-11).** Crowdsourced directory where creators review brands, agencies and sponsors they worked with (both good and bad, with a Wall of Shame filter for worst offenders). Creators submit details and upload supporting documents/receipts privately for moderation verification before publishing, with optional company right-of-reply. Built on `/brands/` (with `/wall-of-shame/` redirect) + `/v1/brands` + `/mod/brands`.

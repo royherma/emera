@@ -16,3 +16,4 @@ Disallow: /api/
 
 Sitemap: https://emera.social/sitemap.xml
 Sitemap: https://emera.social/sitemap-creators.xml
+Sitemap: https://emera.social/sitemap-brands.xml

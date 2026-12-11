@@ -102,7 +102,7 @@ export function footer({ pages, mark, github, year }) {
   const compare = pages.filter((p) => p.kind === "compare").map(link).join("");
   return `<footer class="ft"><div class="fw"><div class="cols">
 <div class="brandcol"><a class="fmk" href="/" aria-label="${esc(brand.name)}">${mark}${esc(brand.name.toLowerCase())}</a><p class="about">Open source and run as a nonprofit. The code is public and so is the algorithm.</p>${starButton(github)}</div>
-${col(brand.name, "", `<li><a href="/#why">Why ${esc(brand.name)}</a></li><li><a href="/#join">Create your account</a></li><li><a href="/costs/">What Emera costs</a></li><li><a href="/protect/">Emera Protect</a></li><li><a href="/brand/">Brand</a></li><li data-fund><a href="/fund/">Fund</a></li><li><a href="/sign-in">Sign in</a></li><li><a href="${esc(github)}" rel="noopener">GitHub</a></li>`)}
+${col(brand.name, "", `<li><a href="/#why">Why ${esc(brand.name)}</a></li><li><a href="/#join">Create your account</a></li><li><a href="/costs/">What Emera costs</a></li><li><a href="/protect/">Emera Protect</a></li><li><a href="/brands/">Brand reviews</a></li><li><a href="/brand/">Brand</a></li><li data-fund><a href="/fund/">Fund</a></li><li><a href="/sign-in">Sign in</a></li><li><a href="${esc(github)}" rel="noopener">GitHub</a></li>`)}
 ${col("Answers", "/answers/", answers, "many")}
 ${col("Compare", "/compare/", compare)}
 ${col("Free tools", "/tools/", `<li><a href="/tools/takedown-notice/">Takedown notice</a></li><li><a href="/tools/case-worth/">What your case is worth</a></li><li><a href="/tools/who-hosts/">Who hosts this site</a></li><li><a href="/tools/ai-opt-out/">Stop AI training</a></li>`)}

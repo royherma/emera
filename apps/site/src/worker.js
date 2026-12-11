@@ -320,12 +320,15 @@ async function signup(request, env) {
 
 const fundingOn = (env) => env.FUNDING === "on";
 const FUND_PAGE = /^\/fund(\/(index\.html)?)?$/;
+const API_DATA_PAGE = /^\/(fund|brands)(\/(index\.html)?)?$/;
 
 function fundRewrite(res, env, url) {
-  if (fundingOn(env) && !FUND_PAGE.test(url.pathname)) return res;
-  const rw = fundingOn(env)
-    ? new HTMLRewriter().on("[data-api]", { element(el) { el.setAttribute("data-api", env.API_ORIGIN || ""); } })
-    : new HTMLRewriter().on("[data-fund]", { element(el) { el.remove(); } });
+  const needsApi = API_DATA_PAGE.test(url.pathname);
+  const stripFund = !fundingOn(env);
+  if (!needsApi && !stripFund) return res;
+  let rw = new HTMLRewriter();
+  if (needsApi) rw = rw.on("[data-api]", { element(el) { el.setAttribute("data-api", env.API_ORIGIN || ""); } });
+  if (stripFund) rw = rw.on("[data-fund]", { element(el) { el.remove(); } });
   return new Response(rw.transform(res).body, res);
 }
 
@@ -581,6 +584,14 @@ export default {
     if (pathname === "/api/case") {
       if (request.method === "POST") return recoveryCase(request, env);
       return json({ ok: false, error: "method_not_allowed" }, 405);
+    }
+    if (pathname === "/wall-of-shame" || pathname === "/wall-of-shame/") return Response.redirect(`${url.origin}/brands/?view=shame`, 301);
+    if (pathname === "/sitemap-brands.xml" && env.API_ORIGIN) {
+      return fetch(`${env.API_ORIGIN.replace(/\/$/, "")}/sitemap-brands.xml`);
+    }
+    const brandSlug = pathname.match(/^\/brands\/([a-z0-9-]+)\/?$/i);
+    if (brandSlug && brandSlug[1] !== "index.html" && env.API_ORIGIN) {
+      return fetch(`${env.API_ORIGIN.replace(/\/$/, "")}/brands/${encodeURIComponent(brandSlug[1].toLowerCase())}`);
     }
     if (FUND_PAGE.test(pathname) && !fundingOn(env)) return notFound(request, env, url);
     if (pathname === "/sitemap.xml") return sitemap(request, env);
