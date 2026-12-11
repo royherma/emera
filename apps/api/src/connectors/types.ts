@@ -21,9 +21,41 @@ export const net: typeof fetch = (input, init) => netFn(input, init);
 
 export const UA = { 'User-Agent': 'EmeraImporter/1.0 (+https://emera.social)' };
 
+const PRIVATE_HOST_RE = /^(localhost|.*\.localhost|.*\.local|.*\.internal|metadata\.google\.internal)$/i;
+const IPV4_RE = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+const HEX_OR_INT_HOST_RE = /^(0x[0-9a-f]+|\d+)$/i;
+
+export function assertSafeFetchUrl(raw: string): URL {
+  let u: URL;
+  try { u = new URL(raw); } catch { throw fail(400, 'bad_url', 'Invalid URL.'); }
+  if (u.protocol !== 'https:') throw fail(400, 'bad_url', 'Only https URLs are allowed.');
+  if (u.username || u.password) throw fail(400, 'bad_url', 'URL credentials are not allowed.');
+  if (u.port && u.port !== '443') throw fail(400, 'bad_url', 'Non-standard ports are not allowed.');
+  const host = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!host || !host.includes('.') || PRIVATE_HOST_RE.test(host) || host.startsWith('[') || host.includes(':') || IPV4_RE.test(host) || HEX_OR_INT_HOST_RE.test(host)) {
+    throw fail(400, 'bad_url', 'Host is not allowed.');
+  }
+  return u;
+}
+
+export async function safeNet(rawUrl: string, init: RequestInit = {}): Promise<Response> {
+  let current = assertSafeFetchUrl(rawUrl).toString();
+  for (let hop = 0; hop < 5; hop++) {
+    const res = await net(current, { ...init, redirect: 'manual' });
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get('location');
+      if (!loc) return res;
+      current = assertSafeFetchUrl(new URL(loc, current).toString()).toString();
+      continue;
+    }
+    return res;
+  }
+  throw fail(502, 'too_many_redirects', 'Too many redirects.');
+}
+
 export async function getJson(url: string): Promise<any> {
-  const res = await net(url, { headers: UA });
-  if (!res.ok) throw fail(502, 'source_failed', `The source answered ${res.status}.`);
+  const res = await safeNet(url, { headers: UA });
+  if (!res.ok) throw fail(502, 'source_failed', 'The source could not be read.');
   return res.json();
 }
 

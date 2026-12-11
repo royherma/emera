@@ -7,7 +7,7 @@ import { captureError, isD1Internal, retryD1 } from './cron';
 
 export { setNet, parseFeed, bskyItems, parseFrom, readSource, decode } from './connectors';
 import { connectorList, cleanRules, fromOf, parseFrom, passes, readSource, type Item, type Media, type Rules, type Source } from './connectors';
-import { net, typeOf, UA } from './connectors/types';
+import { assertSafeFetchUrl, safeNet, typeOf, UA } from './connectors/types';
 export type { Item, Media, Source } from './connectors';
 
 type AppFetch = (req: Request, env: Env) => Response | Promise<Response>;
@@ -45,8 +45,8 @@ function apiFor(env: Env, origin: string, token: string): Api {
 }
 
 async function bringFile(api: Api, m: Media): Promise<string> {
-  const res = await net(m.url, { headers: UA });
-  if (!res.ok || !res.body) throw new Error(`file answered ${res.status}`);
+  const res = await safeNet(m.url, { headers: UA });
+  if (!res.ok || !res.body) throw new Error('file could not be fetched');
   let ct = (res.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
   if (ct === 'image/jpg') ct = 'image/jpeg';
   if (ct === 'application/octet-stream' || !ct) ct = m.type === 'video' ? 'video/mp4' : ct;
@@ -102,8 +102,7 @@ export async function postFromUrls(env: Env, origin: string, token: string, urls
   const ids: string[] = [];
   for (const u of urls.slice(0, 10)) {
     let url: URL;
-    try { url = new URL(u); } catch { throw fail(400, 'bad_url', `${u} is not a link.`); }
-    if (url.protocol !== 'https:') throw fail(400, 'bad_url', 'Use https links to the photos or videos.');
+    try { url = assertSafeFetchUrl(u); } catch { throw fail(400, 'bad_url', `${u} is not an allowed https link.`); }
     try { ids.push(await bringFile(api, { url: url.toString(), type: typeOf(url.toString()), alt: '' })); } catch (e) { throw fail(422, 'bad_file', `${u}: ${e instanceof Error ? e.message : e}`); }
   }
   if (!ids.length) throw fail(400, 'bad_media', 'Give 1 to 10 links to photos or videos.');
