@@ -45,6 +45,8 @@ type BrandReviewRow = {
   contact_email: string;
   evidence_count: number;
   evidence_verified: number;
+  pii_redacted: number;
+  company_notified_at: number | null;
   status: string;
   mod_note: string | null;
   company_reply: string | null;
@@ -147,6 +149,8 @@ function publicReviewJson(r: BrandReviewRow) {
     creatorHandle: isAnon ? null : r.creator_handle,
     evidenceCount: r.evidence_count,
     evidenceVerified: r.evidence_verified === 1,
+    piiRedacted: r.pii_redacted === 1,
+    companyNotifiedAt: r.company_notified_at ? iso(r.company_notified_at) : null,
     companyReply: r.company_reply,
     companyRepliedAt: r.company_replied_at ? iso(r.company_replied_at) : null,
     helpfulCount: r.helpful_count,
@@ -623,7 +627,7 @@ brandRoutes.get('/brands/:slug', async (c) => {
       </div>
       <h2>${escHtml(pub.summary)}</h2>
       <p class="body">${escHtml(pub.details)}</p>
-      ${pub.companyReply ? `<div class="reply"><b>Company response</b>${escHtml(pub.companyReply)}</div>` : ''}
+      ${pub.companyReply ? `<div class="reply"><b>Company response</b>${escHtml(pub.companyReply)}</div>` : pub.companyNotifiedAt ? '<div class="reply"><b>Company contacted before publishing</b>Emera reached out to this company for a response before this review went live.</div>' : ''}
       <div class="ft">${escHtml(pub.creatorDisplay)}${pub.creatorHandle ? ` (@${escHtml(pub.creatorHandle)})` : ''} · ${escHtml(pub.createdAt.slice(0, 10))}</div>
     </article>`;
   }).join('\n');
@@ -719,10 +723,11 @@ brandRoutes.get('/v1/mod/brand-reviews', async (c) => {
   const countsRow = await c.env.DB.prepare(
     `SELECT
        SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+       SUM(CASE WHEN status = 'company_notified' THEN 1 ELSE 0 END) AS company_notified,
        SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) AS approved,
        SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected
      FROM brand_reviews`,
-  ).first<{ pending: number | null; approved: number | null; rejected: number | null }>();
+  ).first<{ pending: number | null; company_notified: number | null; approved: number | null; rejected: number | null }>();
 
   const evRows = rows.length
     ? (await c.env.DB.prepare(
@@ -740,6 +745,7 @@ brandRoutes.get('/v1/mod/brand-reviews', async (c) => {
   return c.json({
     counts: {
       pending: countsRow?.pending ?? 0,
+      companyNotified: countsRow?.company_notified ?? 0,
       approved: countsRow?.approved ?? 0,
       rejected: countsRow?.rejected ?? 0,
     },
@@ -747,7 +753,7 @@ brandRoutes.get('/v1/mod/brand-reviews', async (c) => {
   });
 });
 
-// Admin / Moderator Queue: approve / reject / verify receipts / attach company reply
+// Admin / Moderator Queue: approve / reject / notify company / verify receipts / redact PII / attach company reply
 brandRoutes.post('/v1/mod/brand-reviews/:id', async (c) => {
   const actor = await resolveModActor(c);
   const id = c.req.param('id');
@@ -755,27 +761,38 @@ brandRoutes.post('/v1/mod/brand-reviews/:id', async (c) => {
   if (!existing) throw fail(404, 'not_found', 'Review not found.');
 
   const body = await readJson(c);
-  const actionMap: Record<string, string> = { approve: 'approved', reject: 'rejected', pending: 'pending' };
+  const actionMap: Record<string, string> = {
+    approve: 'approved',
+    reject: 'rejected',
+    pending: 'pending',
+    notify_company: 'company_notified',
+  };
   const nextStatus = typeof body.action === 'string' && body.action in actionMap ? actionMap[body.action] : existing.status;
   if (typeof body.action === 'string' && !(body.action in actionMap)) {
-    throw fail(400, 'bad_action', 'Action must be approve, reject or pending.');
+    throw fail(400, 'bad_action', 'Action must be approve, reject, pending or notify_company.');
   }
 
   const evidenceVerified = body.evidenceVerified === undefined
     ? existing.evidence_verified
     : (truthy(body.evidenceVerified) ? 1 : 0);
+  const piiRedacted = body.piiRedacted === undefined
+    ? existing.pii_redacted
+    : (truthy(body.piiRedacted) ? 1 : 0);
   const modNote = body.modNote === undefined ? existing.mod_note : (clip(body.modNote, 1000) || null);
   const hasReplyField = body.companyReply !== undefined;
   const companyReply = hasReplyField ? (clip(body.companyReply, 2000) || null) : existing.company_reply;
   const now = Date.now();
   const companyRepliedAt = hasReplyField ? (companyReply ? now : null) : existing.company_replied_at;
+  const companyNotifiedAt = body.action === 'notify_company'
+    ? now
+    : (body.companyNotified !== undefined ? (truthy(body.companyNotified) ? (existing.company_notified_at ?? now) : null) : existing.company_notified_at);
 
   await c.env.DB.prepare(
     `UPDATE brand_reviews
-     SET status = ?, evidence_verified = ?, mod_note = ?, company_reply = ?, company_replied_at = ?,
+     SET status = ?, evidence_verified = ?, pii_redacted = ?, company_notified_at = ?, mod_note = ?, company_reply = ?, company_replied_at = ?,
          reviewed_by = ?, reviewed_at = ?, updated_at = ?
      WHERE id = ?`,
-  ).bind(nextStatus, evidenceVerified, modNote, companyReply, companyRepliedAt, actor, now, now, id).run();
+  ).bind(nextStatus, evidenceVerified, piiRedacted, companyNotifiedAt, modNote, companyReply, companyRepliedAt, actor, now, now, id).run();
 
   const updated = (await c.env.DB.prepare(`SELECT * FROM brand_reviews WHERE id = ?`).bind(id).first<BrandReviewRow>())!;
   const ev = (await c.env.DB.prepare(`SELECT * FROM brand_review_evidence WHERE review_id = ? ORDER BY created_at`).bind(id).all<EvidenceRow>()).results;

@@ -20,9 +20,9 @@ const ROUTES = [
     eyebrow: "Creator Brand Index",
     title: "Creator Wall of Shame & Wall of Fame | Emera",
     ogTitle: "Creator Wall of Shame & Wall of Fame",
-    description: "Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly.",
-    h1: "Wall of Shame & Wall of Fame for creator companies",
-    lead: "Crowdsourced reviews from creators who worked with brands, agencies and sponsors. Submit what happened with private receipts, we verify before publishing, and every company gets a right of reply.",
+    description: "100% human-moderated creator reviews of brands, agencies and sponsors. Personal details are blurred, receipts stay private, and companies are contacted before anything goes live.",
+    h1: "Know who pays creators fairly before you sign",
+    lead: "The crowdsourced Wall of Shame and Wall of Fame for creator deals. Every report is checked by a real person on our team, personal details are blurred out, and named companies are contacted before anything goes public.",
   },
   {
     path: "/wall-of-shame/",
@@ -32,9 +32,9 @@ const ROUTES = [
     eyebrow: "Creator Wall of Shame",
     title: "Creator Wall of Shame: Shady Brands & Unpaid Deals | Emera",
     ogTitle: "Creator Wall of Shame",
-    description: "Crowdsourced Wall of Shame for brands, agencies and sponsors that ghost creators, skip invoices or abuse usage rights. Moderated with private receipt verification.",
-    h1: "Wall of Shame for creator companies",
-    lead: "Companies reported by creators for unpaid invoices, ghosting, stolen usage rights or shady contracts. Every report is moderated before going live, with private receipts on file.",
+    description: "100% human-moderated Wall of Shame for brands, agencies and sponsors that skip invoices, ghost creators or abuse usage rights. Receipts verified privately, companies contacted before publication.",
+    h1: "The Wall of Shame for creator companies",
+    lead: "Brands, agencies and sponsors reported by creators for unpaid invoices, ghosting or stolen usage rights. Every report is checked by a human, personal info is redacted, and we contact the company before it goes live.",
   },
   {
     path: "/wall-of-fame/",
@@ -44,21 +44,21 @@ const ROUTES = [
     eyebrow: "Creator Wall of Fame",
     title: "Creator Wall of Fame: Brands That Pay Creators Fairly | Emera",
     ogTitle: "Creator Wall of Fame",
-    description: "Crowdsourced Wall of Fame for brands, agencies and sponsors that pay creators on time, respect usage rights and run fair partnerships.",
-    h1: "Wall of Fame for creator companies",
-    lead: "Brands, agencies and sponsors that creators actually recommend. Clear briefs, fair usage terms and invoices paid on time, verified by real creators.",
+    description: "100% human-moderated Wall of Fame for brands, agencies and sponsors that pay creators on time, respect usage rights and keep their word.",
+    h1: "The Wall of Fame for creator companies",
+    lead: "Companies that pay on time, stick to the brief and respect usage rights. Every review is verified by a human on the Emera team with personal details kept private.",
   },
   {
     path: "/report-a-brand/",
     defaultView: "all",
     submitFirst: true,
     crumb: "Report a brand",
-    eyebrow: "Submit a creator report",
+    eyebrow: "100% human moderated",
     title: "Report a Brand, Agency or Sponsor | Emera",
     ogTitle: "Report a brand or sponsor on Emera",
-    description: "Submit a creator review or Wall of Shame report with private contracts, invoices or screenshots. Submit via web form or programmatically through your AI agent.",
-    h1: "Report a company you worked with as a creator",
-    lead: "Good or bad, share the facts so the next creator knows before they sign. Upload receipts privately or send this straight to your AI agent.",
+    description: "Submit a creator review to the Wall of Shame or Wall of Fame. Personal details are blurred, receipts stay private, and we contact the company before publishing.",
+    h1: "Report a company you worked with",
+    lead: "Good deal or bad deal, put the facts on record so the next creator knows before they sign. A human reviews every claim, blurs personal details and contacts the company before anything goes public.",
   },
 ];
 
@@ -188,7 +188,11 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 .faqs summary{cursor:pointer;font-weight:700;font-size:1rem}
 .faqs details p{margin-top:8px;color:var(--ink2);font-size:.95rem}
 .co-link{font-size:.82rem;color:var(--sunink);text-decoration:none;font-weight:600}
-@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.submit-box{grid-template-columns:1fr}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.trust .tc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.trust .tc b{display:block;font:700 .95rem var(--disp);letter-spacing:-.02em}
+.trust .tc p{margin-top:6px;font-size:.88rem;color:var(--ink2);line-height:1.45}
+@media (max-width:900px){.stats,.trust{grid-template-columns:1fr 1fr}.submit-box{grid-template-columns:1fr}}
 @media (max-width:600px){.form{grid-template-columns:1fr}.controls{margin-left:0;width:100%}.controls input{max-width:none}}`;
 
 const themeBoot = `<script>(function(){try{var s=localStorage.getItem("emera-theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}})()</script>`;
@@ -304,7 +308,7 @@ function render(data){
     var ver=r.evidenceVerified?'<span class="bdg ok">Receipts verified</span>':(r.evidenceCount?'<span class="bdg">Receipts on file</span>':'');
     var deal=r.dealValueUsd?'<span class="bdg">$'+Number(r.dealValueUsd).toLocaleString()+' deal</span>':'';
     var dom=r.companyDomain?'<a href="https://'+esc(r.companyDomain)+'" rel="noopener nofollow" target="_blank">'+esc(r.companyDomain)+'</a>':'';
-    var reply=r.companyReply?'<div class="reply"><b>Company response</b>'+esc(r.companyReply)+'</div>':'';
+    var reply=r.companyReply?'<div class="reply"><b>Company response</b>'+esc(r.companyReply)+'</div>':(r.companyNotifiedAt?'<div class="reply"><b>Company contacted before publishing</b>Emera reached out to this company for a response before this review went live.</div>':'');
     return '<article class="rev'+(isShame?' shame':'')+'"><div class="rev-hd"><div class="rev-co"><strong>'+esc(r.companyName)+'</strong>'+dom+'</div>'+
       '<div class="badges"><span class="bdg '+rCls+'">'+esc(rLbl)+'</span><span class="bdg">'+esc(CAT[r.category]||r.category)+'</span>'+deal+ver+'</div></div>'+
       '<h3>'+esc(r.summary)+'</h3><p class="body">'+esc(r.details)+'</p>'+reply+
@@ -458,10 +462,10 @@ load();
 })();</script>`;
 
 const FAQS = [
-  { q: "How does Emera verify creator brand reviews?", a: "Every submission enters a moderation queue before going live. Creators can attach contracts, invoices or email screenshots privately; moderators verify the receipts and mark verified reviews with a Receipts verified badge." },
-  { q: "Are uploaded contracts, invoices or screenshots ever published?", a: "No. Supporting documents are hashed (SHA-256) and stored privately for Emera moderators only. They are never publicly accessible." },
-  { q: "Can a company respond to a review on the Wall of Shame?", a: "Yes. Named companies can submit a verified response or correction to support@emera.social, which is published directly alongside the creator's review." },
-  { q: "Can I submit a claim programmatically or through my AI agent?", a: "Yes. POST JSON (with base64-encoded receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above." },
+  { q: "How does Emera moderate and verify every review?", a: "100% of submissions are reviewed by a real person on our team. We check uploaded contracts, invoices or screenshots privately, blur or strip any personal details, and verify the claim before anything goes live." },
+  { q: "Do you blur personal details and keep documents private?", a: "Yes. Supporting files are hashed (SHA-256) and stored privately for our moderators only. They are never published. We also redact private emails, phone numbers, home addresses and personal names before publishing any review." },
+  { q: "Do you contact the company before publishing a Wall of Shame report?", a: "Yes. Before a Wall of Shame report goes live, we send the core claim to the named company so they can respond, correct the record or pay what they owe. Their verified response is published alongside the review." },
+  { q: "Can I submit a claim through my AI agent or via API?", a: "Yes. POST JSON (with base64 receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above." },
 ];
 
 function html(github, route) {
@@ -508,18 +512,18 @@ function html(github, route) {
 
   const submitSection = `<section id="submit" class="submit-box" aria-labelledby="h-sub">
   <div>
-    <div class="eyebrow">Submit a report</div>
-    <h2 id="h-sub">Worked with a shady company — or a great one?</h2>
-    <p>Add a company to the Wall of Shame or Wall of Fame. Upload contracts, invoices or screenshots to back up your report.</p>
+    <div class="eyebrow">100% human moderated</div>
+    <h2 id="h-sub">Put the deal on record</h2>
+    <p>Worked with a company that ripped you off, or one that treated you right? Share the facts with private receipts.</p>
     <ul class="rules">
-      <li><strong>Documents stay private.</strong> Files go straight to Emera moderators for verification and are never published publicly.</li>
-      <li><strong>Moderated before going live.</strong> Every submission is reviewed so the index stays credible and fair.</li>
-      <li><strong>Anonymous by default.</strong> Your email is only for private verification and never shown on the site.</li>
-      <li><strong>Right of reply.</strong> Named companies can submit a verified response that appears alongside the review.</li>
+      <li><strong>100% human reviewed.</strong> Nothing auto-publishes. A real person on the Emera team checks every claim.</li>
+      <li><strong>Personal details blurred and redacted.</strong> We strip private emails, phone numbers, addresses and personal identifiers before anything goes live.</li>
+      <li><strong>Receipts stay strictly private.</strong> Contracts, invoices and screenshots are hashed (SHA-256) and only seen by moderators for verification.</li>
+      <li><strong>Company contacted before publishing.</strong> We send Wall of Shame claims to the named company first so they can respond or fix it before the report goes public.</li>
     </ul>
     <div class="agent-box">
-      <strong>Prefer to send this to your AI agent?</strong>
-      <p>Have Claude, Codex or your local agent collect the deal details, hash your PDFs/screenshots (SHA-256) and submit directly via API.</p>
+      <strong>Send this to your AI agent instead</strong>
+      <p>Let Claude, Codex or your local agent gather the deal details, hash your PDFs/screenshots (SHA-256) and submit directly via API.</p>
       <div class="agent-acts">
         <button type="button" class="ghost" id="copy-agent">Copy prompt for your AI agent</button>
         <a class="ghost" id="schema-link" href="https://api.emera.social/v1/brands/schema" target="_blank" rel="noopener">API schema JSON</a>
@@ -557,21 +561,21 @@ function html(github, route) {
     <label class="wide">One-line summary<input name="summary" required maxlength="140" placeholder="Never paid $2,500 invoice after two reels went live"></label>
     <label class="wide">What happened? <small>dates, deliverables, payment terms, communication</small><textarea name="details" required maxlength="4000" placeholder="Share the facts clearly so other creators know what to watch out for."></textarea></label>
     <div class="wide">
-      <label>Supporting documents <small>optional, private — PDF, PNG, JPG, WebP (up to 5 files, 10 MB each)</small></label>
+      <label>Supporting documents <small>optional, private (PDF, PNG, JPG, WebP, up to 5 files, 10 MB each)</small></label>
       <div class="drop" id="drop" style="margin-top:6px">
         <strong>Click or drop contracts, invoices or screenshots</strong>
-        <small>Kept private for Emera verification only</small>
+        <small>Kept private for Emera moderators. Personal details are blurred before anything goes live.</small>
         <input id="f-files" type="file" name="files" multiple accept="application/pdf,image/png,image/jpeg,image/webp">
       </div>
       <ul class="flist" id="flist"></ul>
     </div>
-    <label class="wide">Your email <small>private, never published — used only to verify your report</small><input type="email" name="contactEmail" required maxlength="254" placeholder="you@domain.com"></label>
+    <label class="wide">Your email <small>private, never published, used only to verify your report</small><input type="email" name="contactEmail" required maxlength="254" placeholder="you@domain.com"></label>
     <label class="wide chk"><input id="f-anon" type="checkbox" checked><span>Publish anonymously (recommended)</span></label>
     <label data-id-field hidden>Your name <small>public</small><input name="creatorName" maxlength="80" placeholder="Your name"></label>
     <label data-id-field hidden>Your @handle <small>optional, public</small><input name="creatorHandle" maxlength="40" placeholder="@handle"></label>
     <label class="wide chk"><input id="f-att" type="checkbox" required><span>I confirm this reflects my firsthand experience working with this company and is accurate to the best of my knowledge.</span></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="wide"><button class="pill" type="submit" style="width:100%">Submit for verification</button></div>
+    <div class="wide"><button class="pill" type="submit" style="width:100%">Submit for human review</button></div>
     <p class="note" id="form-note" role="status" aria-live="polite"></p>
   </form>
 </section>`;
@@ -618,6 +622,13 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
   <div class="stat bad"><b id="st-shame">0</b><span>On Wall of Shame</span></div>
   <div class="stat ok"><b id="st-fame">0</b><span>On Wall of Fame</span></div>
   <div class="stat"><b id="st-ver">0</b><span>Verified receipts</span></div>
+</div>
+
+<div class="trust" aria-label="Moderation standards">
+  <div class="tc"><b>100% human moderated</b><p>A real person on the Emera team reviews every submission. Nothing publishes automatically.</p></div>
+  <div class="tc"><b>Personal details blurred</b><p>Private emails, phone numbers, addresses and personal identifiers are redacted before publication.</p></div>
+  <div class="tc"><b>Receipts stay private</b><p>Contracts, invoices and screenshots are hashed (SHA-256) and seen only by moderators.</p></div>
+  <div class="tc"><b>Company notified first</b><p>We send Wall of Shame claims to the company for a response before making anything public.</p></div>
 </div>
 
 ${route.submitFirst ? `${submitSection}\n${directorySection}` : `${directorySection}\n${submitSection}`}

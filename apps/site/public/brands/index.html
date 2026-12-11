@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creator Wall of Shame &amp; Wall of Fame | Emera</title>
-<meta name="description" content="Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly.">
+<meta name="description" content="100% human-moderated creator reviews of brands, agencies and sponsors. Personal details are blurred, receipts stay private, and companies are contacted before anything goes live.">
 <link rel="canonical" href="https://emera.social/brands/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emera">
 <meta property="og:title" content="Creator Wall of Shame &amp; Wall of Fame">
-<meta property="og:description" content="Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly.">
+<meta property="og:description" content="100% human-moderated creator reviews of brands, agencies and sponsors. Personal details are blurred, receipts stay private, and companies are contacted before anything goes live.">
 <meta property="og:url" content="https://emera.social/brands/">
 <meta property="og:image" content="https://emera.social/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Creator Wall of Shame &amp; Wall of Fame">
-<meta name="twitter:description" content="Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly.">
+<meta name="twitter:description" content="100% human-moderated creator reviews of brands, agencies and sponsors. Personal details are blurred, receipts stay private, and companies are contacted before anything goes live.">
 <meta name="twitter:image" content="https://emera.social/assets/og.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -144,7 +144,11 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 .faqs summary{cursor:pointer;font-weight:700;font-size:1rem}
 .faqs details p{margin-top:8px;color:var(--ink2);font-size:.95rem}
 .co-link{font-size:.82rem;color:var(--sunink);text-decoration:none;font-weight:600}
-@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.submit-box{grid-template-columns:1fr}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.trust .tc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.trust .tc b{display:block;font:700 .95rem var(--disp);letter-spacing:-.02em}
+.trust .tc p{margin-top:6px;font-size:.88rem;color:var(--ink2);line-height:1.45}
+@media (max-width:900px){.stats,.trust{grid-template-columns:1fr 1fr}.submit-box{grid-template-columns:1fr}}
 @media (max-width:600px){.form{grid-template-columns:1fr}.controls{margin-left:0;width:100%}.controls input{max-width:none}}
 .gh{display:inline-flex;align-items:stretch;border-radius:999px;border:1px solid var(--gh-line,var(--line));background:var(--gh-bg,color-mix(in srgb,var(--ink) 6%,transparent));color:var(--gh-ink,var(--ink));font:600 .92rem/1 var(--body);text-decoration:none;overflow:hidden;transition:background .15s,border-color .15s}
 .gh:hover{background:var(--gh-hover,color-mix(in srgb,var(--ink) 12%,transparent))}
@@ -207,8 +211,8 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 .em-m .note{margin-top:8px;padding-left:2px;font-size:.9rem;min-height:0}
 .em-m .note:empty{display:none}
 .em-m .em-fine{margin-top:10px;font-size:.82rem;color:var(--ink3)}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Creator Wall of Shame & Wall of Fame | Emera","url":"https://emera.social/brands/","description":"Crowdsourced creator reviews of brands, agencies and sponsors. Browse the Wall of Shame and Wall of Fame, submit receipts privately and check who pays fairly."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Emera verify creator brand reviews?","acceptedAnswer":{"@type":"Answer","text":"Every submission enters a moderation queue before going live. Creators can attach contracts, invoices or email screenshots privately; moderators verify the receipts and mark verified reviews with a Receipts verified badge."}},{"@type":"Question","name":"Are uploaded contracts, invoices or screenshots ever published?","acceptedAnswer":{"@type":"Answer","text":"No. Supporting documents are hashed (SHA-256) and stored privately for Emera moderators only. They are never publicly accessible."}},{"@type":"Question","name":"Can a company respond to a review on the Wall of Shame?","acceptedAnswer":{"@type":"Answer","text":"Yes. Named companies can submit a verified response or correction to support@emera.social, which is published directly alongside the creator's review."}},{"@type":"Question","name":"Can I submit a claim programmatically or through my AI agent?","acceptedAnswer":{"@type":"Answer","text":"Yes. POST JSON (with base64-encoded receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Creator Wall of Shame & Wall of Fame | Emera","url":"https://emera.social/brands/","description":"100% human-moderated creator reviews of brands, agencies and sponsors. Personal details are blurred, receipts stay private, and companies are contacted before anything goes live."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Emera moderate and verify every review?","acceptedAnswer":{"@type":"Answer","text":"100% of submissions are reviewed by a real person on our team. We check uploaded contracts, invoices or screenshots privately, blur or strip any personal details, and verify the claim before anything goes live."}},{"@type":"Question","name":"Do you blur personal details and keep documents private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Supporting files are hashed (SHA-256) and stored privately for our moderators only. They are never published. We also redact private emails, phone numbers, home addresses and personal names before publishing any review."}},{"@type":"Question","name":"Do you contact the company before publishing a Wall of Shame report?","acceptedAnswer":{"@type":"Answer","text":"Yes. Before a Wall of Shame report goes live, we send the core claim to the named company so they can respond, correct the record or pay what they owe. Their verified response is published alongside the review."}},{"@type":"Question","name":"Can I submit a claim through my AI agent or via API?","acceptedAnswer":{"@type":"Answer","text":"Yes. POST JSON (with base64 receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Emera","item":"https://emera.social/"},{"@type":"ListItem","position":2,"name":"Brand reviews","item":"https://emera.social/brands/"}]}</script>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -255,8 +259,8 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 <nav class="nav"><a data-e="ac010164" class="mk" href="/" aria-label="Emera"><svg viewBox="0 -60 760 760" aria-hidden="true"><use href="#mark"/></svg>emera</a><div class="navr"><a class="gh" href="https://github.com/royherma/emera" rel="noopener" aria-label="Star Emera on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-e="0f7b0c64" class="ghl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 01.67.42l1.88 3.81 4.2.61a.75.75 0 01.42 1.28l-3.04 2.96.72 4.19a.75.75 0 01-1.09.79L8 12.33l-3.76 1.98a.75.75 0 01-1.09-.79l.72-4.19L.83 6.37a.75.75 0 01.42-1.28l4.2-.61L7.33.67A.75.75 0 018 .25z"/></svg>Star</span><span class="ghn" data-stars hidden></span></a><a data-e="48a25074" class="pill" href="/#join" data-open-signup="nav">Create your account</a></div></nav>
 <main data-api="" data-default-view="all">
 <div data-e="a4392c38" class="eyebrow">Creator Brand Index</div>
-<h1 data-e="2881dab6">Wall of Shame &amp; Wall of Fame for creator companies</h1>
-<p data-e="36c234c6" class="lead">Crowdsourced reviews from creators who worked with brands, agencies and sponsors. Submit what happened with private receipts, we verify before publishing, and every company gets a right of reply.</p>
+<h1 data-e="0ed6ba28">Know who pays creators fairly before you sign</h1>
+<p data-e="f5082535" class="lead">The crowdsourced Wall of Shame and Wall of Fame for creator deals. Every report is checked by a real person on our team, personal details are blurred out, and named companies are contacted before anything goes public.</p>
 <div class="cta"><a data-e="7b2d8356" class="pill" href="/report-a-brand/">Report a brand</a><a data-e="fb252132" class="ghost shame-btn" href="/wall-of-shame/">Wall of Shame</a><a data-e="f0668ffb" class="ghost fame-btn" href="/wall-of-fame/">Wall of Fame</a></div>
 
 <div class="stats" aria-label="Index stats">
@@ -264,6 +268,13 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
   <div class="stat bad"><b data-e="266f6835-2" id="st-shame">0</b><span data-e="73e6f629">On Wall of Shame</span></div>
   <div class="stat ok"><b data-e="266f6835-3" id="st-fame">0</b><span data-e="2973e809">On Wall of Fame</span></div>
   <div class="stat"><b data-e="266f6835-4" id="st-ver">0</b><span data-e="f8040fb5">Verified receipts</span></div>
+</div>
+
+<div class="trust" aria-label="Moderation standards">
+  <div class="tc"><b data-e="6e3d2fa3">100% human moderated</b><p data-e="6436006c">A real person on the Emera team reviews every submission. Nothing publishes automatically.</p></div>
+  <div class="tc"><b data-e="1a21e4cd">Personal details blurred</b><p data-e="697d9fce">Private emails, phone numbers, addresses and personal identifiers are redacted before publication.</p></div>
+  <div class="tc"><b data-e="13d1abb2">Receipts stay private</b><p data-e="eb2c31e8">Contracts, invoices and screenshots are hashed (SHA-256) and seen only by moderators.</p></div>
+  <div class="tc"><b data-e="d7aaa525">Company notified first</b><p data-e="a7100786">We send Wall of Shame claims to the company for a response before making anything public.</p></div>
 </div>
 
 <section id="directory" aria-labelledby="h-dir">
@@ -302,18 +313,18 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 </section>
 <section id="submit" class="submit-box" aria-labelledby="h-sub">
   <div>
-    <div data-e="c39cd77c" class="eyebrow">Submit a report</div>
-    <h2 data-e="47cdbe1d" id="h-sub">Worked with a shady company — or a great one?</h2>
-    <p data-e="71d8be9e">Add a company to the Wall of Shame or Wall of Fame. Upload contracts, invoices or screenshots to back up your report.</p>
+    <div data-e="6f757b54" class="eyebrow">100% human moderated</div>
+    <h2 data-e="5c0f5f13" id="h-sub">Put the deal on record</h2>
+    <p data-e="4df0822e">Worked with a company that ripped you off, or one that treated you right? Share the facts with private receipts.</p>
     <ul class="rules">
-      <li data-e="cef0a352"><strong>Documents stay private.</strong> Files go straight to Emera moderators for verification and are never published publicly.</li>
-      <li data-e="5343c425"><strong>Moderated before going live.</strong> Every submission is reviewed so the index stays credible and fair.</li>
-      <li data-e="c6e50ad6"><strong>Anonymous by default.</strong> Your email is only for private verification and never shown on the site.</li>
-      <li data-e="32627f3f"><strong>Right of reply.</strong> Named companies can submit a verified response that appears alongside the review.</li>
+      <li data-e="87cc9d58"><strong>100% human reviewed.</strong> Nothing auto-publishes. A real person on the Emera team checks every claim.</li>
+      <li data-e="4699a725"><strong>Personal details blurred and redacted.</strong> We strip private emails, phone numbers, addresses and personal identifiers before anything goes live.</li>
+      <li data-e="66a96137"><strong>Receipts stay strictly private.</strong> Contracts, invoices and screenshots are hashed (SHA-256) and only seen by moderators for verification.</li>
+      <li data-e="be43ad52"><strong>Company contacted before publishing.</strong> We send Wall of Shame claims to the named company first so they can respond or fix it before the report goes public.</li>
     </ul>
     <div class="agent-box">
-      <strong data-e="4b8d5283">Prefer to send this to your AI agent?</strong>
-      <p data-e="ac5ce96e">Have Claude, Codex or your local agent collect the deal details, hash your PDFs/screenshots (SHA-256) and submit directly via API.</p>
+      <strong data-e="138b3806">Send this to your AI agent instead</strong>
+      <p data-e="a5523325">Let Claude, Codex or your local agent gather the deal details, hash your PDFs/screenshots (SHA-256) and submit directly via API.</p>
       <div class="agent-acts">
         <button data-e="1eddc61f" type="button" class="ghost" id="copy-agent">Copy prompt for your AI agent</button>
         <a data-e="f3cef25c" class="ghost" id="schema-link" href="https://api.emera.social/v1/brands/schema" target="_blank" rel="noopener">API schema JSON</a>
@@ -351,21 +362,21 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
     <label data-e="6ba814a6" class="wide">One-line summary<input name="summary" required maxlength="140" placeholder="Never paid $2,500 invoice after two reels went live"></label>
     <label data-e="3dd62fb2" class="wide">What happened? <small>dates, deliverables, payment terms, communication</small><textarea name="details" required maxlength="4000" placeholder="Share the facts clearly so other creators know what to watch out for."></textarea></label>
     <div class="wide">
-      <label data-e="f406bbc6">Supporting documents <small>optional, private — PDF, PNG, JPG, WebP (up to 5 files, 10 MB each)</small></label>
+      <label data-e="0a230f7d">Supporting documents <small>optional, private (PDF, PNG, JPG, WebP, up to 5 files, 10 MB each)</small></label>
       <div class="drop" id="drop" style="margin-top:6px">
         <strong data-e="73c9d90b">Click or drop contracts, invoices or screenshots</strong>
-        <small data-e="1622d55b">Kept private for Emera verification only</small>
+        <small data-e="9fedbd4d">Kept private for Emera moderators. Personal details are blurred before anything goes live.</small>
         <input id="f-files" type="file" name="files" multiple accept="application/pdf,image/png,image/jpeg,image/webp">
       </div>
       <ul class="flist" id="flist"></ul>
     </div>
-    <label data-e="b2531538" class="wide">Your email <small>private, never published — used only to verify your report</small><input type="email" name="contactEmail" required maxlength="254" placeholder="you@domain.com"></label>
+    <label data-e="79f5fe99" class="wide">Your email <small>private, never published, used only to verify your report</small><input type="email" name="contactEmail" required maxlength="254" placeholder="you@domain.com"></label>
     <label class="wide chk"><input id="f-anon" type="checkbox" checked><span data-e="cce42902">Publish anonymously (recommended)</span></label>
     <label data-e="dbc270b6" data-id-field hidden>Your name <small>public</small><input name="creatorName" maxlength="80" placeholder="Your name"></label>
     <label data-e="079f8a8f" data-id-field hidden>Your @handle <small>optional, public</small><input name="creatorHandle" maxlength="40" placeholder="@handle"></label>
     <label class="wide chk"><input id="f-att" type="checkbox" required><span data-e="3fdc689c">I confirm this reflects my firsthand experience working with this company and is accurate to the best of my knowledge.</span></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="wide"><button data-e="671af9d9" class="pill" type="submit" style="width:100%">Submit for verification</button></div>
+    <div class="wide"><button data-e="b8f10da6" class="pill" type="submit" style="width:100%">Submit for human review</button></div>
     <p class="note" id="form-note" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -373,10 +384,10 @@ h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 var(--disp);letter-spacing:-.035em;tex
 <section aria-labelledby="h-faq">
   <h2 data-e="bf10dc5f" id="h-faq">Questions</h2>
   <div class="faqs">
-    <details><summary data-e="225215aa">How does Emera verify creator brand reviews?</summary><p data-e="c2b8cf63">Every submission enters a moderation queue before going live. Creators can attach contracts, invoices or email screenshots privately; moderators verify the receipts and mark verified reviews with a Receipts verified badge.</p></details>
-    <details><summary data-e="88b7cf46">Are uploaded contracts, invoices or screenshots ever published?</summary><p data-e="2f0fd885">No. Supporting documents are hashed (SHA-256) and stored privately for Emera moderators only. They are never publicly accessible.</p></details>
-    <details><summary data-e="b8dab09c">Can a company respond to a review on the Wall of Shame?</summary><p data-e="3a712288">Yes. Named companies can submit a verified response or correction to support@emera.social, which is published directly alongside the creator's review.</p></details>
-    <details><summary data-e="1ab9bbd2">Can I submit a claim programmatically or through my AI agent?</summary><p data-e="cb76d973">Yes. POST JSON (with base64-encoded receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above.</p></details>
+    <details><summary data-e="f64e1a86">How does Emera moderate and verify every review?</summary><p data-e="459f4f02">100% of submissions are reviewed by a real person on our team. We check uploaded contracts, invoices or screenshots privately, blur or strip any personal details, and verify the claim before anything goes live.</p></details>
+    <details><summary data-e="462abd15">Do you blur personal details and keep documents private?</summary><p data-e="27c43391">Yes. Supporting files are hashed (SHA-256) and stored privately for our moderators only. They are never published. We also redact private emails, phone numbers, home addresses and personal names before publishing any review.</p></details>
+    <details><summary data-e="4cb86248">Do you contact the company before publishing a Wall of Shame report?</summary><p data-e="a418dc0a">Yes. Before a Wall of Shame report goes live, we send the core claim to the named company so they can respond, correct the record or pay what they owe. Their verified response is published alongside the review.</p></details>
+    <details><summary data-e="293d3028">Can I submit a claim through my AI agent or via API?</summary><p data-e="5802eae5">Yes. POST JSON (with base64 receipts and optional SHA-256 hashes) or multipart/form-data to /v1/brands/reviews. Use the Copy prompt for your AI agent button in the form above.</p></details>
   </div>
 </section>
 
@@ -636,7 +647,7 @@ function render(data){
     var ver=r.evidenceVerified?'<span class="bdg ok">Receipts verified</span>':(r.evidenceCount?'<span class="bdg">Receipts on file</span>':'');
     var deal=r.dealValueUsd?'<span class="bdg">$'+Number(r.dealValueUsd).toLocaleString()+' deal</span>':'';
     var dom=r.companyDomain?'<a href="https://'+esc(r.companyDomain)+'" rel="noopener nofollow" target="_blank">'+esc(r.companyDomain)+'</a>':'';
-    var reply=r.companyReply?'<div class="reply"><b>Company response</b>'+esc(r.companyReply)+'</div>':'';
+    var reply=r.companyReply?'<div class="reply"><b>Company response</b>'+esc(r.companyReply)+'</div>':(r.companyNotifiedAt?'<div class="reply"><b>Company contacted before publishing</b>Emera reached out to this company for a response before this review went live.</div>':'');
     return '<article class="rev'+(isShame?' shame':'')+'"><div class="rev-hd"><div class="rev-co"><strong>'+esc(r.companyName)+'</strong>'+dom+'</div>'+
       '<div class="badges"><span class="bdg '+rCls+'">'+esc(rLbl)+'</span><span class="bdg">'+esc(CAT[r.category]||r.category)+'</span>'+deal+ver+'</div></div>'+
       '<h3>'+esc(r.summary)+'</h3><p class="body">'+esc(r.details)+'</p>'+reply+
