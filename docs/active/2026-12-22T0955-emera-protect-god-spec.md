@@ -198,11 +198,7 @@ No guessing. Every channel, landing page, iOS install, and takedown reports into
 4. Build **iOS 1.1** (Shield-first default tab + updated App Store screenshots/metadata) and prepare submission via `apps/mobile/scripts/ios-release.sh`.
 5. Update `data/plan.json` and `docs/master-plan.md` to reflect iOS 1.0 live + this Protect-first roadmap.
 
-### The 4 Founder-Only Unlocks (WHEN / WHERE / HOW / IF SKIPPED)
-
-| # | Action | WHEN | WHERE | HOW | IF SKIPPED |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **Upgrade SerpAPI ($75/mo, 5k scans)** | Now (today) | https://serpapi.com/manage-api-key (sign in with TechGuyver account) | Upgrade Free -> Developer ($75/mo); key stays the same | Scanner stays dead at `5/5` scans/month; zero real copies can be found |
-| 2 | **Claim `@emerasocial` handles** | Today | Instagram, TikTok, YouTube (TechGuyver logins) | Create `@emerasocial` on all 3 so official links & tags resolve | Squatters take the handle once proof reels go live |
-| 3 | **Meta App Review + Rights Manager** | This week | https://developers.facebook.com/apps (TechGuyver Business) & https://rightsmanager.fb.com | Submit `docs/meta/instagram-app-review.md` + apply as IP agent | Open web scanning works, but automated inside-IG scanning & 1-click IG import stay blocked |
-| 4 | **Approve iOS 1.1 Store Copy & Hero** | When Phase 0 build is ready (~48h) | http://agora.localhost:5035 (Dashboard Review tab) | 1-click Approve on Title (`Emera: Protect Your IP & Face`), Subtitle (`Stop Copycats & Fake Accounts`), and Instant Check hero | App Store keeps pitching `"OS Social Network"` and misses search intent for IP/identity protection |
+### Founder Decisions Locked (2026-12-22)
+- **No paid SerpAPI ($75/mo):** Killed. Open-web scanning moves to $0/owned infrastructure (local Mac worker / Cloudflare Browser Rendering / PDQ + flipped-hash + Meta Rights Manager + fan/creator reports).
+- **No `@emerasocial` social accounts:** Dropped. Growth runs through `@techguyver`, creator Taken-Down Receipts, `/check/`, and SEO — never maintaining a separate brand social account.
+- **iOS 1.1 approved:** Shield-first Tab 1 + Protect-first App Store metadata (`Emera: Protect Your IP & Face` / `Stop Copycats & Fake Accounts`).

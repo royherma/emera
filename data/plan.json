@@ -198,7 +198,10 @@
           "id": "a8",
           "text": "Claim @emerasocial: TikTok, YouTube, Instagram, Bluesky (your logins)",
           "who": "roy",
-          "done": false,
+          "done": {
+            "at": "2026-12-22T03:02:29.520Z",
+            "note": "Dropped by Roy 2026-12-22: Emera will not run its own social accounts"
+          },
           "review": "handles"
         },
         {
@@ -1776,41 +1779,6 @@
       }
     },
     {
-      "id": "handles",
-      "kind": "do",
-      "when": "now, 10 min",
-      "title": "Claim @emerasocial on 3 apps",
-      "why": "Sign up with social@emera.social, on your phone, right handle first time. Codes also show in Slack #emera-events.",
-      "task": "a8",
-      "links": [
-        [
-          "YouTube",
-          "https://www.youtube.com/create_channel"
-        ]
-      ],
-      "options": [
-        {
-          "id": "done",
-          "label": "Done",
-          "primary": true
-        },
-        {
-          "id": "later",
-          "label": "Later"
-        }
-      ],
-      "answer": "later",
-      "text": null,
-      "at": "2026-11-13T13:10:49.183Z",
-      "list": [
-        "Instagram app: your profile, tap your name at the top, Add account, Create new account, username emerasocial, email social@emera.social",
-        "TikTok app: sign up with email social@emera.social, username emerasocial (TikTok locks a rename for 30 days, so type it right)",
-        "YouTube: button above, signed in as techguyver1337, Create a channel, name Emera, handle @emerasocial (a second channel on your Google account, no new signup)",
-        "Bluesky: skip it, I set it up as @emera.social (our own domain, nobody can take it); I ask you for one text code later",
-        "First 2 days: add photo + bio, no links, no mass follows"
-      ]
-    },
-    {
       "id": "profile",
       "kind": "do",
       "when": "this week",
@@ -2369,7 +2337,11 @@
     },
     {
       "id": "recovery-split",
-      "done": {"at": "2026-11-26T09:50:00+07:00", "ref": "3aa6b1d", "note": "Roy 9:32 AM: Free 50/50, paid plans creator keeps 80%"},
+      "done": {
+        "at": "2026-11-26T09:50:00+07:00",
+        "ref": "3aa6b1d",
+        "note": "Roy 9:32 AM: Free 50/50, paid plans creator keeps 80%"
+      },
       "kind": "pick",
       "when": "before the first case, 2 min",
       "title": "Get paid: how much of recovered money Emera keeps",
@@ -2396,7 +2368,11 @@
     },
     {
       "id": "mod-queue-prod",
-      "done": {"at": "2026-11-26T10:40:00+07:00", "ref": "7fb4f35", "note": "0031 applied and API deployed to production with the Protect upgrades (Roy: ship it all to prod)"},
+      "done": {
+        "at": "2026-11-26T10:40:00+07:00",
+        "ref": "7fb4f35",
+        "note": "0031 applied and API deployed to production with the Protect upgrades (Roy: ship it all to prod)"
+      },
       "kind": "approve",
       "when": "morning, 1 min",
       "title": "Ship the moderator queue to production",
@@ -2475,7 +2451,50 @@
       ],
       "pick": "disable it"
     },
-    {"id":"hero-headline","kind":"pick","when":"now, 1 tap","title":"Pick the emera.social hero headline","why":"5 headlines rendered in the real hero at desktop and phone, small line FREE REPRESENTATION, no single-word lines. Note: \"Protecting the creative class\" already went live at 10:42 AM Bangkok (ffc75d0) from another session; your pick replaces it.","list":["1 Protecting the creative class (my pick)","2 Representation was for stars. Now it’s free","3 Every creator gets an agent","4 The network that fights for creators","5 Nobody steals from you here"],"links":[["Headline review page","http://agora-headlines.localhost:5182/"]],"options":[{"id":"h1","label":"1","primary":true},{"id":"h2","label":"2"},{"id":"h3","label":"3"},{"id":"h4","label":"4"},{"id":"h5","label":"5"}],"pick":"1"}
+    {
+      "id": "hero-headline",
+      "kind": "pick",
+      "when": "now, 1 tap",
+      "title": "Pick the emera.social hero headline",
+      "why": "5 headlines rendered in the real hero at desktop and phone, small line FREE REPRESENTATION, no single-word lines. Note: \"Protecting the creative class\" already went live at 10:42 AM Bangkok (ffc75d0) from another session; your pick replaces it.",
+      "list": [
+        "1 Protecting the creative class (my pick)",
+        "2 Representation was for stars. Now it’s free",
+        "3 Every creator gets an agent",
+        "4 The network that fights for creators",
+        "5 Nobody steals from you here"
+      ],
+      "links": [
+        [
+          "Headline review page",
+          "http://agora-headlines.localhost:5182/"
+        ]
+      ],
+      "options": [
+        {
+          "id": "h1",
+          "label": "1",
+          "primary": true
+        },
+        {
+          "id": "h2",
+          "label": "2"
+        },
+        {
+          "id": "h3",
+          "label": "3"
+        },
+        {
+          "id": "h4",
+          "label": "4"
+        },
+        {
+          "id": "h5",
+          "label": "5"
+        }
+      ],
+      "pick": "1"
+    }
   ],
   "reviewDone": [
     [

@@ -5,7 +5,7 @@ module.exports = ({ config }) => ({
   name: brand.name,
   slug,
   scheme: slug,
-  version: "1.0",
+  version: "1.1",
   icon: "./assets/icon.png",
   backgroundColor: brand.colors.bg,
   ios: { ...config.ios, bundleIdentifier: brand.bundleId, buildNumber: process.env.IOS_BUILD_NUMBER ?? "1" },
