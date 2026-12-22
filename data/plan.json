@@ -2475,19 +2475,7 @@
       ],
       "pick": "disable it"
     },
-    {
-      "id": "app-review-260fd6a8",
-      "kind": "do",
-      "title": "Resubmit Emera iOS 1.0 (6): age rating fixed",
-      "why": "Apple 2.3.6 on 260fd6a8: Messaging and Chat had to be Yes. Set by API 2026-12-11 12:55 AM Bangkok, re-read shows true. No new build needed.",
-      "list": [
-        "1. Open App Review for app 6834311747, paste the reply in .claude/artifacts/app-review/260fd6a8-reply.txt (also a Gmail draft)",
-        "2. Resubmit 1.0 build 6"
-      ],
-      "link": "https://appstoreconnect.apple.com/apps/6834311747/distribution/reviewsubmissions",
-      "pick": "Reply then resubmit, 2 min",
-      "when": "now"
-    }
+    {"id":"hero-headline","kind":"pick","when":"now, 1 tap","title":"Pick the emera.social hero headline","why":"5 headlines rendered in the real hero at desktop and phone, small line FREE REPRESENTATION, no single-word lines. Note: \"Protecting the creative class\" already went live at 10:42 AM Bangkok (ffc75d0) from another session; your pick replaces it.","list":["1 Protecting the creative class (my pick)","2 Representation was for stars. Now it’s free","3 Every creator gets an agent","4 The network that fights for creators","5 Nobody steals from you here"],"links":[["Headline review page","http://agora-headlines.localhost:5182/"]],"options":[{"id":"h1","label":"1","primary":true},{"id":"h2","label":"2"},{"id":"h3","label":"3"},{"id":"h4","label":"4"},{"id":"h5","label":"5"}],"pick":"1"}
   ],
   "reviewDone": [
     [
