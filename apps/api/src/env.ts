@@ -34,6 +34,7 @@ export type Env = {
   SERP_API_KEY?: string;
   SCAN_MONTHLY_LIMIT?: string;
   SCAN_BATCH?: string;
+  TG_EVENTS_TOKEN?: string;
   SIGNIN_LIMIT?: RateLimit;
   WRITE_LIMIT?: RateLimit;
   POSTS_PER_DAY?: string;

@@ -77,8 +77,8 @@ export function screenProps(o) {
   };
 }
 
-const CTA_PLACEMENT = /^(nav|hero|inline|sticky|modal|exit|bottom|tool|protect)$/;
-const CTA_ACTION = /^(click|modal_open|dismiss|submit)$/;
+const CTA_PLACEMENT = /^(nav|hero|inline|sticky|modal|exit|bottom|tool|protect|check|impersonator)$/;
+const CTA_ACTION = /^(click|modal_open|dismiss|submit|scan_preview)$/;
 
 async function eventApi(request, env) {
   const visitor = cookie(request, "em_v");

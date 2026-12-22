@@ -17,7 +17,7 @@ async function all(db, sql, ...args) {
 
 export async function load(env, { visitDays = 30 } = {}) {
   const since = new Date(Date.now() - visitDays * DAY).toISOString();
-  const [early, visits, events, users, posts, media, reports, flags, likes, comments, follows, sponsors, checkouts] = await Promise.all([
+  const [early, visits, events, users, posts, media, reports, flags, likes, comments, follows, sponsors, checkouts, quickChecks, impersonators, appEvents] = await Promise.all([
     all(env.SITE_DB, "SELECT * FROM early_access ORDER BY id"),
     all(env.SITE_DB, "SELECT * FROM visits WHERE created_at >= ? AND bot = 0 ORDER BY id LIMIT 50000", since),
     all(env.SITE_DB, "SELECT * FROM cta_events WHERE created_at >= ? ORDER BY id LIMIT 50000", since),
@@ -33,6 +33,9 @@ export async function load(env, { visitDays = 30 } = {}) {
       COALESCE(SUM(CASE WHEN s.status = 'paid' THEN s.amount_cents END), 0) AS paid_cents, MAX(s.month) AS last_month
       FROM sponsors p LEFT JOIN sponsorships s ON s.sponsor_id = p.id GROUP BY p.id ORDER BY p.created_at DESC LIMIT 100`),
     all(env.API_DB, "SELECT * FROM fund_checkouts ORDER BY created_at DESC LIMIT 200"),
+    all(env.API_DB, "SELECT id, created_at, query, normalized, platform, risk_score, email, ref, landing_path, tester FROM quick_checks ORDER BY created_at DESC LIMIT 200"),
+    all(env.API_DB, "SELECT id, created_at, target_platform, impersonator_url, impersonator_handle, kind, reporter_email, status, tester FROM impersonator_reports ORDER BY created_at DESC LIMIT 200"),
+    all(env.API_DB, "SELECT id, created_at, platform, event, ref, landing_path, tester FROM app_events ORDER BY created_at DESC LIMIT 500"),
   ]);
   const byId = new Map(users.map((u) => [u.id, u]));
   for (const u of users) u.test = isTest(env, u.email);
@@ -52,7 +55,7 @@ export async function load(env, { visitDays = 30 } = {}) {
     r.handle = u?.handle || null;
     r.test = !!u?.test;
   }
-  return { early, visits: visitsKept, events, users, posts, reports, flags, likes: likes[0]?.n ?? 0, comments: comments[0]?.n ?? 0, follows: follows[0]?.n ?? 0, sponsors, checkouts };
+  return { early, visits: visitsKept, events, users, posts, reports, flags, likes: likes[0]?.n ?? 0, comments: comments[0]?.n ?? 0, follows: follows[0]?.n ?? 0, sponsors, checkouts, quickChecks, impersonators, appEvents };
 }
 
 function sessions(visits) {
@@ -150,6 +153,9 @@ export function adminView(d) {
       posts: real(d.posts).length, postsTest: d.posts.length - real(d.posts).length,
       likes: d.likes, comments: d.comments, follows: d.follows,
       reportsOpen: d.reports.filter((r) => r.status === "new").length, flagsOpen: d.flags.filter((f) => f.status === "new").length,
+      quickChecks: (d.quickChecks || []).filter((q) => !q.tester).length,
+      impersonatorsOpen: (d.impersonators || []).filter((r) => !r.tester && r.status === "open").length,
+      iosEvents: (d.appEvents || []).filter((e) => !e.tester && e.platform === "ios").length,
     },
     funnel: [
       ["Visited", people.length],
@@ -178,6 +184,8 @@ export function adminView(d) {
     flags: [...d.flags].reverse().slice(0, 60).map((f) => ({ target: `${f.target_type} ${f.target_id}`, reason: f.reason, note: f.note, status: f.status, handle: f.handle, at: f.created_at, test: f.test })),
     checkouts: (d.checkouts || []).map((x) => ({ name: x.sponsor_name, email: x.email, status: x.status, monthlyCents: x.monthly_cents, months: x.months, totalCents: x.amount_total, discountCents: x.discount_cents, promo: x.promo_code, at: x.created_at, test: !!x.tester || isTest({}, x.email) })),
     sponsors: (d.sponsors || []).map((x) => ({ id: x.id, name: x.name, url: x.url, line: x.line, banner: x.banner, email: x.email, paidCents: x.paid_cents, lastMonth: x.last_month, at: x.created_at, test: !!x.demo || isTest({}, x.email || "") })),
+    quickChecks: (d.quickChecks || []).slice(0, 100),
+    impersonators: (d.impersonators || []).slice(0, 100),
   };
 }
 

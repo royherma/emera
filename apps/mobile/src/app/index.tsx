@@ -3,5 +3,5 @@ import { useAuth } from "@/state/auth";
 
 export default function Index() {
   const { status } = useAuth();
-  return <Redirect href={status === "in" ? "/feed" : status === "needsHandle" ? "/handle" : "/welcome"} />;
+  return <Redirect href={status === "in" ? "/shield" : status === "needsHandle" ? "/handle" : "/welcome"} />;
 }

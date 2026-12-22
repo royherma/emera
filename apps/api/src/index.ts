@@ -45,6 +45,7 @@ import { exportRoutes } from './export';
 import { spottedRoutes } from './spotted';
 import { badgeRoutes } from './badge';
 import { brandRoutes } from './brands';
+import { telemetryRoutes } from './telemetry';
 
 const app = new Hono<AppEnv>();
 
@@ -98,6 +99,7 @@ app.route('/', exportRoutes);
 app.route('/', spottedRoutes);
 app.route('/', badgeRoutes);
 app.route('/', brandRoutes);
+app.route('/', telemetryRoutes);
 app.route('/', wallRoutes);
 app.route('/', pages);
 app.route('/', adviseRoutes);

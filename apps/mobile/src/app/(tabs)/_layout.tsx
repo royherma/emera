@@ -44,8 +44,8 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
       ]}
     >
       <View style={{ flex: 1, flexDirection: "row", justifyContent: "space-around" }}>
-        {tab("feed", "home", "Home")}
-        {tab("explore", "compass", "Explore")}
+        {tab("shield", "shield", "Shield")}
+        {tab("feed", "home", "Feed")}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Post" onPress={() => go("upload")} style={({ pressed }: PS) => ({ transform: [{ scale: pressed ? 0.95 : 1 }], marginHorizontal: 6 })}>
         <LinearGradient colors={sunGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[{ width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" }, { boxShadow: elevation.sun } as object]}>
@@ -65,8 +65,9 @@ export default function TabsLayout() {
   const { c } = useTheme();
   return (
     <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, tabBarPosition: wide ? "left" : "bottom", sceneStyle: { backgroundColor: c.bg } }}>
+      <Tabs.Screen name="shield" />
       <Tabs.Screen name="feed" />
-      <Tabs.Screen name="explore" />
+      <Tabs.Screen name="explore" options={{ href: null }} />
       <Tabs.Screen name="upload" />
       <Tabs.Screen name="watch" />
       <Tabs.Screen name="me" />

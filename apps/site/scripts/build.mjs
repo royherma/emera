@@ -11,6 +11,7 @@ import { writeProtect } from "./protect.mjs";
 import { writeTools } from "./tools.mjs";
 import { writeBrands } from "./brands.mjs";
 import { personaImages, writePersonas } from "./personas.mjs";
+import { writeCheck } from "./check.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const brand = JSON.parse(readFileSync(join(root, "../../packages/brand/brand.json"), "utf8"));
@@ -65,5 +66,6 @@ writeProtect(new Date().toISOString().slice(0, 10), { github: GITHUB_URL });
 writeTools(new Date().toISOString().slice(0, 10), { github: GITHUB_URL });
 writeBrands(new Date().toISOString().slice(0, 10), { github: GITHUB_URL });
 writePersonas(new Date().toISOString().slice(0, 10), { github: GITHUB_URL });
+writeCheck(new Date().toISOString().slice(0, 10), { github: GITHUB_URL });
 const tagged = tagAll(join(root, "public"));
 console.log("tagged", tagged.total, "editable texts in", tagged.files, "pages");

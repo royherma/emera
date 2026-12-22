@@ -70,7 +70,7 @@ export function funnelHtml({ source = "site", barTitle = "Get free representatio
 </div>`;
 }
 
-export const funnelScript = `<script>(function(){
+export const funnelScript = `<script defer src="https://tg-events.techguyver1337.workers.dev/b.js?p=emera"></script><script>(function(){
 var EMAIL=/^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+$/;
 var q=new URLSearchParams(location.search);
 var pageSource=q.get("utm_source")||q.get("ref")||"site";
@@ -174,6 +174,7 @@ document.querySelectorAll("[data-signup]").forEach(function(form){
       .then(function(x){
         if(x.ok&&x.j.ok){
           signedUp=true;try{sessionStorage.setItem("em_signed_up","1")}catch(e){}
+          try{if(window.tgTrack)window.tgTrack("signup",{email:em})}catch(e){}
           if(note){note.textContent="Opening Emera...";note.classList.add("ok")}
           location.href="/sign-in?email="+encodeURIComponent(em)+(nextPath?"&next="+encodeURIComponent(nextPath):"");
         }else{

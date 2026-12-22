@@ -8,6 +8,7 @@ import { Banner, Button, Field, IconButton } from "@/components/ui";
 import { api } from "@/lib/api";
 import { radius, space, type } from "@/lib/theme";
 import { shareLink } from "@/lib/share";
+import { trackAppEvent } from "@/lib/telemetry";
 import { ApiError, FoundCopy, ProtectPlan, SpottedCopy, Takedown } from "@/lib/types";
 import { Icon } from "@/components/Icon";
 import { useTheme } from "@/state/theme";
@@ -46,6 +47,7 @@ function TakedownRow({ t }: { t: Takedown }) {
             kind="secondary"
             onPress={async () => {
               const how = await shareLink(t.receiptUrl!, `Removed ${days} from ${t.site}`);
+              void trackAppEvent("receipt_shared", { site: t.site, how });
               if (how === "copied") toast("Link copied");
             }}
             style={{ alignSelf: "flex-start", marginTop: space[1] }}

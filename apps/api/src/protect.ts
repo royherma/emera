@@ -3,6 +3,7 @@ import type { AppEnv, Env } from './env';
 import { fail, readJson } from './http';
 import { requireAuth } from './auth';
 import { stripeCall } from './stripe';
+import { forwardTgEvent } from './telemetry';
 
 export const PLANS = { creator: 'protect_creator_monthly', pro: 'protect_pro_monthly' } as const;
 type Plan = keyof typeof PLANS;
@@ -243,7 +244,21 @@ async function setPlan(env: Env, userId: string, plan: string, until: number | n
   const res = await env.DB.prepare(
     `UPDATE users SET plan = ?, plan_until = ?, stripe_customer_id = COALESCE(?, stripe_customer_id), stripe_subscription_id = ? WHERE id = ?`,
   ).bind(plan, until, customer ?? null, subId, userId).run();
-  if (res.meta.changes) await logPlanEvent(env, { userId, plan, until, kind: plan === 'free' ? 'ended' : 'active' });
+  if (res.meta.changes) {
+    await logPlanEvent(env, { userId, plan, until, kind: plan === 'free' ? 'ended' : 'active' });
+    if (plan === 'creator' || plan === 'pro') {
+      const u = await env.DB.prepare('SELECT email, display_name FROM users WHERE id = ?').bind(userId).first<{ email: string; display_name: string }>();
+      if (u?.email) {
+        await forwardTgEvent(env, {
+          kind: 'customer',
+          email: u.email,
+          name: u.display_name || undefined,
+          amount_cents: plan === 'pro' ? 10000 : 1000,
+          plan: `protect_${plan}`,
+        });
+      }
+    }
+  }
   return res.meta.changes ? 'plan_set' : 'ignored';
 }
 

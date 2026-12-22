@@ -4,6 +4,7 @@ import { fail, readJson } from './http';
 import { EMAIL_RE, bookSponsorship, cleanUrl, fundAdmin, fundOn, monthOf, refundSponsorship, shiftMonth } from './fund';
 import { MAX_CHECKOUT_MONTHS, MIN_MONTHLY_CENTS } from './fundRules';
 import { handleProtectEvent } from './protect';
+import { forwardTgEvent } from './telemetry';
 
 const STRIPE = 'https://api.stripe.com/v1';
 const SIG_TOLERANCE_S = 300;
@@ -183,6 +184,15 @@ async function onPaid(env: Env, s: Session) {
     stripeSession: s.id,
     paymentIntent: s.payment_intent,
   });
+  if (s.customer_details?.email) {
+    await forwardTgEvent(env, {
+      kind: 'customer',
+      email: s.customer_details.email.toLowerCase(),
+      name,
+      amount_cents: s.amount_total,
+      plan: 'sponsor',
+    });
+  }
   return 'booked';
 }
 
