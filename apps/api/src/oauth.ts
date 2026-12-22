@@ -90,7 +90,10 @@ oauthRoutes.get('/oauth/authorize', async (c) => {
     return c.redirect(u.toString());
   }
   const params = JSON.stringify({ client_id: client.id, redirect_uri: q.redirect_uri, code_challenge: q.code_challenge, state: q.state ?? null });
-  return c.html(authorizePage(client.name, params));
+  const nonce = newId(16);
+  c.header('Content-Security-Policy', `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`);
+  c.header('Cache-Control', 'no-store');
+  return c.html(authorizePage(client.name, params, nonce));
 });
 
 oauthRoutes.post('/oauth/approve', requireAuth, async (c) => {
@@ -130,7 +133,16 @@ oauthRoutes.post('/oauth/token', async (c) => {
   return c.json({ error: 'unsupported_grant_type' }, 400);
 });
 
-function authorizePage(clientName: string, params: string): string {
+function safeJsonForScript(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function authorizePage(clientName: string, params: string, nonce: string): string {
   const { bg, ink, accent } = BRAND.colors;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect ${esc(clientName)} to ${BRAND.name}</title>
 <style>*{box-sizing:border-box;margin:0}body{background:${bg};color:${ink};font:16px/1.4 -apple-system,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
@@ -139,11 +151,11 @@ input{width:100%;font:inherit;padding:12px 14px;border:1px solid #e6dccd;border-
 button.alt{background:none;color:#7a6a5c;font-weight:500;margin-top:6px}.err{color:#b4441f;font-size:14px;min-height:20px;margin-top:6px}.rows{margin:-6px 0 16px}.row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-top:1px solid #efe6d8;font-size:14.5px;line-height:1.4}.row b{font-weight:600}.row span{color:#5c4d40}.mark{font-weight:800;color:${accent};letter-spacing:-.02em;margin-bottom:18px}</style></head>
 <body><main><div class="mark">${BRAND.name}</div>
 <form id="f"><h1 id="h">Connect ${esc(clientName)}</h1><p id="p">Sign in to let it import and post for you. We email you a 6-digit code.</p><div id="fields"><input id="email" type="email" autocomplete="email" placeholder="Your email" required></div><button id="go">Send code</button><div class="err" id="err"></div></form></main>
-<script>
-const P=${JSON.stringify(params)},Q=JSON.parse(P),$=(i)=>document.getElementById(i);let step='email',email='',token='',user=null;
+<script nonce="${nonce}">
+const P=${safeJsonForScript(params)},Q=JSON.parse(P),$=(i)=>document.getElementById(i);let step='email',email='',token='',user=null;
 async function api(path,body,auth){const r=await fetch(path,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth?{Authorization:'Bearer '+auth}:{}),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||'Something went wrong. Try again.');return j}
 function show(h,p,fields,btn){$('h').textContent=h;$('p').textContent=p;$('fields').innerHTML=fields;$('go').textContent=btn;const i=$('fields').querySelector('input');if(i)i.focus()}
-function allow(){step='allow';show(${JSON.stringify(`Let ${clientName} bring your posts to ${BRAND.name}`)},'You can disconnect it any time.','<div class="rows"><div class="row"><b>Reads from</b><span>Bluesky, Mastodon, Pixelfed or your blog. Read only: it never posts, edits or deletes anything there.</span></div><div class="row"><b>Posts to</b><span>@'+user.handle+' on ${BRAND.name}, and nowhere else.</span></div></div>','Allow')}
+function allow(){step='allow';show(${safeJsonForScript(`Let ${clientName} bring your posts to ${BRAND.name}`)},'You can disconnect it any time.','<div class="rows"><div class="row"><b>Reads from</b><span>Bluesky, Mastodon, Pixelfed or your blog. Read only: it never posts, edits or deletes anything there.</span></div><div class="row"><b>Posts to</b><span>@'+user.handle+' on ${BRAND.name}, and nowhere else.</span></div></div>','Allow')}
 $('f').onsubmit=async(e)=>{e.preventDefault();$('err').textContent='';$('go').disabled=true;try{
 if(step==='email'){email=$('email').value.trim();await api('/v1/auth/start',{email});step='code';show('Check your email','Enter the 6-digit code we sent to '+email+'.','<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required>','Continue')}
 else if(step==='code'){const r=await api('/v1/auth/verify',{email,code:$('code').value.trim()});token=r.token;user=r.user;if(user.handle)allow();else{step='handle';show('Pick your name','This is how people find you on ${BRAND.name}.','<input id="name" placeholder="Your name" required><input id="handle" placeholder="handle" required>','Continue');$('name').oninput=()=>{$('handle').value=$('name').value.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)}}}
