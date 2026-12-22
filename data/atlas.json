@@ -1,16 +1,16 @@
 {
- "builtAt": "2026-11-28T03:12:02.380Z",
+ "builtAt": "2026-11-29T21:28:44.313Z",
  "git": {
-  "sha": "eae3763",
-  "dirty": false,
-  "branch": "copy/protected-everywhere"
+  "sha": "7fb1c3a",
+  "dirty": true,
+  "branch": "main"
  },
  "summary": {
-  "screens": 39,
-  "endpoints": 141,
-  "tables": 48,
+  "screens": 40,
+  "endpoints": 152,
+  "tables": 49,
   "stories": 18,
-  "edges": 653,
+  "edges": 688,
   "coverage": 88,
   "stepsBuilt": 47,
   "stepsCounted": 54
@@ -55,12 +55,37 @@
     }
    ],
    "apiCalls": [
-    "setHandle"
+    "setHandle",
+    "protectMe"
+   ],
+   "nav": [
+    "/protect-step"
+   ],
+   "shots": {},
+   "states": [],
+   "slug": "handle",
+   "forwardsTo": null
+  },
+  {
+   "surface": "app",
+   "route": "/protect-step",
+   "file": "apps/mobile/src/app/(auth)/protect-step.tsx",
+   "group": "auth",
+   "shell": false,
+   "access": "signed out",
+   "notes": [
+    {
+     "platform": "ios",
+     "text": "keyboard-avoiding padding"
+    }
+   ],
+   "apiCalls": [
+    "protectOptIn"
    ],
    "nav": [],
    "shots": {},
    "states": [],
-   "slug": "handle",
+   "slug": null,
    "forwardsTo": null
   },
   {
@@ -921,6 +946,7 @@
    ],
    "nav": [
     "/feed",
+    "/protect",
     "/u/:handle",
     "/p/:id",
     "/comments/:id"
@@ -957,6 +983,8 @@
    ],
    "apiCalls": [
     "post",
+    "protectMe",
+    "protectOptIn",
     "watch",
     "fundPage",
     "profile",
@@ -1050,10 +1078,14 @@
    "apiCalls": [
     "takedownCopy",
     "dismissCopy",
+    "handleSpotted",
     "protectMe",
     "foundCopies",
     "takedowns",
-    "scanNow"
+    "spotted",
+    "scanNow",
+    "protectOptIn",
+    "protectOptOut"
    ],
    "nav": [
     "/report",
@@ -1327,6 +1359,8 @@
    "nav": [],
    "shots": {
     "desktop-day": "data/atlas-shots/site-home/desktop-day.png",
+    "desktop-night": "data/atlas-shots/site-home/desktop-night.png",
+    "phone-day": "data/atlas-shots/site-home/phone-day.png",
     "phone-night": "data/atlas-shots/site-home/phone-night.png"
    },
    "states": [],
@@ -1394,6 +1428,23 @@
    "tables": [
     "users"
    ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/protect/advise",
+   "file": "apps/api/src/advise.ts",
+   "line": 87,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [],
+   "tables": [],
    "r2": [],
    "bodyFields": [],
    "og": false,
@@ -1471,10 +1522,12 @@
    "needsHandle": false,
    "reads": [],
    "writes": [
-    "users"
+    "users",
+    "scan_meta"
    ],
    "tables": [
-    "users"
+    "users",
+    "scan_meta"
    ],
    "r2": [],
    "bodyFields": [
@@ -1489,7 +1542,7 @@
    "method": "GET",
    "path": "/v1/me",
    "file": "apps/api/src/auth.ts",
-   "line": 165,
+   "line": 176,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -1506,7 +1559,7 @@
    "method": "POST",
    "path": "/v1/auth/logout",
    "file": "apps/api/src/auth.ts",
-   "line": 167,
+   "line": 178,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -1527,7 +1580,7 @@
    "method": "POST",
    "path": "/v1/invites",
    "file": "apps/api/src/auth.ts",
-   "line": 176,
+   "line": 187,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -1550,7 +1603,7 @@
    "method": "GET",
    "path": "/v1/invites",
    "file": "apps/api/src/auth.ts",
-   "line": 192,
+   "line": 203,
    "kind": "api",
    "auth": true,
    "needsHandle": true,
@@ -1573,7 +1626,7 @@
    "method": "GET",
    "path": "/v1/invites/:code",
    "file": "apps/api/src/auth.ts",
-   "line": 215,
+   "line": 226,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -1584,6 +1637,27 @@
    "writes": [],
    "tables": [
     "invites",
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/badge/@:handle",
+   "file": "apps/api/src/badge.ts",
+   "line": 9,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users"
+   ],
+   "writes": [],
+   "tables": [
     "users"
    ],
    "r2": [],
@@ -2809,7 +2883,7 @@
    "method": "GET",
    "path": "/health",
    "file": "apps/api/src/index.ts",
-   "line": 52,
+   "line": 56,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3340,7 +3414,7 @@
    "method": "GET",
    "path": "/v1/notifications",
    "file": "apps/api/src/notifications.ts",
-   "line": 46,
+   "line": 49,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3367,7 +3441,7 @@
    "method": "GET",
    "path": "/v1/notifications/unread-count",
    "file": "apps/api/src/notifications.ts",
-   "line": 85,
+   "line": 88,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3388,7 +3462,7 @@
    "method": "POST",
    "path": "/v1/notifications/read",
    "file": "apps/api/src/notifications.ts",
-   "line": 89,
+   "line": 92,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -3563,7 +3637,7 @@
    "method": "GET",
    "path": "/guard.js",
    "file": "apps/api/src/pages.ts",
-   "line": 149,
+   "line": 166,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3580,7 +3654,7 @@
    "method": "GET",
    "path": "/",
    "file": "apps/api/src/pages.ts",
-   "line": 151,
+   "line": 168,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3619,7 +3693,7 @@
    "method": "GET",
    "path": "/invite/:code",
    "file": "apps/api/src/pages.ts",
-   "line": 159,
+   "line": 176,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3642,7 +3716,7 @@
    "method": "GET",
    "path": "/@:handle",
    "file": "apps/api/src/pages.ts",
-   "line": 170,
+   "line": 187,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3681,7 +3755,7 @@
    "method": "GET",
    "path": "/p/:id",
    "file": "apps/api/src/pages.ts",
-   "line": 193,
+   "line": 227,
    "kind": "page",
    "auth": false,
    "needsHandle": false,
@@ -3710,10 +3784,86 @@
     "comments",
     "post_views"
    ],
+   "r2": [
+    "get"
+   ],
+   "bodyFields": [],
+   "og": true,
+   "twitter": true,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/p/:id/spotted",
+   "file": "apps/api/src/pages.ts",
+   "line": 265,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "posts"
+   ],
    "r2": [],
    "bodyFields": [],
    "og": true,
    "twitter": true,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/p/:id/spotted",
+   "file": "apps/api/src/pages.ts",
+   "line": 272,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "sessions",
+    "users"
+   ],
+   "writes": [
+    "spotted",
+    "notifications"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "sessions",
+    "users",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": true,
+   "twitter": true,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/sitemap-creators.xml",
+   "file": "apps/api/src/pages.ts",
+   "line": 311,
+   "kind": "page",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users",
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "users",
+    "posts"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
    "app": "api"
   },
   {
@@ -3926,7 +4076,8 @@
     "displayName",
     "bio",
     "links",
-    "avatarMediaId"
+    "avatarMediaId",
+    "onWall"
    ],
    "og": false,
    "twitter": false,
@@ -4006,7 +4157,7 @@
    "method": "GET",
    "path": "/v1/protect/me",
    "file": "apps/api/src/protect.ts",
-   "line": 106,
+   "line": 121,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4025,9 +4176,55 @@
   },
   {
    "method": "POST",
+   "path": "/v1/protect/opt-in",
+   "file": "apps/api/src/protect.ts",
+   "line": 123,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "users",
+    "plan_events"
+   ],
+   "tables": [
+    "plan_events",
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/protect/opt-out",
+   "file": "apps/api/src/protect.ts",
+   "line": 132,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [
+    "users",
+    "plan_events"
+   ],
+   "tables": [
+    "plan_events",
+    "users"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
    "path": "/v1/protect/portal",
    "file": "apps/api/src/protect.ts",
-   "line": 113,
+   "line": 141,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4048,7 +4245,7 @@
    "method": "POST",
    "path": "/v1/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 38,
+   "line": 53,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4076,7 +4273,7 @@
    "method": "GET",
    "path": "/v1/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 64,
+   "line": 67,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4093,7 +4290,7 @@
    "method": "GET",
    "path": "/v1/mod/reports",
    "file": "apps/api/src/reports.ts",
-   "line": 76,
+   "line": 79,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4110,7 +4307,7 @@
    "method": "PATCH",
    "path": "/v1/mod/reports/:id",
    "file": "apps/api/src/reports.ts",
-   "line": 81,
+   "line": 84,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4133,7 +4330,7 @@
    "method": "GET",
    "path": "/v1/protect/matches",
    "file": "apps/api/src/scan.ts",
-   "line": 303,
+   "line": 330,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4154,7 +4351,7 @@
    "method": "POST",
    "path": "/v1/protect/matches/:id/dismiss",
    "file": "apps/api/src/scan.ts",
-   "line": 317,
+   "line": 344,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4175,7 +4372,7 @@
    "method": "POST",
    "path": "/v1/protect/matches/:id/takedown",
    "file": "apps/api/src/scan.ts",
-   "line": 324,
+   "line": 351,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4198,7 +4395,7 @@
    "method": "POST",
    "path": "/v1/protect/scan-now",
    "file": "apps/api/src/scan.ts",
-   "line": 343,
+   "line": 370,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4224,7 +4421,7 @@
    "method": "POST",
    "path": "/v1/admin/rescore-matches",
    "file": "apps/api/src/scan.ts",
-   "line": 402,
+   "line": 435,
    "kind": "api",
    "auth": true,
    "needsHandle": false,
@@ -4587,6 +4784,81 @@
    ],
    "r2": [],
    "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/posts/:id/spotted",
+   "file": "apps/api/src/spotted.ts",
+   "line": 76,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "posts",
+    "sessions",
+    "users"
+   ],
+   "writes": [
+    "spotted",
+    "notifications"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "sessions",
+    "users",
+    "notifications"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/me/spotted",
+   "file": "apps/api/src/spotted.ts",
+   "line": 92,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [],
+   "writes": [],
+   "tables": [],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/me/spotted/:id",
+   "file": "apps/api/src/spotted.ts",
+   "line": 98,
+   "kind": "api",
+   "auth": true,
+   "needsHandle": false,
+   "reads": [
+    "posts"
+   ],
+   "writes": [
+    "spotted",
+    "reports"
+   ],
+   "tables": [
+    "posts",
+    "spotted",
+    "reports"
+   ],
+   "r2": [],
+   "bodyFields": [
+    "action"
+   ],
    "og": false,
    "twitter": false,
    "app": "api"
@@ -4989,10 +5261,33 @@
    "app": "api"
   },
   {
+   "method": "GET",
+   "path": "/v1/wall",
+   "file": "apps/api/src/wall.ts",
+   "line": 11,
+   "kind": "api",
+   "auth": false,
+   "needsHandle": false,
+   "reads": [
+    "users",
+    "posts"
+   ],
+   "writes": [],
+   "tables": [
+    "users",
+    "posts"
+   ],
+   "r2": [],
+   "bodyFields": [],
+   "og": false,
+   "twitter": false,
+   "app": "api"
+  },
+  {
    "method": "POST",
    "path": "/api/early",
    "file": "apps/site/src/worker.js",
-   "line": 422,
+   "line": 516,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5018,7 +5313,7 @@
    "method": "POST",
    "path": "/api/sponsor",
    "file": "apps/site/src/worker.js",
-   "line": 426,
+   "line": 520,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5046,7 +5341,7 @@
    "method": "POST",
    "path": "/api/enterprise",
    "file": "apps/site/src/worker.js",
-   "line": 431,
+   "line": 525,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -5074,7 +5369,7 @@
    "method": "POST",
    "path": "/api/case",
    "file": "apps/site/src/worker.js",
-   "line": 435,
+   "line": 529,
    "kind": "api",
    "auth": false,
    "needsHandle": false,
@@ -7440,6 +7735,92 @@
    ]
   },
   {
+   "name": "spotted",
+   "db": "emera-api DB",
+   "app": "api",
+   "file": "apps/api/migrations/0032_spotted.sql",
+   "line": 1,
+   "columns": [
+    {
+     "name": "id",
+     "type": "TEXT",
+     "pk": true,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "post_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "posts"
+    },
+    {
+     "name": "creator_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "reporter_email",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "reporter_user_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": "users"
+    },
+    {
+     "name": "ip_hash",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "report_id",
+     "type": "TEXT",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "created_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    },
+    {
+     "name": "updated_at",
+     "type": "INTEGER",
+     "pk": false,
+     "unique": false,
+     "fk": null
+    }
+   ]
+  },
+  {
    "name": "early_access",
    "db": "emera-site DB",
    "app": "site",
@@ -8239,6 +8620,32 @@
    "file": "apps/mobile/src/lib/http.ts",
    "line": 95
   },
+  "protectOptIn": {
+   "name": "protectOptIn",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/protect/opt-in"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 96
+  },
+  "protectOptOut": {
+   "name": "protectOptOut",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/protect/opt-out"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 97
+  },
   "foundCopies": {
    "name": "foundCopies",
    "calls": [
@@ -8250,7 +8657,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 96
+   "line": 98
   },
   "dismissCopy": {
    "name": "dismissCopy",
@@ -8263,7 +8670,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 97
+   "line": 99
   },
   "takedownCopy": {
    "name": "takedownCopy",
@@ -8276,7 +8683,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 98
+   "line": 100
   },
   "scanNow": {
    "name": "scanNow",
@@ -8289,7 +8696,35 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 99
+   "line": 101
+  },
+  "spotted": {
+   "name": "spotted",
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/v1/me/spotted"
+    }
+   ],
+   "fields": [],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 102
+  },
+  "handleSpotted": {
+   "name": "handleSpotted",
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/v1/me/spotted/:id"
+    }
+   ],
+   "fields": [
+    "action"
+   ],
+   "mock": true,
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 103
   },
   "proof": {
    "name": "proof",
@@ -8302,7 +8737,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 100
+   "line": 104
   },
   "reports": {
    "name": "reports",
@@ -8315,7 +8750,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 101
+   "line": 105
   },
   "modReports": {
    "name": "modReports",
@@ -8328,7 +8763,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 102
+   "line": 106
   },
   "setReportStatus": {
    "name": "setReportStatus",
@@ -8343,7 +8778,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 103
+   "line": 107
   },
   "follow": {
    "name": "follow",
@@ -8356,7 +8791,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 104
+   "line": 108
   },
   "unfollow": {
    "name": "unfollow",
@@ -8369,7 +8804,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 105
+   "line": 109
   },
   "followers": {
    "name": "followers",
@@ -8382,7 +8817,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 106
+   "line": 110
   },
   "following": {
    "name": "following",
@@ -8395,7 +8830,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 107
+   "line": 111
   },
   "block": {
    "name": "block",
@@ -8408,7 +8843,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 108
+   "line": 112
   },
   "unblock": {
    "name": "unblock",
@@ -8421,7 +8856,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 109
+   "line": 113
   },
   "mute": {
    "name": "mute",
@@ -8434,7 +8869,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 110
+   "line": 114
   },
   "unmute": {
    "name": "unmute",
@@ -8447,7 +8882,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 111
+   "line": 115
   },
   "blocks": {
    "name": "blocks",
@@ -8460,7 +8895,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 112
+   "line": 116
   },
   "mutes": {
    "name": "mutes",
@@ -8473,7 +8908,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 113
+   "line": 117
   },
   "like": {
    "name": "like",
@@ -8486,7 +8921,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 114
+   "line": 118
   },
   "unlike": {
    "name": "unlike",
@@ -8499,7 +8934,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 115
+   "line": 119
   },
   "view": {
    "name": "view",
@@ -8514,7 +8949,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 116
+   "line": 120
   },
   "views": {
    "name": "views",
@@ -8527,7 +8962,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 117
+   "line": 121
   },
   "comments": {
    "name": "comments",
@@ -8540,7 +8975,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 118
+   "line": 122
   },
   "addComment": {
    "name": "addComment",
@@ -8556,7 +8991,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 122
+   "line": 126
   },
   "deleteComment": {
    "name": "deleteComment",
@@ -8569,7 +9004,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 123
+   "line": 127
   },
   "notifications": {
    "name": "notifications",
@@ -8582,7 +9017,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 124
+   "line": 128
   },
   "unreadCount": {
    "name": "unreadCount",
@@ -8595,7 +9030,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 128
+   "line": 132
   },
   "markNotificationsRead": {
    "name": "markNotificationsRead",
@@ -8608,7 +9043,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 129
+   "line": 133
   },
   "search": {
    "name": "search",
@@ -8621,7 +9056,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 130
+   "line": 134
   },
   "updateProfile": {
    "name": "updateProfile",
@@ -8639,7 +9074,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 134
+   "line": 138
   },
   "flag": {
    "name": "flag",
@@ -8657,7 +9092,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 135
+   "line": 139
   },
   "fund": {
    "name": "fund",
@@ -8670,7 +9105,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 136
+   "line": 140
   },
   "channels": {
    "name": "channels",
@@ -8683,7 +9118,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 144
+   "line": 148
   },
   "roomMessages": {
    "name": "roomMessages",
@@ -8691,7 +9126,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 145
+   "line": 149
   },
   "sendMessage": {
    "name": "sendMessage",
@@ -8702,7 +9137,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 152
+   "line": 156
   },
   "deleteMessage": {
    "name": "deleteMessage",
@@ -8710,7 +9145,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 153
+   "line": 157
   },
   "markRoomRead": {
    "name": "markRoomRead",
@@ -8718,7 +9153,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 154
+   "line": 158
   },
   "flagMessage": {
    "name": "flagMessage",
@@ -8736,7 +9171,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 155
+   "line": 159
   },
   "threads": {
    "name": "threads",
@@ -8749,7 +9184,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 156
+   "line": 160
   },
   "startThread": {
    "name": "startThread",
@@ -8766,7 +9201,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 157
+   "line": 161
   },
   "acceptThread": {
    "name": "acceptThread",
@@ -8779,7 +9214,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 158
+   "line": 162
   },
   "hideThread": {
    "name": "hideThread",
@@ -8792,7 +9227,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 159
+   "line": 163
   },
   "dmUnread": {
    "name": "dmUnread",
@@ -8805,7 +9240,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 160
+   "line": 164
   },
   "importPreview": {
    "name": "importPreview",
@@ -8821,7 +9256,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 161
+   "line": 165
   },
   "connectors": {
    "name": "connectors",
@@ -8834,7 +9269,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 165
+   "line": 169
   },
   "importPosts": {
    "name": "importPosts",
@@ -8853,7 +9288,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 166
+   "line": 170
   },
   "sources": {
    "name": "sources",
@@ -8866,7 +9301,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 170
+   "line": 174
   },
   "setSource": {
    "name": "setSource",
@@ -8883,7 +9318,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 171
+   "line": 175
   },
   "removeSource": {
    "name": "removeSource",
@@ -8896,7 +9331,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 172
+   "line": 176
   },
   "liveUrl": {
    "name": "liveUrl",
@@ -8912,7 +9347,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 173
+   "line": 177
   },
   "chatSettings": {
    "name": "chatSettings",
@@ -8925,7 +9360,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 178
+   "line": 182
   },
   "saveChatSettings": {
    "name": "saveChatSettings",
@@ -8938,7 +9373,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 179
+   "line": 183
   },
   "dmWith": {
    "name": "dmWith",
@@ -8951,7 +9386,7 @@
    "fields": [],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 180
+   "line": 184
   },
   "muteThread": {
    "name": "muteThread",
@@ -8966,7 +9401,7 @@
    ],
    "mock": false,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 181
+   "line": 185
   },
   "fundPage": {
    "name": "fundPage",
@@ -8979,7 +9414,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 182
+   "line": 186
   },
   "fundMonth": {
    "name": "fundMonth",
@@ -8992,7 +9427,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 183
+   "line": 187
   },
   "earnings": {
    "name": "earnings",
@@ -9005,7 +9440,7 @@
    "fields": [],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 184
+   "line": 188
   },
   "watch": {
    "name": "watch",
@@ -9021,7 +9456,7 @@
    ],
    "mock": true,
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 185
+   "line": 189
   }
  },
  "environments": [
@@ -9118,7 +9553,8 @@
       "emera.social/embed/*",
       "emera.social/takedown/*",
       "emera.social/oembed*",
-      "emera.social/feed.xml*"
+      "emera.social/feed.xml*",
+      "emera.social/sitemap-creators.xml"
      ],
      "invitesRequired": "false"
     },
@@ -9162,6 +9598,21 @@
   {
    "from": "screen:app:/handle",
    "to": "ep:POST /v1/auth/handle",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/handle",
+   "to": "ep:GET /v1/protect/me",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/handle",
+   "to": "screen:app:/protect-step",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/protect-step",
+   "to": "ep:POST /v1/protect/opt-in",
    "kind": "calls"
   },
   {
@@ -9751,6 +10202,11 @@
   },
   {
    "from": "screen:app:/notifications",
+   "to": "screen:app:/protect",
+   "kind": "navigates"
+  },
+  {
+   "from": "screen:app:/notifications",
    "to": "screen:app:/u/:handle",
    "kind": "navigates"
   },
@@ -9767,6 +10223,16 @@
   {
    "from": "screen:app:/p/:id",
    "to": "ep:GET /v1/posts/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
+   "to": "ep:GET /v1/protect/me",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/p/:id",
+   "to": "ep:POST /v1/protect/opt-in",
    "kind": "calls"
   },
   {
@@ -9846,6 +10312,11 @@
   },
   {
    "from": "screen:app:/protect",
+   "to": "ep:POST /v1/me/spotted/:id",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
    "to": "ep:GET /v1/protect/me",
    "kind": "calls"
   },
@@ -9861,7 +10332,22 @@
   },
   {
    "from": "screen:app:/protect",
+   "to": "ep:GET /v1/me/spotted",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
    "to": "ep:POST /v1/protect/scan-now",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
+   "to": "ep:POST /v1/protect/opt-in",
+   "kind": "calls"
+  },
+  {
+   "from": "screen:app:/protect",
+   "to": "ep:POST /v1/protect/opt-out",
    "kind": "calls"
   },
   {
@@ -10155,6 +10641,11 @@
    "kind": "writes"
   },
   {
+   "from": "ep:POST /v1/auth/handle",
+   "to": "table:scan_meta",
+   "kind": "writes"
+  },
+  {
    "from": "ep:POST /v1/auth/logout",
    "to": "table:sessions",
    "kind": "writes"
@@ -10181,6 +10672,11 @@
   },
   {
    "from": "ep:GET /v1/invites/:code",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /badge/@:handle",
    "to": "table:users",
    "kind": "reads"
   },
@@ -11560,6 +12056,51 @@
    "kind": "reads"
   },
   {
+   "from": "ep:GET /p/:id",
+   "to": "r2:MEDIA",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /p/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /p/:id/spotted",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:GET /sitemap-creators.xml",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /sitemap-creators.xml",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
    "from": "ep:POST /v1/posts",
    "to": "table:users",
    "kind": "reads"
@@ -11813,6 +12354,26 @@
    "from": "ep:GET /v1/protect/me",
    "to": "table:users",
    "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-in",
+   "to": "table:users",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-in",
+   "to": "table:plan_events",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-out",
+   "to": "table:users",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/protect/opt-out",
+   "to": "table:plan_events",
+   "kind": "writes"
   },
   {
    "from": "ep:POST /v1/protect/portal",
@@ -12200,6 +12761,46 @@
    "kind": "reads"
   },
   {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:sessions",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/posts/:id/spotted",
+   "to": "table:notifications",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:posts",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:spotted",
+   "kind": "writes"
+  },
+  {
+   "from": "ep:POST /v1/me/spotted/:id",
+   "to": "table:reports",
+   "kind": "writes"
+  },
+  {
    "from": "ep:POST /v1/fund/checkout",
    "to": "table:fund_checkouts",
    "kind": "writes"
@@ -12387,6 +12988,16 @@
   {
    "from": "ep:GET /takedown/:id",
    "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/wall",
+   "to": "table:users",
+   "kind": "reads"
+  },
+  {
+   "from": "ep:GET /v1/wall",
+   "to": "table:posts",
    "kind": "reads"
   },
   {
@@ -12713,7 +13324,8 @@
      "problems": [],
      "data": {
       "tables": [
-       "users"
+       "users",
+       "scan_meta"
       ],
       "r2": []
      },
@@ -13138,7 +13750,9 @@
        "comments",
        "post_views"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      },
      "platforms": [
       "ios",
@@ -13337,7 +13951,9 @@
        "comments",
        "post_views"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      }
     },
     {
@@ -13437,7 +14053,9 @@
        "comments",
        "post_views"
       ],
-      "r2": []
+      "r2": [
+       "get"
+      ]
      }
     },
     {
@@ -14227,7 +14845,17 @@
     "ids"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 129
+   "line": 133
+  },
+  {
+   "method": "updateProfile",
+   "endpoint": "PATCH /v1/me",
+   "sentButIgnored": [],
+   "readButNeverSent": [
+    "onWall"
+   ],
+   "file": "apps/mobile/src/lib/http.ts",
+   "line": 138
   },
   {
    "method": "startThread",
@@ -14238,7 +14866,7 @@
    ],
    "readButNeverSent": [],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 157
+   "line": 161
   },
   {
    "method": "saveChatSettings",
@@ -14249,7 +14877,7 @@
     "channelsHidden"
    ],
    "file": "apps/mobile/src/lib/http.ts",
-   "line": 179
+   "line": 183
   }
  ],
  "unmapped": {
@@ -14257,7 +14885,9 @@
    "DELETE /v1/me",
    "GET /v1/admin/users",
    "PUT /v1/admin/users/:handle/role",
+   "POST /v1/protect/advise",
    "GET /v1/invites",
+   "GET /badge/@:handle",
    "GET /p/:id/card.png",
    "GET /v1/channels",
    "GET /v1/channels/:id/messages",
@@ -14330,10 +14960,15 @@
    "POST /oauth/approve",
    "POST /oauth/token",
    "GET /guard.js",
+   "GET /p/:id/spotted",
+   "POST /p/:id/spotted",
+   "GET /sitemap-creators.xml",
    "GET /v1/posts/:id/proof",
    "POST /v1/protect/checkout",
    "POST /v1/protect/start",
    "GET /v1/protect/me",
+   "POST /v1/protect/opt-in",
+   "POST /v1/protect/opt-out",
    "POST /v1/protect/portal",
    "GET /v1/reports",
    "GET /v1/mod/reports",
@@ -14354,6 +14989,9 @@
    "DELETE /v1/mutes/:handle",
    "GET /v1/me/blocks",
    "GET /v1/me/mutes",
+   "POST /v1/posts/:id/spotted",
+   "GET /v1/me/spotted",
+   "POST /v1/me/spotted/:id",
    "POST /v1/fund/checkout",
    "GET /v1/fund/checkout/:id",
    "POST /v1/stripe/webhook",
@@ -14370,11 +15008,13 @@
    "POST /v1/admin/takedowns/:id/reject",
    "POST /v1/admin/takedowns/:id/counter-notice",
    "GET /takedown/:id",
+   "GET /v1/wall",
    "POST /api/sponsor",
    "POST /api/enterprise",
    "POST /api/case"
   ],
   "screens": [
+   "/protect-step",
    "/explore",
    "/watch",
    "/blocked",
@@ -14426,10 +15066,10 @@
    "fund_checkouts",
    "scans",
    "matches",
-   "scan_meta",
    "takedown_authorizations",
    "takedowns",
    "plan_events",
+   "spotted",
    "visits",
    "copy",
    "sponsor_interest",
@@ -14760,45 +15400,45 @@
  },
  "shots": {
   "pages": {},
-  "capturedAt": "2026-11-26T02:04:08.140Z",
+  "capturedAt": "2026-11-28T03:15:17.938Z",
   "git": {
-   "sha": "2cdf56a",
+   "sha": "5347cc6",
    "dirty": false
   },
-  "count": 2,
-  "ms": 38401,
+  "count": 4,
+  "ms": 25268,
   "phases": [
    {
     "name": "export web build",
-    "ms": 18609
+    "ms": 10044
    },
    {
     "name": "desktop-day",
-    "ms": 19413
+    "ms": 14921
    },
    {
     "name": "desktop-night",
-    "ms": 19411
+    "ms": 14921
    },
    {
     "name": "phone-day",
-    "ms": 19411
+    "ms": 14921
    },
    {
     "name": "phone-night",
-    "ms": 19410
+    "ms": 14921
    },
    {
     "name": "web pages from the api",
-    "ms": 19332
+    "ms": 14841
    },
    {
     "name": "all captures (in parallel)",
-    "ms": 19792
+    "ms": 15223
    }
   ],
   "by": "auto",
-  "why": "app code changed: app/(auth)/code.tsx, app/(auth)/handle.tsx, app/(auth)/sign-in.tsx +16 more",
+  "why": "app code changed: app/(auth)/handle.tsx, app/(auth)/protect-step.tsx, app/(auth)/welcome.tsx +86 more",
   "themeSwitch": true,
   "themes": [
    "day",
@@ -14811,35 +15451,19 @@
     "why": "/v1/posts 429 {\"error\":{\"code\":\"daily_posts\",\"message\":\"You can share 5 posts a day. Try again tomorrow.\"}}"
    },
    {
-    "what": "site (desktop-night)",
-    "why": "page.screenshot: Target page, context or browser has been closed"
+    "what": "/ (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/ (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
     "what": "/ (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "site (phone-day)",
-    "why": "page.screenshot: Target page, context or browser has been closed"
-   },
-   {
     "what": "/ (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -14847,39 +15471,31 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/invite/:code (desktop-night)",
+    "what": "/welcome (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/sign-in (phone-night)",
+    "what": "/welcome (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/code (phone-night)",
-    "why": "landed on /welcome, not /code"
-   },
-   {
-    "what": "/handle (phone-night)",
-    "why": "landed on /welcome, not /handle"
+    "what": "/welcome (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
     "what": "/invite/:code (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/sign-in (desktop-night)",
+    "what": "/invite/:code (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/code (desktop-night)",
-    "why": "landed on /welcome, not /code"
+    "what": "/invite/:code (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/handle (desktop-night)",
-    "why": "landed on /welcome, not /handle"
-   },
-   {
-    "what": "read a real post and handle from the feed (phone-night)",
+    "what": "/invite/:code (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -14895,66 +15511,6 @@
     "why": "landed on /welcome, not /handle"
    },
    {
-    "what": "read a real post and handle from the feed (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "read a real post and handle from the feed (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me copied (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me copied (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me copied (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
     "what": "/sign-in (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
@@ -14967,15 +15523,31 @@
     "why": "landed on /welcome, not /handle"
    },
    {
-    "what": "/me (desktop-night)",
+    "what": "/sign-in (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/settings (phone-night)",
+    "what": "/code (phone-night)",
+    "why": "landed on /welcome, not /code"
+   },
+   {
+    "what": "/handle (phone-night)",
+    "why": "landed on /welcome, not /handle"
+   },
+   {
+    "what": "/sign-in (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/me (phone-day)",
+    "what": "/code (desktop-night)",
+    "why": "landed on /welcome, not /code"
+   },
+   {
+    "what": "/handle (desktop-night)",
+    "why": "landed on /welcome, not /handle"
+   },
+   {
+    "what": "read a real post and handle from the feed (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -14983,171 +15555,11 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/settings (desktop-night)",
+    "what": "read a real post and handle from the feed (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/upload (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/settings (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/upload (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/upload (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me copied (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/u/:handle (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/u/:handle (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/u/:handle (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/code (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/settings (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/code (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/handle (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/code (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/upload (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/handle (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/sign-in (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/handle (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/sign-in (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/sign-in (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/u/:handle (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/explore (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/code (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/me (phone-night)",
+    "what": "read a real post and handle from the feed (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15155,51 +15567,35 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/handle (desktop-day)",
+    "what": "/feed (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/me (desktop-night)",
+    "what": "/feed (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/upload (phone-night)",
+    "what": "/feed (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/me (phone-day)",
+    "what": "/me copied (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/sign-in (desktop-day)",
+    "what": "/me copied (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/upload (desktop-night)",
+    "what": "/me copied (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/watch (phone-night)",
+    "what": "/me copied (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/upload (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/welcome (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/watch (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/blocked (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/watch (phone-day)",
+    "what": "/explore (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15207,31 +15603,15 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/blocked (desktop-night)",
+    "what": "/explore (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/chat (phone-night)",
+    "what": "/explore (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/blocked (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/feed (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/chat (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/comments/:id (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/chat (phone-day)",
+    "what": "/me (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15239,379 +15619,11 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/comments/:id (desktop-night)",
+    "what": "/me (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/connect (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/comments/:id (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/upload (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/connect (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/earnings (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/connect (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/watch (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/earnings (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/edit-profile (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/earnings (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/blocked (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/edit-profile (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/flag (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/edit-profile (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/chat (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/flag (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/followers/:handle (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/flag (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/comments/:id (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/followers/:handle (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/following/:handle (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/followers/:handle (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/connect (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/following/:handle (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/following/:handle (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/earnings (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund/:month (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/edit-profile (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund/:month (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund/:month (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/flag (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/followers/:handle (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invites (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/following/:handle (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invites (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/:id (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invites (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/:id (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/compose (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/:id (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/fund/:month (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/compose (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/compose (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/ (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/notifications (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invite/:code (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/notifications (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/notifications (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/invites (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/posts/:id (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/:id (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/posts/:id (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/protect (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/posts/:id (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages/compose (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/protect (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/protect (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/messages (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/reports (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/report (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/notifications (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/reports (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/roles (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/reports (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/p/:id (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/roles (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/search (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/roles (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/posts/:id (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/search (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/settings (phone-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/search (phone-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/protect (desktop-day)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/settings (desktop-night)",
-    "why": "page.evaluate: Target page, context or browser has been closed"
-   },
-   {
-    "what": "/u/:handle (phone-night)",
+    "what": "/me (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15619,15 +15631,47 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/report (desktop-day)",
+    "what": "/settings (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/u/:handle (desktop-night)",
+    "what": "/settings (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/views/:id (phone-night)",
+    "what": "/settings (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15635,15 +15679,563 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
+    "what": "/u/:handle (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/u/:handle (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/u/:handle (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/code (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/code (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/code (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/code (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/handle (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/handle (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/handle (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/handle (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect-step (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect-step (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect-step (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect-step (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/sign-in (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/sign-in (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/sign-in (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/sign-in (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/welcome (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/welcome (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/welcome (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/welcome (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/explore (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/explore (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/explore (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/explore (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/feed (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/feed (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/feed (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/feed (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/me (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/me (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/me (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/me (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/upload (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/watch (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/watch (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/watch (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/watch (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/blocked (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/blocked (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/blocked (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/blocked (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/chat (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/chat (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/chat (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/chat (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/comments/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/comments/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/comments/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/comments/:id (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/connect (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/connect (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/connect (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/connect (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/earnings (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/earnings (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/earnings (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/earnings (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/edit-profile (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/edit-profile (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/edit-profile (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/edit-profile (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/flag (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/flag (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/flag (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/flag (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/followers/:handle (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/followers/:handle (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/followers/:handle (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/followers/:handle (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/following/:handle (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/following/:handle (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/following/:handle (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/following/:handle (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund/:month (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund/:month (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund/:month (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/fund/:month (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/ (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/ (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/ (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/ (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invite/:code (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invite/:code (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invite/:code (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invite/:code (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invites (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invites (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invites (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/invites (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/:id (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/compose (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/compose (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/compose (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages/compose (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/messages (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/notifications (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/notifications (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/notifications (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/notifications (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/p/:id (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/posts/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/posts/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/posts/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/posts/:id (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/protect (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/report (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/reports (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
     "what": "/reports (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/views/:id (desktop-night)",
+    "what": "/reports (phone-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
-    "what": "/views/:id (phone-day)",
+    "what": "/reports (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/roles (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15651,7 +16243,31 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
+    "what": "/roles (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/roles (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/search (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
     "what": "/search (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/search (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/search (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/settings (phone-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
@@ -15659,11 +16275,43 @@
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
+    "what": "/settings (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/settings (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/u/:handle (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
     "what": "/u/:handle (desktop-day)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    },
    {
+    "what": "/u/:handle (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/u/:handle (desktop-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/views/:id (phone-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
     "what": "/views/:id (desktop-day)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/views/:id (phone-night)",
+    "why": "page.evaluate: Target page, context or browser has been closed"
+   },
+   {
+    "what": "/views/:id (desktop-night)",
     "why": "page.evaluate: Target page, context or browser has been closed"
    }
   ],
@@ -15677,6 +16325,7 @@
   "missing": [
    "app:/code",
    "app:/handle",
+   "app:/protect-step",
    "app:/sign-in",
    "app:/welcome",
    "app:/explore",
@@ -15713,843 +16362,10 @@
    "app:/u/:handle",
    "app:/views/:id"
   ],
-  "codeHash": "8172cbd854e2",
-  "codeHashNow": "8172cbd854e2",
+  "codeHash": "a94d520418e1",
+  "codeHashNow": "a94d520418e1",
   "stale": false,
   "runs": [
-   {
-    "startedAt": "2026-11-13T13:35:55.840Z",
-    "ms": 14119,
-    "by": "auto",
-    "why": "app code changed: mobile/assets/icon.png, mobile/assets/pwa/icon-192.png, mobile/assets/pwa/icon-512.png +42 more",
-    "sha": "a2deb3f",
-    "dirty": false,
-    "codeHash": "9efe0832bec6",
-    "phases": [
-     {
-      "name": "export web build",
-      "ms": 3300
-     },
-     {
-      "name": "desktop-day",
-      "ms": 10494
-     },
-     {
-      "name": "desktop-night",
-      "ms": 10494
-     },
-     {
-      "name": "phone-day",
-      "ms": 10493
-     },
-     {
-      "name": "phone-night",
-      "ms": 10491
-     },
-     {
-      "name": "web pages from the api",
-      "ms": 10434
-     },
-     {
-      "name": "all captures (in parallel)",
-      "ms": 10817
-     }
-    ],
-    "ok": true,
-    "images": 0,
-    "screens": 2,
-    "missing": [
-     "app:/code",
-     "app:/handle",
-     "app:/sign-in",
-     "app:/welcome",
-     "app:/explore",
-     "app:/feed",
-     "app:/me",
-     "app:/upload",
-     "app:/blocked",
-     "app:/chat",
-     "app:/comments/:id",
-     "app:/connect",
-     "app:/edit-profile",
-     "app:/flag",
-     "app:/followers/:handle",
-     "app:/following/:handle",
-     "app:/",
-     "app:/invite/:code",
-     "app:/invites",
-     "app:/messages/:id",
-     "app:/messages/compose",
-     "app:/messages",
-     "app:/notifications",
-     "app:/p/:id",
-     "app:/posts/:id",
-     "app:/report",
-     "app:/search",
-     "app:/settings",
-     "app:/u/:handle",
-     "app:/views/:id",
-     "site:/"
-    ],
-    "failed": [
-     {
-      "what": "web pages (all)",
-      "why": "/v1/posts 429 {\"error\":{\"code\":\"daily_posts\",\"message\":\"You can share 5 posts a day. Try again tomorrow.\"}}"
-     },
-     {
-      "what": "site (phone-night)",
-      "why": "page.waitForTimeout: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "site (phone-day)",
-      "why": "page.waitForTimeout: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (phone-night)",
-      "why": "landed on /welcome, not /code"
-     },
-     {
-      "what": "/handle (phone-night)",
-      "why": "landed on /welcome, not /handle"
-     },
-     {
-      "what": "/ (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "site (desktop-night)",
-      "why": "page.waitForTimeout: Target page, context or browser has been closed"
-     },
-     {
-      "what": "site (desktop-day)",
-      "why": "page.waitForTimeout: Target page, context or browser has been closed"
-     },
-     {
-      "what": "read a real post and handle from the feed (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me copied (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (phone-day)",
-      "why": "landed on /welcome, not /code"
-     },
-     {
-      "what": "/handle (phone-day)",
-      "why": "landed on /welcome, not /handle"
-     },
-     {
-      "what": "/invite/:code (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "read a real post and handle from the feed (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (desktop-night)",
-      "why": "landed on /welcome, not /code"
-     },
-     {
-      "what": "/handle (desktop-night)",
-      "why": "landed on /welcome, not /handle"
-     },
-     {
-      "what": "/sign-in (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (desktop-day)",
-      "why": "landed on /welcome, not /code"
-     },
-     {
-      "what": "/handle (desktop-day)",
-      "why": "landed on /welcome, not /handle"
-     },
-     {
-      "what": "/me (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "read a real post and handle from the feed (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "read a real post and handle from the feed (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me copied (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me copied (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me copied (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/handle (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/handle (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/code (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/handle (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/handle (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/sign-in (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/welcome (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/blocked (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/explore (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/chat (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/feed (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/comments/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/me (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/connect (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/blocked (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/upload (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/edit-profile (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/chat (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/blocked (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/blocked (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/flag (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/comments/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/chat (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/chat (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/followers/:handle (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/connect (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/comments/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/comments/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/following/:handle (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/edit-profile (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/connect (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/connect (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/flag (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/edit-profile (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/edit-profile (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/followers/:handle (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/flag (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/flag (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invites (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/following/:handle (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/followers/:handle (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/followers/:handle (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/following/:handle (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/following/:handle (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/compose (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/ (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invites (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invite/:code (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/notifications (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invites (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/invites (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/compose (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/posts/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/compose (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages/compose (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/notifications (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/messages (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/search (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/notifications (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/notifications (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/posts/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/p/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/posts/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/posts/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/views/:id (phone-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/search (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/report (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/search (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/search (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/settings (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/views/:id (phone-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/u/:handle (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/views/:id (desktop-night)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     },
-     {
-      "what": "/views/:id (desktop-day)",
-      "why": "page.evaluate: Target page, context or browser has been closed"
-     }
-    ]
-   },
    {
     "startedAt": "2026-11-13T14:00:55.884Z",
     "ms": 21602,
@@ -51582,6 +51398,958 @@
      },
      {
       "what": "/views/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     }
+    ]
+   },
+   {
+    "startedAt": "2026-11-28T03:15:07.880Z",
+    "ms": 25269,
+    "by": "auto",
+    "why": "app code changed: app/(auth)/handle.tsx, app/(auth)/protect-step.tsx, app/(auth)/welcome.tsx +86 more",
+    "sha": "5347cc6",
+    "dirty": false,
+    "codeHash": "a94d520418e1",
+    "phases": [
+     {
+      "name": "export web build",
+      "ms": 10044
+     },
+     {
+      "name": "desktop-day",
+      "ms": 14921
+     },
+     {
+      "name": "desktop-night",
+      "ms": 14921
+     },
+     {
+      "name": "phone-day",
+      "ms": 14921
+     },
+     {
+      "name": "phone-night",
+      "ms": 14921
+     },
+     {
+      "name": "web pages from the api",
+      "ms": 14841
+     },
+     {
+      "name": "all captures (in parallel)",
+      "ms": 15223
+     }
+    ],
+    "ok": true,
+    "images": 4,
+    "screens": 3,
+    "missing": [
+     "app:/code",
+     "app:/handle",
+     "app:/protect-step",
+     "app:/sign-in",
+     "app:/welcome",
+     "app:/explore",
+     "app:/feed",
+     "app:/me",
+     "app:/upload",
+     "app:/watch",
+     "app:/blocked",
+     "app:/chat",
+     "app:/comments/:id",
+     "app:/connect",
+     "app:/earnings",
+     "app:/edit-profile",
+     "app:/flag",
+     "app:/followers/:handle",
+     "app:/following/:handle",
+     "app:/fund",
+     "app:/fund/:month",
+     "app:/",
+     "app:/invite/:code",
+     "app:/invites",
+     "app:/messages/:id",
+     "app:/messages/compose",
+     "app:/messages",
+     "app:/notifications",
+     "app:/p/:id",
+     "app:/posts/:id",
+     "app:/protect",
+     "app:/report",
+     "app:/reports",
+     "app:/roles",
+     "app:/search",
+     "app:/settings",
+     "app:/u/:handle",
+     "app:/views/:id"
+    ],
+    "failed": [
+     {
+      "what": "web pages (all)",
+      "why": "/v1/posts 429 {\"error\":{\"code\":\"daily_posts\",\"message\":\"You can share 5 posts a day. Try again tomorrow.\"}}"
+     },
+     {
+      "what": "/ (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/sign-in (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (phone-day)",
+      "why": "landed on /welcome, not /code"
+     },
+     {
+      "what": "/handle (phone-day)",
+      "why": "landed on /welcome, not /handle"
+     },
+     {
+      "what": "/sign-in (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (desktop-day)",
+      "why": "landed on /welcome, not /code"
+     },
+     {
+      "what": "/handle (desktop-day)",
+      "why": "landed on /welcome, not /handle"
+     },
+     {
+      "what": "/sign-in (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (phone-night)",
+      "why": "landed on /welcome, not /code"
+     },
+     {
+      "what": "/handle (phone-night)",
+      "why": "landed on /welcome, not /handle"
+     },
+     {
+      "what": "/sign-in (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (desktop-night)",
+      "why": "landed on /welcome, not /code"
+     },
+     {
+      "what": "/handle (desktop-night)",
+      "why": "landed on /welcome, not /handle"
+     },
+     {
+      "what": "read a real post and handle from the feed (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "read a real post and handle from the feed (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "read a real post and handle from the feed (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "read a real post and handle from the feed (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me copied (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me copied (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me copied (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me copied (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/code (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/handle (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/handle (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/handle (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/handle (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect-step (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect-step (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect-step (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect-step (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/sign-in (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/sign-in (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/sign-in (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/sign-in (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/welcome (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/explore (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/feed (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/me (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/upload (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/watch (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/watch (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/watch (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/watch (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/blocked (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/blocked (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/blocked (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/blocked (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/chat (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/chat (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/chat (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/chat (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/comments/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/comments/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/comments/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/comments/:id (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/connect (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/connect (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/connect (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/connect (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/earnings (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/earnings (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/earnings (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/earnings (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/edit-profile (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/edit-profile (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/edit-profile (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/edit-profile (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/flag (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/flag (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/flag (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/flag (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/followers/:handle (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/followers/:handle (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/followers/:handle (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/followers/:handle (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/following/:handle (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/following/:handle (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/following/:handle (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/following/:handle (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund/:month (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund/:month (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund/:month (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/fund/:month (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/ (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invite/:code (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invites (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invites (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invites (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/invites (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/:id (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/compose (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/compose (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/compose (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages/compose (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/messages (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/notifications (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/notifications (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/notifications (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/notifications (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/p/:id (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/posts/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/posts/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/posts/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/posts/:id (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/protect (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/report (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/reports (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/reports (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/reports (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/reports (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/roles (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/roles (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/roles (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/roles (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/search (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/search (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/search (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/search (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/settings (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/u/:handle (desktop-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/views/:id (phone-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/views/:id (desktop-day)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/views/:id (phone-night)",
+      "why": "page.evaluate: Target page, context or browser has been closed"
+     },
+     {
+      "what": "/views/:id (desktop-night)",
       "why": "page.evaluate: Target page, context or browser has been closed"
      }
     ]
